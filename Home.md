@@ -50,8 +50,6 @@ Selected wiki pages:
 - [Addons](Addons): an overview of addon modules and libraries for Pure
 - [Roadmap](Roadmap): major items to be tackled in future Pure releases
 
-Click [here](All) for a list of all wiki pages.
-
 ## Mailing List and Chat
 
 Pure development and use is discussed on the
