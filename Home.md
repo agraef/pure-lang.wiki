@@ -9,7 +9,7 @@ A little code sample that prints the first 1000 Fibonacci numbers:
     extern int puts(char*);
     do (puts.str) (take 1000 (fibs 0L 1L)) with fibs a b = a : fibs b (a+b) & end;
 
-You can execute this snippet by typing or pasting it at the Pure interpreter prompt. It uses the C `puts` function to do the printing. Note that if you remove the `take 1000`, *all* Fibonacci numbers will be printed (press `Ctrl-C` when you get bored). An explanation of this example can be found in the [Pure manual](https://puredocs.bitbucket.io/pure.html#lazy-evaluation-and-streams). More examples can be found [here](https://puredocs.bitbucket.io/pure.html#examples). (This points to the Examples section of the Pure manual which  quickly gives you an idea how Pure programs look like.)
+You can execute this snippet by typing or pasting it at the Pure interpreter prompt. It uses the C `puts` function to do the printing. Note that if you remove the `take 1000`, *all* Fibonacci numbers will be printed (press `Ctrl-C` when you get bored). An explanation of this example can be found in the [Pure manual](https://agraef.github.io/pure-docs/pure.html#lazy-evaluation-and-streams). More examples can be found [here](https://agraef.github.io/pure-docs/pure.html#examples). (This points to the Examples section of the Pure manual which  quickly gives you an idea how Pure programs look like.)
 
 ## Supported Systems
 
@@ -22,17 +22,17 @@ Porting to other POSIX platforms should be a piece of cake. In principle Pure sh
 
 ## License
 
-[GNU Lesser General Public License V3](http://www.gnu.org/licenses/lgpl.html) or later. Please see the [documentation](https://puredocs.bitbucket.io/pure.html#copying) for details.
+[GNU Lesser General Public License V3](http://www.gnu.org/licenses/lgpl.html) or later. Please see the [documentation](https://agraef.github.io/pure-docs/pure.html#copying) for details.
 
 ## Documentation and Examples
 
--   Pure Language and Library Documentation ([html](https://puredocs.bitbucket.io/), [pdf](https://puredocs.bitbucket.io/puredoc.pdf), [tarball](https://bitbucket.org/purelang/pure-lang/downloads/pure-docs-0.66.tar.gz))
+-   Pure Language and Library Documentation ([html](https://agraef.github.io/pure-docs/), [pdf](https://agraef.github.io/pure-docs/puredoc.pdf), [tarball](https://bitbucket.org/purelang/pure-lang/downloads/pure-docs-0.66.tar.gz))
 
-    This is the full documentation with all the gory details (currently at 900+ pages). You can also read this as online documentation with the `help` command in the interpreter. This is intended primarily as a reference manual, although you may want to at least skim through [The Pure Manual](https://puredocs.bitbucket.io/pure.html) to pick up the language. In particular, the [Examples](https://puredocs.bitbucket.io/pure.html#examples) section of the Pure Manual can be used as a Pure tutorial.
+    This is the full documentation with all the gory details (currently at 900+ pages). You can also read this as online documentation with the `help` command in the interpreter. This is intended primarily as a reference manual, although you may want to at least skim through [The Pure Manual](https://agraef.github.io/pure-docs/pure.html) to pick up the language. In particular, the [Examples](https://agraef.github.io/pure-docs/pure.html#examples) section of the Pure Manual can be used as a Pure tutorial.
 
--   There's an alternative set of documentation files ([html](https://purelang.bitbucket.io/markdown/index.html), [pdf](https://purelang.bitbucket.io/markdown/puredoc.pdf)) generated from [Markdown](https://en.wikipedia.org/wiki/Markdown) with [Pandoc](http://johnmacfarlane.net/pandoc/), but at present it's still a bit experimental and lacks some features of the "official" documentation above. (While Markdown may be the way of the future, it has some limitations when creating large collections of interconnected programming manuals, so the Pure documentation still relies on the older [RST](https://en.wikipedia.org/wiki/ReStructuredText) format and Python's [Sphinx](http://sphinx-doc.org) document generation system right now.)
+-   There's an alternative set of documentation files ([html](https://agraef.github.io/pure-lang/markdown/index.html), [pdf](https://agraef.github.io/pure-lang/markdown/puredoc.pdf)) generated from [Markdown](https://en.wikipedia.org/wiki/Markdown) with [Pandoc](http://johnmacfarlane.net/pandoc/), but at present it's still a bit experimental and lacks some features of the "official" documentation above. (While Markdown may be the way of the future, it has some limitations when creating large collections of interconnected programming manuals, so the Pure documentation still relies on the older [RST](https://en.wikipedia.org/wiki/ReStructuredText) format and Python's [Sphinx](http://sphinx-doc.org) document generation system right now.)
   
--   Pure Quick Reference ([pdf](https://purelang.bitbucket.io/quickref/pure-quickref.pdf))
+-   Pure Quick Reference ([pdf](https://agraef.github.io/pure-lang/quickref/pure-quickref.pdf))
 
     This is a quick guide to Pure for the impatient (80+ pages) which explains the most important parts of the language. Includes examples, references, index and an appendix with the Pure grammar and a brief introduction to term rewriting. This is what you should read first if the amount of information in the reference documentation seems overwhelming.  
   
@@ -40,7 +40,7 @@ Porting to other POSIX platforms should be a piece of cake. In principle Pure sh
 
     A guide to using Pure with [Octave](Octave), [Reduce](Reduce) and [TeXmacs](TeXmacs). Read this if you'd like to use Pure as a scientific computing environment, or if you just want to use TeXmacs as a convenient frontend to Pure.  
   
--   [README](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure/README), [INSTALL](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure/INSTALL) and [NEWS](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure/NEWS) files of the Pure interpreter.
+-   [README](https://github.com/agraef/pure-lang/tree/master/pure/README), [INSTALL](https://github.com/agraef/pure-lang/tree/master/pure/INSTALL) and [NEWS](https://github.com/agraef/pure-lang/tree/master/pure/NEWS) files of the Pure interpreter.
 
 Selected wiki pages:
 
@@ -63,7 +63,7 @@ We also have a [#pure-lang](irc://irc.freenode.net/pure-lang) IRC channel on [fr
 ## Source Code
 
 - [Release tarballs](https://bitbucket.org/purelang/pure-lang/downloads)
-- [Git repository](https://bitbucket.org/purelang/pure-lang)
+- [Git repository](https://github.com/agraef/pure-lang)
 - Old releases at [GoogleCode](http://code.google.com/p/pure-lang/downloads) and even older (historic) releases at [SourceForge](http://sf.net/projects/pure-lang/files/pure/)
 
 ## Packages and Ports

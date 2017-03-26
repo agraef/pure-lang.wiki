@@ -28,7 +28,7 @@ Head over to the [pure-lang](http://groups.google.com/group/pure-lang) Google gr
 
 ## Getting Pure
 
-To install Pure from source, you can either go with the released source tarballs (available in the [downloads](https://bitbucket.org/purelang/pure-lang/downloads/) section), or use the latest development sources in the source code [repository](https://bitbucket.org/purelang/pure-lang). Please note that the Pure project uses the [Git](https://git-scm.com/) DVCS to manage its source code, so you'll have to install the Git software to get access to the repository.
+To install Pure from source, you can either go with the released source tarballs (available in the [downloads](https://bitbucket.org/purelang/pure-lang/downloads/) section), or use the latest development sources in the source code [repository](https://github.com/agraef/pure-lang). Please note that the Pure project uses the [Git](https://git-scm.com/) DVCS to manage its source code, so you'll have to install the Git software to get access to the repository.
 
 Depending on the method you choose, **either** unpack the `pure-x.y.tar.gz` archive you downloaded (where `x.y` is the version number):
 
@@ -36,7 +36,7 @@ Depending on the method you choose, **either** unpack the `pure-x.y.tar.gz` arch
 
 **Or** fetch the latest development sources:
 
-    $ git clone https://bitbucket.org/purelang/pure-lang
+    $ git clone https://github.com/agraef/pure-lang
 
 The former command will put the source code in the `pure-x.y` subdirectory of the current directory. The latter gives you a clone of the full Pure source code repository in the `pure-lang` directory. (Please note that there are no partial checkouts of Git repositories, so you'll have to get the whole shebang.) If you go the latter route, please note the following:
 
@@ -68,7 +68,7 @@ All dependencies listed above should be readily available for most Linux and BSD
 
 ## Compiling LLVM
 
-The LLVM installation instructions on llvm.org are somewhat convoluted, but fortunately you only need the LLVM base libraries to install Pure. We recommend the following basic configuration (use `./configure --help` to get an explanation of the configuration options; also please check the [installation instructions](https://puredocs.bitbucket.io/install.html) for details):
+The LLVM installation instructions on llvm.org are somewhat convoluted, but fortunately you only need the LLVM base libraries to install Pure. We recommend the following basic configuration (use `./configure --help` to get an explanation of the configuration options; also please check the [installation instructions](https://agraef.github.io/pure-docs/install.html) for details):
 
     $ ./configure --enable-optimized --enable-targets=host-only
 
@@ -99,7 +99,7 @@ Next, make sure that the interpreter works:
 
     $ make check
 
-If all is well, all checks should pass. If not, please mail the author or the [mailing list](http://groups.google.com/group/pure-lang) for help. Note that on MS Windows this step is expected to fail on some math-related tests in [test020.pure](https://bitbucket.org/purelang/pure-lang/src/tip/pure/test/test020.pure) since some of the math routines are not fully POSIX-compatible; that's nothing to worry about.
+If all is well, all checks should pass. If not, please mail the author or the [mailing list](http://groups.google.com/group/pure-lang) for help. Note that on MS Windows this step is expected to fail on some math-related tests in [test020.pure](https://github.com/agraef/pure-lang/tree/master/pure/test/test020.pure) since some of the math routines are not fully POSIX-compatible; that's nothing to worry about.
 
 If Pure fails *all* tests, first check that LLVM has been installed properly and that it can be found by the system linker; some systems also require you to run a special utility like `ldconfig` for that purpose, see below. If your LLVM install looks ok but the tests still fail and the interpreter executable also segfaults immediately at startup, the most likely reason is a miscompiled LLVM. We know of some popular Linux distributions which have shipped such broken packages in the past. Try to compile LLVM yourself, as explained above. If that doesn't help either, your best bet is to get help from the [mailing list](http://groups.google.com/group/pure-lang).
 
@@ -111,7 +111,7 @@ On some systems you'll also have to tell the dynamic linker to update its cache 
 
     $ sudo /sbin/ldconfig
 
-More details, including an explanation of various configuration and build options can be found in the [installation instructions](https://puredocs.bitbucket.io/install.html). Make sure to also check the "System Notes" section in that file for known quirks and workarounds for different platforms.
+More details, including an explanation of various configuration and build options can be found in the [installation instructions](https://agraef.github.io/pure-docs/install.html). Make sure to also check the "System Notes" section in that file for known quirks and workarounds for different platforms.
 
 ## Install the Online Documentation
 
@@ -119,11 +119,11 @@ This step is required to read the Pure documentation in the interpreter using th
 
     $ sudo make install-docs
 
-Instead, you can also download the pure-docs-x.y.tar.gz tarball and install it manually, please check the [installation instructions](https://puredocs.bitbucket.io/install.html) for details. Or you can read the documentation online, see [here](https://puredocs.bitbucket.io/).
+Instead, you can also download the pure-docs-x.y.tar.gz tarball and install it manually, please check the [installation instructions](https://agraef.github.io/pure-docs/install.html) for details. Or you can read the documentation online, see [here](https://agraef.github.io/pure-docs/).
 
 ## Install Other Optional Bits and Pieces
 
-The Pure tarball contains a number of syntax highlighting files and programming modes for various popular text editors. Most of these aren't installed automatically, but you can grab them in the [etc](https://bitbucket.org/purelang/pure-lang/src/tip/pure/etc) directory in the sources and install them manually. Installation instructions are contained in the language files. (Note that pure-mode.el *will* be installed automatically during `make install` if emacs was detected at configure time.)
+The Pure tarball contains a number of syntax highlighting files and programming modes for various popular text editors. Most of these aren't installed automatically, but you can grab them in the [etc](https://github.com/agraef/pure-lang/tree/master/pure/etc) directory in the sources and install them manually. Installation instructions are contained in the language files. (Note that pure-mode.el *will* be installed automatically during `make install` if emacs was detected at configure time.)
 
 If you got a clone of the source code repository then you might also want to build and install the addon modules. The following shell command can be used to quickly build all modules (this is to be run in the `pure-lang` directory you got by cloning the repository):
 
@@ -135,7 +135,7 @@ If you put this into a shell script (or define it as a shell function) `make-pur
 
 For the utmost Pure experience, you may want to install some additional 3rd party software:
 
-- An LLVM-capable C/C++ compiler such as [llvm-gcc](http://llvm.org/), [clang](http://clang.llvm.org/) or the [dragonegg](http://dragonegg.llvm.org/) gcc plugin is needed to take advantage of Pure's capability to inline C, C++ and Fortran code. Instructions for this can be found in the [installation instructions](https://puredocs.bitbucket.io/install.html).
+- An LLVM-capable C/C++ compiler such as [llvm-gcc](http://llvm.org/), [clang](http://clang.llvm.org/) or the [dragonegg](http://dragonegg.llvm.org/) gcc plugin is needed to take advantage of Pure's capability to inline C, C++ and Fortran code. Instructions for this can be found in the [installation instructions](https://agraef.github.io/pure-docs/install.html).
 
 - Likewise, Pure's interface to Grame's functional signal processing language Faust needs the [Faust compiler](http://faust.grame.fr). To enjoy inlining of Faust code in Pure programs, you'll have to install the development version of Faust, Faust2, which is available in Faust's git repository; please check the the [Faust](Faust) wiki page for details.
 
@@ -166,7 +166,7 @@ Read the online documentation:
 
     > help
 
-This invokes the Pure language and library documentation in an html browser, [w3m](http://w3m.sourceforge.net/) by default; you can change this with the `PURE_HELP` or the `BROWSER` environment variable. The Windows package also includes the complete documentation in html help format which can be read using the Windows help browser. You can also read the manual online [here](https://puredocs.bitbucket.io/index.html).
+This invokes the Pure language and library documentation in an html browser, [w3m](http://w3m.sourceforge.net/) by default; you can change this with the `PURE_HELP` or the `BROWSER` environment variable. The Windows package also includes the complete documentation in html help format which can be read using the Windows help browser. You can also read the manual online [here](https://agraef.github.io/pure-docs/index.html).
 
 Exit the interpreter (you can also just type the end-of-file character at the
 beginning of a line, i.e., `Ctrl-D` on Unix):

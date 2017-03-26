@@ -135,7 +135,7 @@ The following notes by Peter Summerland describe the steps needed to get the nec
 
 - Before creating the Sphinx documentation, make sure that you **have the Pure sources configured**. That is, run `cd pure && autoreconf && ./configure` in your repository clone if you haven't already done so. The Makefile there is needed to properly format the Pure and Pure Library manuals. Otherwise Sphinx will give you strange errors and parts of the documentation (in particular the Pure Library Manual) will be broken.
 
-- The instructions below talk about the **formatting of the TeXmacs documentation**. While Pure's TeXmacs plugin is still well-supported, the build system for the TeXmacs-formatted documentation is somewhat arcane and brittle -- in particular, it needs GNU awk, [xvfb](http://linux.die.net/man/1/xvfb) (don't ask) and a really ancient [pandoc](http://pandoc.org/) version to build, which may or may not work on your system. So we recommend using the ready-made TeXmacs docs available at https://bitbucket.org/puredocs/puredocs.bitbucket.org/src instead.
+- The instructions below talk about the **formatting of the TeXmacs documentation**. While Pure's TeXmacs plugin is still well-supported, the build system for the TeXmacs-formatted documentation is somewhat arcane and brittle -- in particular, it needs GNU awk, [xvfb](http://linux.die.net/man/1/xvfb) (don't ask) and a really ancient [pandoc](http://pandoc.org/) version to build, which may or may not work on your system. So we recommend using the ready-made TeXmacs docs available at https://github.com/agraef/pure-docs instead.
 
 ### Comments
 
@@ -143,7 +143,7 @@ This is a somewhat verbose version of instructions that Albert sent me to help m
 
 1. In order to be able to refer to a specific directory, I'll assume that you have a directory, ~/Downloads, that you can use for the installation. Obviously you could use another directory. 
 
-2. For the same reason, I'll assume that you have set up a local copy of the pure-lang repository in your ~/Downloads directory. I.e., your copy is at ~/Downloads/pure-lang. If you haven't set up a local copy, the repository is available at https://bitbucket.org/purelang/pure-lang.  
+2. For the same reason, I'll assume that you have set up a local copy of the pure-lang repository in your ~/Downloads directory. I.e., your copy is at ~/Downloads/pure-lang. If you haven't set up a local copy, the repository is available at https://github.com/agraef/pure-lang.
 
 3. The step-by-step instructions that follow were tested on Mint 11 (katya), using python-docutils version 0.7-2 and python-setuptools version 0.6.15-1ubuntu1. Katya is based on Ubuntu 11.04, so the same instructions work there. The instructions should also work with other recent Linux distributions, but might need minor adjustments concerning package names etc.
 

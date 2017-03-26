@@ -53,7 +53,7 @@ MacPorts also offers a complete collection of Pure addon modules which cover a w
 
     sudo port install pure-octave pure-reduce
 
-The available addons are all in MacPorts' `pure` category, so you can list them with `port list category:pure`, or employ `port info category:pure` to show a brief summary of each package. The package descriptions can also be viewed online in MacPorts' [package browser](https://www.macports.org/ports.php?by=category&substr=pure). More comprehensive descriptions of the packages can be found in the [Pure documentation](https://puredocs.bitbucket.io/); you can also view these with the `help` command of the Pure interpreter (e.g., `help pure-octave#` will bring up the documentation of the pure-octave module). Examples contained in the packages are available in the corresponding subdirectories of `/opt/local/share/examples` after installation.
+The available addons are all in MacPorts' `pure` category, so you can list them with `port list category:pure`, or employ `port info category:pure` to show a brief summary of each package. The package descriptions can also be viewed online in MacPorts' [package browser](https://www.macports.org/ports.php?by=category&substr=pure). More comprehensive descriptions of the packages can be found in the [Pure documentation](https://agraef.github.io/pure-docs/); you can also view these with the `help` command of the Pure interpreter (e.g., `help pure-octave#` will bring up the documentation of the pure-octave module). Examples contained in the packages are available in the corresponding subdirectories of `/opt/local/share/examples` after installation.
 
 Using the `pure` category, you can also just install everything that's available:
 
@@ -86,7 +86,7 @@ The package can be installed either in your home directory or system-wide. It pl
     ;; Enable Pd keybindings and menu.
     (custom-set-variables '(pure-pd-pure-support t))
 
-This will add a new Pd menu to the Pure mode menu. More information about this can be found in the [pd-pure](https://puredocs.bitbucket.io/pd-pure.html#remote-control) manual. 
+This will add a new Pd menu to the Pure mode menu. More information about this can be found in the [pd-pure](https://agraef.github.io/pure-docs/pd-pure.html#remote-control) manual. 
 
 ## Pure and TeXmacs
 
@@ -114,11 +114,11 @@ Here are some common pitfalls you may run into, with some remarks that will hope
 
 Pure has very good support for interfacing with Miller Puckette's [Pd](http://puredata.info/), a popular graphical multimedia programming environment and free [Max/MSP](http://cycling74.com/) alternative. A brief overview of these facilities can be found on the [Pure Data](PureData) wiki page. The following packages are all available in MacPorts:
 
-* The [pd-pure](https://puredocs.bitbucket.io/pd-pure.html) package lets you write Pd externals in Pure. It can be installed with: `sudo port install pd-pure`.
+* The [pd-pure](https://agraef.github.io/pure-docs/pd-pure.html) package lets you write Pd externals in Pure. It can be installed with: `sudo port install pd-pure`.
 
-* The [pd-faust](https://puredocs.bitbucket.io/pd-faust.html) package provides you with a dynamic [Faust](Faust) module loader for Pd. It can be installed with: `sudo port install pd-faust` (please note that this will also pull in the pd-pure package which is needed to run pd-faust).
+* The [pd-faust](https://agraef.github.io/pure-docs/pd-faust.html) package provides you with a dynamic [Faust](Faust) module loader for Pd. It can be installed with: `sudo port install pd-faust` (please note that this will also pull in the pd-pure package which is needed to run pd-faust).
 
-* The [faust2pd](https://puredocs.bitbucket.io/faust2pd.html) package provides a little helper script which lets you generate Pd GUI patches from [Faust](Faust) programs. This is needed for the `faust2puredata` script included in the Faust distribution. It can be installed with: `sudo port install faust2pd`. (Note that you do *not* need this to run pd-faust, which already includes an improved variant of faust2pd, please check the documentation for details.)
+* The [faust2pd](https://agraef.github.io/pure-docs/faust2pd.html) package provides a little helper script which lets you generate Pd GUI patches from [Faust](Faust) programs. This is needed for the `faust2puredata` script included in the Faust distribution. It can be installed with: `sudo port install faust2pd`. (Note that you do *not* need this to run pd-faust, which already includes an improved variant of faust2pd, please check the documentation for details.)
 
 After installation you'll find the `faust2pd` executable in `/opt/local/bin` (which will be on your `PATH` so that you can run it on the command line), and the pd-pure and pd-faust externals will be in `/opt/local/lib/pd/extra`.
 
@@ -146,7 +146,7 @@ For Purr Data a.k.a. Pd-l2ork you'll have to substitute `Pd-l2ork` for `Pd`, i.e
     ln -s /opt/local/lib/pd/extra/pure* ~/Library/Pd-l2ork
     ln -s /opt/local/lib/pd/extra/faust ~/Library/Pd-l2ork
 
-Please note that after installation, pd-pure and, if you installed it, pd-faust still need to be *activated* by adding them to Pd's startup libraries, as described in the [pd-pure](https://puredocs.bitbucket.io/pd-pure.html) and [pd-faust](https://puredocs.bitbucket.io/pd-faust.html) documentation. The precise steps are slightly different depending on which Pd version you use, but generally you can just go to the `Startup` options in the `Preferences` dialog and add `pure` and, if you installed it, `faust/pdfaust` there, in that order. Another possibility is to add the options `-lib pure -lib faust/pdfaust` in the `Startup flags` field.
+Please note that after installation, pd-pure and, if you installed it, pd-faust still need to be *activated* by adding them to Pd's startup libraries, as described in the [pd-pure](https://agraef.github.io/pure-docs/pd-pure.html) and [pd-faust](https://agraef.github.io/pure-docs/pd-faust.html) documentation. The precise steps are slightly different depending on which Pd version you use, but generally you can just go to the `Startup` options in the `Preferences` dialog and add `pure` and, if you installed it, `faust/pdfaust` there, in that order. Another possibility is to add the options `-lib pure -lib faust/pdfaust` in the `Startup flags` field.
 
 After committing these changes and restarting the Pd application you should see something similar to the following message in the Pd main window, which indicates that pd-pure was loaded and is ready to go:
 

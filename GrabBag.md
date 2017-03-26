@@ -14,19 +14,19 @@ Pure includes configuration files for several popular text editors and syntax hi
 
 Editors:
 
-- [Emacs](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure/etc/pure-mode.el.in)
-- [GEdit](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure/etc/pure.lang)
-- [Kate](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure/etc/pure.xml)
-- [Nano](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure/etc/pure.nanorc)
+- [Emacs](https://github.com/agraef/pure-lang/tree/master/pure/etc/pure-mode.el.in)
+- [GEdit](https://github.com/agraef/pure-lang/tree/master/pure/etc/pure.lang)
+- [Kate](https://github.com/agraef/pure-lang/tree/master/pure/etc/pure.xml)
+- [Nano](https://github.com/agraef/pure-lang/tree/master/pure/etc/pure.nanorc)
 - [Sublime Text](https://bitbucket.org/agraef/sublime-pure) (this is a port of Adam Sanderson's [TextMate bundle](http://endofline.wordpress.com/2009/09/03/textmate-bundle-for-pure/), see below)
 - [TeXmacs](TeXmacs) (this is described on its own wiki page)
-- [Vim](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure/etc/pure.vim)
+- [Vim](https://github.com/agraef/pure-lang/tree/master/pure/etc/pure.vim)
 
 Highlighters:
 
-- [a2ps](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure/etc/pure.ssh)
-- [Highlight](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure/etc/pure-highlight.lang)
-- [Pygments](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure/etc/pure.py)
+- [a2ps](https://github.com/agraef/pure-lang/tree/master/pure/etc/pure.ssh)
+- [Highlight](https://github.com/agraef/pure-lang/tree/master/pure/etc/pure-highlight.lang)
+- [Pygments](https://github.com/agraef/pure-lang/tree/master/pure/etc/pure.py)
 
 Support for other editing environments is provided by third parties:
  

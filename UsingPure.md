@@ -40,7 +40,7 @@ Each expression to be evaluated must be terminated with a semicolon. You can als
     6
     [4,5,6,7]
 
-(Note that `!` and `!!` are Pure's indexing and slicing operations. These are all defined in the standard [prelude](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure/lib/prelude.pure). You can find a brief overview of some common operations [here](PureIntro).)
+(Note that `!` and `!!` are Pure's indexing and slicing operations. These are all defined in the standard [prelude](https://github.com/agraef/pure-lang/tree/master/pure/lib/prelude.pure). You can find a brief overview of some common operations [here](PureIntro).)
 
 New functions can be defined just as easily. For instance, here's the Fibonacci function (this is a really inefficient implementation, but it does the job for smaller values of n, and is good enough for illustration purposes):
 
@@ -144,7 +144,7 @@ Lines beginning with `**` indicate that the evaluation was interrupted to show t
 
 In the above example we just kept hitting the carriage return key to walk through the evaluation step by step. But at the debugger prompt `:` you can also enter various special debugger commands, e.g., to print and navigate the call stack, step over the current call, or continue the evaluation unattended until you hit another breakpoint. If you know other source level debuggers like gdb then you should feel right at home.
 
-More information about the debugger can be found in the [Pure Manual](https://puredocs.bitbucket.io/pure.html#debugging).
+More information about the debugger can be found in the [Pure Manual](https://agraef.github.io/pure-docs/pure.html#debugging).
 
 ## Running Scripts from the Shell
 
@@ -169,7 +169,7 @@ The interpreter can also create native executables which can be run from the she
     $ pure -c myscript.pure -o myscript
     $ ./myscript
 
-This considerably reduces startup times and lets you deploy Pure programs on systems without an installation of the Pure interpreter (the runtime library is still needed, though). Please refer to the [Pure Manual](https://puredocs.bitbucket.io/pure.html#compiling-scripts) for details.
+This considerably reduces startup times and lets you deploy Pure programs on systems without an installation of the Pure interpreter (the runtime library is still needed, though). Please refer to the [Pure Manual](https://agraef.github.io/pure-docs/pure.html#compiling-scripts) for details.
 
 A number of other command line options are available; try `pure -h` for a list of those.
 
@@ -206,14 +206,14 @@ To run the script now just type `Ctrl-C Ctrl-K`. This will open a `**pure-eval**
 
 As of Pure 0.56, it's also possible to run Pure as a plugin in [GNU TeXmacs](http://www.texmacs.org/), the free scientific editor. This is especially useful if you also have the Pure [Octave](Octave) and [Reduce](Reduce) modules installed, which equip Pure with numeric and symbolic computing capabilities as well as plotting and mathematical typesetting functionality. Math input and output are both supported, so that you can make your Pure scripts and the printed results look like real mathematical formulas. Please check the [TeXmacs](TeXmacs) wiki page for more details.
 
-The Pure TeXmacs plugin is included in the Pure base package; information on how to get this plugin up and running can be found in the [installation instructions](https://puredocs.bitbucket.io/install.html#texmacs-plugin). Here's a TeXmacs screenshot showing a Pure session with Reduce, Octave and
+The Pure TeXmacs plugin is included in the Pure base package; information on how to get this plugin up and running can be found in the [installation instructions](https://agraef.github.io/pure-docs/install.html#texmacs-plugin). Here's a TeXmacs screenshot showing a Pure session with Reduce, Octave and
 Gnuplot:
 
 ![TeXmacs](texmacs.png)
 
 ## Other Text Editors
 
-Syntax highlighting support is available for a number of other popular text editors, such as [Vim](http://www.vim.org/), [Gedit](http://www.gnome.org/projects/gedit/) and [Kate](http://www.kate-editor.org/). The Kate support is particularly nice because it also provides code folding for comments and block structure. See the [etc](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure/etc) directory in the sources. Installation instructions are contained in the language files. Here's a screenshot showing Kate with a Pure script loaded:
+Syntax highlighting support is available for a number of other popular text editors, such as [Vim](http://www.vim.org/), [Gedit](http://www.gnome.org/projects/gedit/) and [Kate](http://www.kate-editor.org/). The Kate support is particularly nice because it also provides code folding for comments and block structure. See the [etc](https://github.com/agraef/pure-lang/tree/master/pure/etc) directory in the sources. Installation instructions are contained in the language files. Here's a screenshot showing Kate with a Pure script loaded:
 
 ![Kate](pure-kate.png)
 

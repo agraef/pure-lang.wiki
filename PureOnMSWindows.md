@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This page describes how to install and run Pure on a Windows machine. Already known issues are named and if possible solutions are given. More information about running and using Pure can also be found in the [documentation](https://puredocs.bitbucket.io/), in particular check the [Running Pure on Windows](https://puredocs.bitbucket.io/windows.html) and [Using PurePad](https://puredocs.bitbucket.io/purepad.html) sections for further details.
+This page describes how to install and run Pure on a Windows machine. Already known issues are named and if possible solutions are given. More information about running and using Pure can also be found in the [documentation](https://agraef.github.io/pure-docs/), in particular check the [Running Pure on Windows](https://agraef.github.io/pure-docs/windows.html) and [Using PurePad](https://agraef.github.io/pure-docs/purepad.html) sections for further details.
 
 
 ## Installing Pure

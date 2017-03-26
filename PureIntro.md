@@ -2,7 +2,7 @@
 
 This is just the executive summary. A much more comprehensive overview of the language
 can be found in the
-[Pure Manual](https://puredocs.bitbucket.io/pure.html). Also, you may wish to refer to [Using Pure](UsingPure) for a quick introduction to the Pure interpreter.
+[Pure Manual](https://agraef.github.io/pure-docs/pure.html). Also, you may wish to refer to [Using Pure](UsingPure) for a quick introduction to the Pure interpreter.
 
 Pure is a rather simple language. Basically programs are just collections of
 term rewriting rules, which are used to reduce expressions to "normal form" in a symbolic fashion. This is explained in more detail on the [Rewriting](Rewriting) page. For convenience, Pure does offer some extensions to the basic term rewriting calculus, such as lexical bindings of local variables (`when` keyword) and functions (`with` keyword). In difference to most traditional languages, these local scopes can be tacked on to any expression. So, for instance, `foo x when x = bar y end with foo x = x+1; bar x = x-1 end` evaluates `foo x` in the context of the given definitions of the local variable `x` and the local functions `foo` and `bar`. Note that the local blocks are always terminated with the keyword `end`. (Unlike [Haskell](http://www.haskell.org), Pure is a free-format language.) Also note that, as in most modern FPLs, function applications are usually written in "curried" notation (`foo x y` rather than `foo(x,y)`).
@@ -15,9 +15,9 @@ operations which go beyond simple arithmetic and operations on scalars. Lists ar
 
 Lazy data structures such as streams (a.k.a. lazy lists) are supported through "futures", as in [Alice ML](http://www.ps.uni-sb.de/alice/). This makes it possible to work with infinite lists such as `1..inf` (the list of all positive integers) and enables some powerful programming techniques not available in mainstream languages. Pure also has a built-in macro facility which lets you define your own "special forms" featuring call-by-name argument passing. Of course, macros are defined using rewriting rules just like ordinary functions, but they are processed at compile time rather than runtime.
 
-The basic numeric types are (machine) integers, bigints and double precision floating point numbers; the [math.pure](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure/lib/math.pure) module from the [standard library](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure/lib) also provides support for complex and rational numbers. Strings like `"abc"` or `"Hello, world!\n"` are supported, too. These are always encoded in UTF-8 internally, so no separate type of Unicode strings is needed.
+The basic numeric types are (machine) integers, bigints and double precision floating point numbers; the [math.pure](https://github.com/agraef/pure-lang/tree/master/pure/lib/math.pure) module from the [standard library](https://github.com/agraef/pure-lang/tree/master/pure/lib) also provides support for complex and rational numbers. Strings like `"abc"` or `"Hello, world!\n"` are supported, too. These are always encoded in UTF-8 internally, so no separate type of Unicode strings is needed.
 
-Here is a brief rundown of frequently-used operations defined in the [prelude](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure/lib/prelude.pure):
+Here is a brief rundown of frequently-used operations defined in the [prelude](https://github.com/agraef/pure-lang/tree/master/pure/lib/prelude.pure):
 
 - `x+y`, `x*y`, etc.: The common arithmetic, relational and logical operators usually have the same notation as in C (except logical negation which is denoted `~`; consequently, inequality is denoted `~=`). Note that the `+` operator is also used to denote string and list concatenation in Pure.
 
@@ -36,7 +36,7 @@ provides a fairly complete set of customary list operations like `head`,
 `tail`, `drop`, `take`, `filter`, `map`, `foldl`, `foldr`, `scanl`, `scanr`,
 `zip`, `unzip`, etc., which make list programming so much fun in modern FPLs. In Pure, these also work on strings and matrices accordingly, although these data structures are internally represented as different kinds of C arrays for efficiency and easy interfacing to C.
 
-A complete description of the standard library can be found in the [Pure Library Manual](https://puredocs.bitbucket.io/purelib.html).
+A complete description of the standard library can be found in the [Pure Library Manual](https://agraef.github.io/pure-docs/purelib.html).
 
 Ok, this is hopefully enough to get you started reading Pure programs. Let's
 take a look at some [examples](Examples).

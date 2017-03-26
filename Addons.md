@@ -12,7 +12,7 @@ Packages of the interpreter and all addons are available for Ubuntu on [Launchpa
 
 Note that the Windows MSI package already includes a reasonably extensive selection of basic addon modules (provided that they are supported on Windows); at the time of this writing these are: pure-csv, pure-doc, pure-fastcgi, pure-faust, pure-ffi, pure-gen, pure-glpk, pure-gsl, pure-mpfr, pure-octave, pure-odbc, pure-readline, pure-reduce, pure-sockets, pure-sql3, pure-stldict, pure-stlmap, pure-stlvec, pure-xml. Some extra addons are also packaged separately for Windows, watch out for "Windows package" in the download links below.
 
-A classification of the available modules according to topic can be found in the [documentation](https://puredocs.bitbucket.io/).
+A classification of the available modules according to topic can be found in the [documentation](https://agraef.github.io/pure-docs/).
 
 ---
 
@@ -28,7 +28,7 @@ pure-doc is a simple source documentation and literate programming utility for P
 
 The basic idea is that you just comment your code as usual, but using RST markup instead of plain text. In addition, you can also designate literate programming fragments in your code, which will be translated to RST literal blocks automatically. You then run pure-doc on your source files to extract all marked up comments and the literate code blocks. The resulting RST source can then be processed with the docutils utilities like rst2html.py and rst2latex.py to create the documentation in a variety of formats.
 
-Documentation is available in [html](https://puredocs.bitbucket.io/pure-doc.html) format. The current sources are available [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-doc).
+Documentation is available in [html](https://agraef.github.io/pure-docs/pure-doc.html) format. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/pure-doc).
 
 **Download:** [pure-doc-0.7.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-doc-0.7.tar.gz)
 
@@ -38,7 +38,7 @@ Documentation is available in [html](https://puredocs.bitbucket.io/pure-doc.html
 
 pure-gen is a C interface generator for the Pure language. It takes a C header file as input and generates a corresponding Pure module with the constant definitions and extern declarations needed to use the C module from Pure. pure-gen can also generate FFI interfaces rather than externs (using the pure-ffi module, see below), and it can optionally create a C wrapper module which allows you to create interfaces to pretty much any code which can be called via C. Interfaces to C++ can be made using SWIG's new [C language module](http://swig.svn.sourceforge.net/viewvc/swig/branches/gsoc2008-maciekd/Doc/Manual/C.html) which can wrap arbitrary C++ libraries in C.
 
-pure-gen itself is written in Pure, but it uses a [C parser](http://www.sivity.net/projects/language.c) written in [Haskell](http://www.haskell.org). A manual page is included, you can also read this online in [html](https://puredocs.bitbucket.io/pure-gen.html) format. pure-gen is distributed under a BSD-style license, please see the [COPYING](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-gen/COPYING) file for details. The current sources are available [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-gen).
+pure-gen itself is written in Pure, but it uses a [C parser](http://www.sivity.net/projects/language.c) written in [Haskell](http://www.haskell.org). A manual page is included, you can also read this online in [html](https://agraef.github.io/pure-docs/pure-gen.html) format. pure-gen is distributed under a BSD-style license, please see the [COPYING](https://github.com/agraef/pure-lang/tree/master/pure-gen/COPYING) file for details. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/pure-gen).
 
 **Download:** [pure-gen-0.20.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-gen-0.20.tar.gz)
 
@@ -46,9 +46,9 @@ pure-gen itself is written in Pure, but it uses a [C parser](http://www.sivity.n
 
 **Author:** Albert Graef <aggraef at gmail.com>
 
-faust2pd is a little utility to generate "graph-on-parent" GUI abstractions from Faust programs which make it easier to use Faust signal processing units with Miller Puckette's [PureData](http://puredata.info/) (Pd). [Faust](http://faust.grame.fr/) is Yann Orlarey's functional language for real-time audio signal processing. (Pure also provides a direct Faust interface, see the [manual](https://puredocs.bitbucket.io/pure.html#interfacing-to-faust) for details.) The Pure faust2pd script is an enhanced version of an [earlier Q script](http://q-lang.sourceforge.net/examples.html#Pd).
+faust2pd is a little utility to generate "graph-on-parent" GUI abstractions from Faust programs which make it easier to use Faust signal processing units with Miller Puckette's [PureData](http://puredata.info/) (Pd). [Faust](http://faust.grame.fr/) is Yann Orlarey's functional language for real-time audio signal processing. (Pure also provides a direct Faust interface, see the [manual](https://agraef.github.io/pure-docs/pure.html#interfacing-to-faust) for details.) The Pure faust2pd script is an enhanced version of an [earlier Q script](http://q-lang.sourceforge.net/examples.html#Pd).
 
-The documentation is available online in [html](https://puredocs.bitbucket.io/faust2pd.html) format. faust2pd is distributed under GPLv3 (or later), please see the [COPYING](https://bitbucket.org/purelang/pure-lang/src/HEAD/faust2pd/COPYING) file for details. The current sources are available [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/faust2pd).
+The documentation is available online in [html](https://agraef.github.io/pure-docs/faust2pd.html) format. faust2pd is distributed under GPLv3 (or later), please see the [COPYING](https://github.com/agraef/pure-lang/tree/master/faust2pd/COPYING) file for details. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/faust2pd).
 
 **Download:** [faust2pd-2.15.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/faust2pd-2.15.tar.gz)  
 **Windows package:** [faust2pd-2.12-win32.zip](https://bitbucket.org/purelang/pure-lang/downloads/faust2pd-2.12-win32.zip)
@@ -63,7 +63,7 @@ These plugins let you use Pure as an embedded scripting language in other enviro
 
 This package provides a Pure plugin for [Gnumeric](http://projects.gnome.org/gnumeric/), the Gnome spreadsheet. The plugin allows you to extend Gnumeric with functions written in Pure, and also lets you use Gnumeric as a spreadsheet frontend to Pure. All Gnumeric data types are supported, as well as calling Gnumeric functions from Pure code and setting up asynchronous Pure data sources which are executed as background tasks.
 
-Documentation is available in [html](https://puredocs.bitbucket.io/gnumeric-pure.html) format. Please also see the [pure_func.pure](https://bitbucket.org/purelang/pure-lang/src/HEAD/gnumeric-pure/pure-func/pure_func.pure) scripts for some examples. The current sources are available [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/gnumeric-pure). Sample spreadsheets can be found in the [examples](https://bitbucket.org/purelang/pure-lang/src/HEAD/gnumeric-pure/examples) folder.
+Documentation is available in [html](https://agraef.github.io/pure-docs/gnumeric-pure.html) format. Please also see the [pure_func.pure](https://github.com/agraef/pure-lang/tree/master/gnumeric-pure/pure-func/pure_func.pure) scripts for some examples. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/gnumeric-pure). Sample spreadsheets can be found in the [examples](https://github.com/agraef/pure-lang/tree/master/gnumeric-pure/examples) folder.
 
 **Download:** [gnumeric-pure-0.16.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/gnumeric-pure-0.16.tar.gz)
 
@@ -75,7 +75,7 @@ Documentation is available in [html](https://puredocs.bitbucket.io/gnumeric-pure
 
 pd-faust is a collection of [Pd](http://puredata.info/) objects written using [pd-pure](#pd-pure) which lets you run [Faust](http://faust.grame.fr/) programs inside Pd. It combines the functionality of [pure-faust](#pure-faust) and [faust2pd](#faust2pd) in a single package, and also features dynamic reloading of Faust plugins, automatic generation of controller GUIs and MIDI/OSC controller mappings, as well as OSC-based controller automation. It thus provides a complete solution for interactively developing Faust dsps in Pd.
 
-pd-faust requires the [pd-pure](#pd-pure) and [pure-faust](#pure-faust) packages. The documentation is available online in [html](https://puredocs.bitbucket.io/pd-faust.html) format. The current sources are available [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pd-faust).
+pd-faust requires the [pd-pure](#pd-pure) and [pure-faust](#pure-faust) packages. The documentation is available online in [html](https://agraef.github.io/pure-docs/pd-faust.html) format. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/pd-faust).
 
 **Download:** [pd-faust-0.14.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pd-faust-0.14.tar.gz)  
 **Windows package:** [pd-faust-0.14-win32.zip](https://bitbucket.org/purelang/pure-lang/downloads/pd-faust-0.14-win32.zip)
@@ -88,7 +88,7 @@ pd-faust requires the [pd-pure](#pd-pure) and [pure-faust](#pure-faust) packages
 
 Pd a.k.a. [Pure Data](http://puredata.info/) is Miller Puckette's computer music and multimedia software which enables you to create interactive realtime applications in a convenient graphical programming environment. pd-pure is a Pure "loader" extension for Pd, which embeds the Pure interpreter in Pd, so that you can write Pd control and signal objects in Pure. It also offers "livecoding", i.e., the capability to reload your Pure scripts at any time while Pd keeps running. If you're into dataflow programming then this module provides you with an interesting graphical way to run Pure in Pd by simply "patching" Pure functions and other Pd objects together. On the one hand, this gives you a convenient "playground" for developing and testing Pure scripts, on the other hand you can also use it to develop fully-fledged graphical interactive multimedia applications using Pure.
 
-The documentation is available online in [html](https://puredocs.bitbucket.io/pd-pure.html) format. Like Pd itself, pd-pure is distributed under a BSD-style license, please see the [COPYING](https://bitbucket.org/purelang/pure-lang/src/HEAD/pd-pure/COPYING) file for details. The current sources are available [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pd-pure).
+The documentation is available online in [html](https://agraef.github.io/pure-docs/pd-pure.html) format. Like Pd itself, pd-pure is distributed under a BSD-style license, please see the [COPYING](https://github.com/agraef/pure-lang/tree/master/pd-pure/COPYING) file for details. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/pd-pure).
 
 **Download:** [pd-pure-0.24.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pd-pure-0.24.tar.gz)  
 **Windows package:** [pd-pure-0.24-win32.zip](https://bitbucket.org/purelang/pure-lang/downloads/pd-pure-0.24-win32.zip)
@@ -107,7 +107,7 @@ The following library modules can be used in Pure programs. They mostly provide 
 
 pure-audio is a digital audio interface for the Pure programming language. It currently includes wrappers for [PortAudio](http://www.portaudio.com/), [FFTW3](http://www.fftw.org/), [libsndfile](http://www.mega-nerd.com/libsndfile/) and [libsamplerate](http://www.mega-nerd.com/SRC/), as well as a `realtime` module which gives Pure scripts access to realtime scheduling on systems which have a pthreads library with the POSIX realtime threads extension.
 
-See the [README](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-audio/README) file for more information. pure-audio is distributed under a BSD-style license, please see the [COPYING](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-audio/COPYING) file for details. The current sources are available [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-audio).
+See the [README](https://github.com/agraef/pure-lang/tree/master/pure-audio/README) file for more information. pure-audio is distributed under a BSD-style license, please see the [COPYING](https://github.com/agraef/pure-lang/tree/master/pure-audio/COPYING) file for details. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/pure-audio).
 
 **Download:** [pure-audio-0.6.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-audio-0.6.tar.gz)  
 **Windows package:** [pure-audio-0.5.msi](https://bitbucket.org/purelang/pure-lang/downloads/pure-audio-0.5.msi)
@@ -120,7 +120,7 @@ This is a simple interface to [Avahi](http://avahi.org/), a [Zeroconf](http://en
 
 There's also a companion pure-bonjour module which implements the same API on top of [Bonjour](http://developer.apple.com/bonjour/), Apple's Zeroconf implementation.
 
-Documentation in html format is available [here](https://puredocs.bitbucket.io/pure-avahi.html) and  [here](https://puredocs.bitbucket.io/pure-bonjour.html). The current sources can be found [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-avahi) and [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-bonjour).
+Documentation in html format is available [here](https://agraef.github.io/pure-docs/pure-avahi.html) and  [here](https://agraef.github.io/pure-docs/pure-bonjour.html). The current sources can be found [here](https://github.com/agraef/pure-lang/tree/master/pure-avahi) and [here](https://github.com/agraef/pure-lang/tree/master/pure-bonjour).
 
 **Download:** [pure-avahi-0.3.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-avahi-0.3.tar.gz) (Linux), [pure-bonjour-0.1.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-bonjour-0.1.tar.gz) (Mac OS X)
 
@@ -128,12 +128,12 @@ Documentation in html format is available [here](https://puredocs.bitbucket.io/p
 
 **Author:** Eddie Rucker <erucker at bmc.edu>
 
-[pure-csv](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-csv/) is a module for reading and writing Comma Separated Value (CSV) files from within Pure. Please make sure to read the [README](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-csv/README) file in the package for installation instructions and take a peek in the examples sub-directory for module usage.
+[pure-csv](https://github.com/agraef/pure-lang/tree/master/pure-csv/) is a module for reading and writing Comma Separated Value (CSV) files from within Pure. Please make sure to read the [README](https://github.com/agraef/pure-lang/tree/master/pure-csv/README) file in the package for installation instructions and take a peek in the examples sub-directory for module usage.
 
 The module is based on the q-csv module which is loosely based on
 [Python's CSV module](http://docs.python.org/lib/module-csv.html). The module accepts quotes and field delimiters of more than one character as a means of handling Unicode. Currently, pure-csv has three built in dialects, [RFC4180](http://www.ietf.org/rfc/rfc4180.txt) standard, "default" (RFC4180 without '\r's), and "EXCEL" but provides a simple user interface for creating new dialects. Examples are provided with the accompanying documentation. Since the reading, writing, and conversion routines are written in C, operations are efficient.
 
-Documentation is available in [html](https://puredocs.bitbucket.io/pure-csv.html) format. pure-csv is distributed under a BSD-style license, please see the [COPYING](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-csv/COPYING) file for details.
+Documentation is available in [html](https://agraef.github.io/pure-docs/pure-csv.html) format. pure-csv is distributed under a BSD-style license, please see the [COPYING](https://github.com/agraef/pure-lang/tree/master/pure-csv/COPYING) file for details.
 
 Note that the routines may be abused for many purposes other than just importing and exporting data files. For example, they are useful for configuration and temporary data files.
 
@@ -147,7 +147,7 @@ Please send bug reports or questions to pure-lang@googlegroups.com.
 
 A [FastCGI](http://www.fastcgi.com/) interface, which is useful for developing server-side web applications with Pure. Compared to normal CGI scripts, this has the advantage that the script keeps running and may process as many requests from the web server as you like, in order to reduce startup times and enable caching techniques. Most ordinary CGI scripts can be converted to use FastCGI with minimal changes. Your server needs a FastCGI module to make this work; such modules are readily available for most popular web servers.
 
-Documentation is available [here](https://puredocs.bitbucket.io/pure-fastcgi.html). The current sources can be found [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-fastcgi).
+Documentation is available [here](https://agraef.github.io/pure-docs/pure-fastcgi.html). The current sources can be found [here](https://github.com/agraef/pure-lang/tree/master/pure-fastcgi).
 
 **Download:** [pure-fastcgi-0.6.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-fastcgi-0.6.tar.gz)
 
@@ -157,9 +157,9 @@ Documentation is available [here](https://puredocs.bitbucket.io/pure-fastcgi.htm
 
 pure-faust provides an interface to Yann Orlarey's [Faust](http://faust.grame.fr/) programming language, so that you can load and run Faust-generated signal processing modules in Pure. Faust is a functional programming language for real-time sound processing and synthesis developed at [Grame](http://www.grame.fr/) and distributed as GPL'ed software. With Faust you can develop signal processing algorithms in a high-level functional language, but still achieve a performance comparable to carefully handcrafted C routines.
 
-Please note that recent Pure versions also provide a [direct Faust interface](https://puredocs.bitbucket.io/pure.html#interfacing-to-faust) which includes the ability to inline Faust code in Pure programs. The built-in interface requires faust2, the latest Faust incarnation from Faust's git repository, which is still under development. pure-faust can be run on top of the built-in Faust interface, but also continues to work with mainline Faust. It provides an alternative interface which is tailored for applications which load Faust dsps dynamically at runtime.
+Please note that recent Pure versions also provide a [direct Faust interface](https://agraef.github.io/pure-docs/pure.html#interfacing-to-faust) which includes the ability to inline Faust code in Pure programs. The built-in interface requires faust2, the latest Faust incarnation from Faust's git repository, which is still under development. pure-faust can be run on top of the built-in Faust interface, but also continues to work with mainline Faust. It provides an alternative interface which is tailored for applications which load Faust dsps dynamically at runtime.
 
-This is a port of an earlier Q module. The current sources can be found [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-faust). Preliminary documentation is available online in [html](https://puredocs.bitbucket.io/pure-faust.html) format.
+This is a port of an earlier Q module. The current sources can be found [here](https://github.com/agraef/pure-lang/tree/master/pure-faust). Preliminary documentation is available online in [html](https://agraef.github.io/pure-docs/pure-faust.html) format.
 
 **Download:** [pure-faust-0.11.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-faust-0.11.tar.gz)
 
@@ -171,7 +171,7 @@ The [libffi](http://sourceware.org/libffi/) library provides a portable, high le
 
 This module provides an interface to libffi which enables you to call C functions from Pure and vice versa. It extends and complements Pure's built-in C interface in that it also handles C structs and makes Pure functions callable from C without writing a single line of C code. Moreover, depending on the libffi implementation, it may also be possible to call foreign languages other than C.
 
-Abridged documentation is available online in [html](https://puredocs.bitbucket.io/pure-ffi.html) format. The current sources are available [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-ffi).
+Abridged documentation is available online in [html](https://agraef.github.io/pure-docs/pure-ffi.html) format. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/pure-ffi).
 
 **Download:** [pure-ffi-0.14.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-ffi-0.14.tar.gz)
 
@@ -183,7 +183,7 @@ This is a straight wrapper of the [g2 graphics library](http://g2.sf.net/).
 
 g2 is a simple, no-frills 2D graphics library, distributed under the LGPL. Quoting from the g2 website, "it's easy to use, portable and supports PostScript, X11, PNG and Win32." Just the kind of thing that you need if you want to quickly knock out some basic graphics, and whipping out the almighty OpenGL or GTK/Cairo seems overkill.
 
-The current sources can be found [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-g2). Installation instructions can be found in the [README](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-g2/README) file, and the package also contains a few examples.
+The current sources can be found [here](https://github.com/agraef/pure-lang/tree/master/pure-g2). Installation instructions can be found in the [README](https://github.com/agraef/pure-lang/tree/master/pure-g2/README) file, and the package also contains a few examples.
 
 **Download:** [pure-g2-0.3.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-g2-0.3.tar.gz)
 
@@ -193,7 +193,7 @@ The current sources can be found [here](https://bitbucket.org/purelang/pure-lang
 
 pure-gl is Pure's interface to [OpenGL](http://www.opengl.org/), the well-known graphics library. It covers pretty much all of OpenGL, including the popular extensions. Extensions are loaded on demand, functions will throw an exception if they are not available in your OpenGL implementation.
 
-See the [README](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-gl/README) file for more information. pure-gl is distributed under a BSD-style license, please see the [COPYING](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-gl/COPYING) file for details. The current sources are available [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-gl).
+See the [README](https://github.com/agraef/pure-lang/tree/master/pure-gl/README) file for more information. pure-gl is distributed under a BSD-style license, please see the [COPYING](https://github.com/agraef/pure-lang/tree/master/pure-gl/COPYING) file for details. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/pure-gl).
 
 **Download:** [pure-gl-0.9.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-gl-0.9.tar.gz)  
 **Windows package:** [pure-gl-0.8.1.msi](https://bitbucket.org/purelang/pure-lang/downloads/pure-gl-0.8.1.msi)
@@ -202,7 +202,7 @@ See the [README](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-gl/READM
 
 **Author:** Jiri Spitz
 
-This module provides a feature complete GLPK interface for the Pure programming language, which lets you use all capabilities of the [GNU Linear Programming Kit](http://www.gnu.org/software/glpk) (GLPK) directly from Pure. The module is under development (the interface is more or less complete and working but the documentation is still under construction). pure-glpk is distributed under the GPLv3, please see the [COPYING](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-glpk/COPYING) file for details. You can find the current current sources [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-glpk).
+This module provides a feature complete GLPK interface for the Pure programming language, which lets you use all capabilities of the [GNU Linear Programming Kit](http://www.gnu.org/software/glpk) (GLPK) directly from Pure. The module is under development (the interface is more or less complete and working but the documentation is still under construction). pure-glpk is distributed under the GPLv3, please see the [COPYING](https://github.com/agraef/pure-lang/tree/master/pure-glpk/COPYING) file for details. You can find the current current sources [here](https://github.com/agraef/pure-lang/tree/master/pure-glpk).
 
 **Download:** [pure-glpk-0.5.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-glpk-0.4.tar.gz)
 
@@ -210,7 +210,7 @@ This module provides a feature complete GLPK interface for the Pure programming 
 
 **Author:** Kay-Uwe Kirstein
 
-This module provides an interface to the [Gnuplot](http://www.gnuplot.info/) plotting utility. Plot commands and the respective data is send to Gnuplot via stdin-pipe. The module is still under development, but provides basic 2d plotting functionality. 3d-plots (`splot`) are not directly supported, yet. pure-gplot needs a standard Gnuplot installation and is distributed under the GPLv3. Documentation is available in [html](https://puredocs.bitbucket.io/pure-gplot.html) format. The current sources can be found [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-gplot).
+This module provides an interface to the [Gnuplot](http://www.gnuplot.info/) plotting utility. Plot commands and the respective data is send to Gnuplot via stdin-pipe. The module is still under development, but provides basic 2d plotting functionality. 3d-plots (`splot`) are not directly supported, yet. pure-gplot needs a standard Gnuplot installation and is distributed under the GPLv3. Documentation is available in [html](https://agraef.github.io/pure-docs/pure-gplot.html) format. The current sources can be found [here](https://github.com/agraef/pure-lang/tree/master/pure-gplot).
 
 **Download:** [pure-gplot-0.1.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-gplot-0.1.tar.gz)
 
@@ -230,7 +230,7 @@ Building on Pure's GSL-compatible matrix support, this module aims to provide a 
 
 - Linear least-squares fitting. Multifitting is not available yet.
 
-You can find the current sources [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-gsl/). pure-gsl is distributed under the GPLv3 (or later), see the [COPYING](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-gsl/COPYING) file for details. Please also see the [README](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-gsl/README) file for installation instructions, and [gslexample.pure](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-gsl/examples/gslexample.pure) for some examples. Documentation is available in [html](https://puredocs.bitbucket.io/pure-gsl.html) format. 
+You can find the current sources [here](https://github.com/agraef/pure-lang/tree/master/pure-gsl/). pure-gsl is distributed under the GPLv3 (or later), see the [COPYING](https://github.com/agraef/pure-lang/tree/master/pure-gsl/COPYING) file for details. Please also see the [README](https://github.com/agraef/pure-lang/tree/master/pure-gsl/README) file for installation instructions, and [gslexample.pure](https://github.com/agraef/pure-lang/tree/master/pure-gsl/examples/gslexample.pure) for some examples. Documentation is available in [html](https://agraef.github.io/pure-docs/pure-gsl.html) format. 
 
 **Download:** [pure-gsl-0.12.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-gsl-0.12.tar.gz)
 
@@ -240,7 +240,7 @@ You can find the current sources [here](https://bitbucket.org/purelang/pure-lang
 
 pure-gtk is a collection of bindings to use the [GTK+](http://www.gtk.org) GUI toolkit version 2.x with Pure. The bindings include the gtk (+gdk), glib, atk, cairo and pango libraries, each in their own Pure module. At present these are just straight 1-1 wrappers of the C libraries, created with pure-gen. So they still lack some convenience, but they are perfectly usable already, and a higher-level API for accessing all the functionality will hopefully become available in time.
 
-Please see the [README](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-gtk/README) file for installation instructions and licensing conditions, and [hello.pure](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-gtk/examples/hello.pure) in the source for a basic example. The files [uiexample.pure](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-gtk/examples/uiexample.pure) and [uiexample.glade](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-gtk/examples/uiexample.glade) show how to run a GUI created with the [Glade](http://glade.gnome.org/) interface builder.
+Please see the [README](https://github.com/agraef/pure-lang/tree/master/pure-gtk/README) file for installation instructions and licensing conditions, and [hello.pure](https://github.com/agraef/pure-lang/tree/master/pure-gtk/examples/hello.pure) in the source for a basic example. The files [uiexample.pure](https://github.com/agraef/pure-lang/tree/master/pure-gtk/examples/uiexample.pure) and [uiexample.glade](https://github.com/agraef/pure-lang/tree/master/pure-gtk/examples/uiexample.glade) show how to run a GUI created with the [Glade](http://glade.gnome.org/) interface builder.
 
 Note that if your version of GTK+ and/or the support libraries differs widely from what I have then you may have to regenerate the headers with pure-gen (`make generate` does this). The present version of the bindings were created with GTK+ 2.24.4 on Ubuntu 11.04.
 
@@ -255,7 +255,7 @@ The [liblo](http://liblo.sourceforge.net/) library is a lightweight C implementa
 
 The Pure module provides complete Pure bindings of liblo (`lo.pure`) along with a more high-level interface which makes it easy to implement both OSC clients and servers (`osc.pure`).
 
-Abridged documentation is available online in [html](https://puredocs.bitbucket.io/pure-liblo.html) format. The current sources are available [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-liblo).
+Abridged documentation is available online in [html](https://agraef.github.io/pure-docs/pure-liblo.html) format. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/pure-liblo).
 
 **Download:** [pure-liblo-0.9.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-liblo-0.9.tar.gz)  
 **Windows package:** [pure-liblo-0.8.msi](https://bitbucket.org/purelang/pure-lang/downloads/pure-liblo-0.8.msi)
@@ -266,7 +266,7 @@ Abridged documentation is available online in [html](https://puredocs.bitbucket.
 
 This package provides a Pure module for David Robillard's [Lilv](http://drobilla.net/software/lilv/), a library for LV2 plugin host writers. [LV2](http://lv2plug.in/) is the new audio and MIDI plugin standard for Linux and other Unix-like systems, successor of the venerable LADSPA standard. This Pure module lets you write LV2 plugin hosts in Pure, so that you can run LV2 plugins with Pure.
 
-Abridged documentation is available online in [html](https://puredocs.bitbucket.io/pure-lilv.html) format. The current sources are available [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-lilv). A companion module for writing LV2 plugins in Pure is also available; please check the pure-lv2 package below.
+Abridged documentation is available online in [html](https://agraef.github.io/pure-docs/pure-lilv.html) format. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/pure-lilv). A companion module for writing LV2 plugins in Pure is also available; please check the pure-lv2 package below.
 
 **Download:** [pure-lilv-0.4.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-lilv-0.4.tar.gz)  
 
@@ -276,7 +276,7 @@ Abridged documentation is available online in [html](https://puredocs.bitbucket.
 
 This package provides a generic LV2 plugin wrapper for Pure which can be linked with batch-compiled Pure scripts to obtain LV2 plugin modules. For convenience, a shell script named pure2lv2 is included, which lets you compile the plugin and turn it into a complete LV2 bundle (consisting of an LV2 plugin manifest and the plugin binary), ready to be loaded by any LV2 host.
 
-Abridged documentation is available online in [html](https://puredocs.bitbucket.io/pure-lv2.html) format. The current sources are available [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-lv2). A companion module for writing LV2 plugin *hosts* in Pure is also available; please check the pure-lilv package above.
+Abridged documentation is available online in [html](https://agraef.github.io/pure-docs/pure-lv2.html) format. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/pure-lv2). A companion module for writing LV2 plugin *hosts* in Pure is also available; please check the pure-lilv package above.
 
 **Download:** [pure-lv2-0.2.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-lv2-0.2.tar.gz)  
 
@@ -286,7 +286,7 @@ Abridged documentation is available online in [html](https://puredocs.bitbucket.
 
 pure-midi is Pure's interface to [MIDI](http://home.roadrunner.com/~jgglatt/), the "Musical Instrument Digital Interface". This module enables you to process MIDI data from hardware devices and other MIDI applications in realtime and also provides support for reading and writing standard MIDI files. To these ends, it provides wrappers around Roger B. Dannenberg's PortMidi library (part of the [PortMedia](http://portmedia.sourceforge.net/) project) and David G. Slomin's midifile library (from his [MIDI Utilities](http://public.sreal.com:8000/~div/midi-utilities/) package).
 
-See the [README](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-midi/README) file for more information. pure-midi is distributed under a BSD-style license, please see the [COPYING](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-midi/COPYING) file for details. The current sources are available [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-midi).
+See the [README](https://github.com/agraef/pure-lang/tree/master/pure-midi/README) file for more information. pure-midi is distributed under a BSD-style license, please see the [COPYING](https://github.com/agraef/pure-lang/tree/master/pure-midi/COPYING) file for details. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/pure-midi).
 
 **Download:** [pure-midi-0.6.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-midi-0.6.tar.gz)  
 **Windows package:** [pure-midi-0.6.msi](https://bitbucket.org/purelang/pure-lang/downloads/pure-midi-0.6.msi)
@@ -297,7 +297,7 @@ See the [README](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-midi/REA
 
 pure-mpfr is an interface to the [GNU mpfr](http://www.mpfr.org/) library for performing multiprecision floating point arithmetic with proper rounding. The module plugs into Pure's numeric tower, overloading some of the operations in the math.pure module in order to provide seamless integration of mpfr numbers with the Pure language. The desired precision can be changed on the fly, and the module hooks into the interpreter to pretty-print mpfr numbers in decimal format.
 
-The current sources can be found [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-mpfr), and documentation in html format is available [here](https://puredocs.bitbucket.io/pure-mpfr.html).
+The current sources can be found [here](https://github.com/agraef/pure-lang/tree/master/pure-mpfr), and documentation in html format is available [here](https://agraef.github.io/pure-docs/pure-mpfr.html).
 
 **Download:** [pure-mpfr-0.5.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-mpfr-0.5.tar.gz)
 
@@ -307,7 +307,7 @@ The current sources can be found [here](https://bitbucket.org/purelang/pure-lang
 
 This module provides an interface to [Octave](http://www.octave.org/), the premier open source numeric math software. It embeds the full Octave interpreter into your Pure programs. You can execute arbitrary Octave code, exchange data between Pure and Octave, execute Octave functions directly from Pure (including support for Octave "inline" functions), and also call Pure functions from Octave. The mapping between Pure and Octave data such as matrices and strings is straightforward and handled automatically.
 
-The current sources can be found [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-octave). pure-octave is distributed under the GPLv3 (or later), see the [COPYING](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-octave/COPYING) file for details. Documentation in html format is available [here](https://puredocs.bitbucket.io/pure-octave.html).
+The current sources can be found [here](https://github.com/agraef/pure-lang/tree/master/pure-octave). pure-octave is distributed under the GPLv3 (or later), see the [COPYING](https://github.com/agraef/pure-lang/tree/master/pure-octave/COPYING) file for details. Documentation in html format is available [here](https://agraef.github.io/pure-docs/pure-octave.html).
 
 **Download:** [pure-octave-0.8.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-octave-0.8.tar.gz)
 
@@ -315,7 +315,7 @@ The current sources can be found [here](https://bitbucket.org/purelang/pure-lang
 
 **Authors:** Albert Graef <aggraef at gmail.com>, Jiri Spitz
 
-A port of Q's [ODBC](http://en.wikipedia.org/wiki/Open_Database_Connectivity) module, which provides access to all ODBC-capable databases, including [MySQL](http://www.mysql.com/), [PostgreSQL](http://www.postgresql.org/) and [SQLite](http://www.sqlite.org/) (via the [SQLite ODBC driver](http://www.ch-werner.de/sqliteodbc)). Documentation is available online in [html](https://puredocs.bitbucket.io/pure-odbc.html) format. The current sources can be found [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-odbc/).
+A port of Q's [ODBC](http://en.wikipedia.org/wiki/Open_Database_Connectivity) module, which provides access to all ODBC-capable databases, including [MySQL](http://www.mysql.com/), [PostgreSQL](http://www.postgresql.org/) and [SQLite](http://www.sqlite.org/) (via the [SQLite ODBC driver](http://www.ch-werner.de/sqliteodbc)). Documentation is available online in [html](https://agraef.github.io/pure-docs/pure-odbc.html) format. The current sources can be found [here](https://github.com/agraef/pure-lang/tree/master/pure-odbc/).
 
 **Download:** [pure-odbc-0.10.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-odbc-0.10.tar.gz)
 
@@ -323,7 +323,7 @@ A port of Q's [ODBC](http://en.wikipedia.org/wiki/Open_Database_Connectivity) mo
 
 **Author:** Rob Hubbard, Jiri Spitz
 
-A rational number library, originally written by Rob Hubbard for Q, ported to Pure by Jiri Spitz. Provides a wealth of additional functions useful for dealing with rational numbers, including continued fractions, various approximation routines, string formatting and evaluation and support for complex rationals. Please see the [documentation](https://puredocs.bitbucket.io/pure-rational.html) for details. The current sources can be found [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-rational/).
+A rational number library, originally written by Rob Hubbard for Q, ported to Pure by Jiri Spitz. Provides a wealth of additional functions useful for dealing with rational numbers, including continued fractions, various approximation routines, string formatting and evaluation and support for complex rationals. Please see the [documentation](https://agraef.github.io/pure-docs/pure-rational.html) for details. The current sources can be found [here](https://github.com/agraef/pure-lang/tree/master/pure-rational/).
 
 **Download:** [pure-rational-0.1.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-rational-0.1.tar.gz)
 
@@ -331,7 +331,7 @@ A rational number library, originally written by Rob Hubbard for Q, ported to Pu
 
 **Author:** Albert Graef <aggraef at gmail.com>
 
-A simple interface to the GNU readline and BSD editline libraries. The current sources can be found [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-readline/). (Please note that while pure-readline itself is just a few lines of trivial glue code released under a simple all-permissive license, it needs to be linked against either GNU readline or BSD editline, so if you use this module then you are also bound by the corresponding license terms, which means GPLv3+ in the case of readline, and the BSD license in the case of editline.)
+A simple interface to the GNU readline and BSD editline libraries. The current sources can be found [here](https://github.com/agraef/pure-lang/tree/master/pure-readline/). (Please note that while pure-readline itself is just a few lines of trivial glue code released under a simple all-permissive license, it needs to be linked against either GNU readline or BSD editline, so if you use this module then you are also bound by the corresponding license terms, which means GPLv3+ in the case of readline, and the BSD license in the case of editline.)
 
 **Download:** [pure-readline-0.3.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-readline-0.3.tar.gz)
 
@@ -341,7 +341,7 @@ A simple interface to the GNU readline and BSD editline libraries. The current s
 
 An interface to [REDUCE](http://reduce-algebra.com/), the venerable computer algebra system which is still going strong. This module embeds the REDUCE system in Pure, so that you can employ Pure as a full-featured computer algebra system. With Pure 0.56 and later this module can also be used in conjunction with the Pure [TeXmacs](TeXmacs) plugin. Please note that this module is still somewhat experimental, but the basic functionality already works, and the package includes some examples illustrating its use.
 
-More information can be found in the [online documentation](https://puredocs.bitbucket.io/pure-reduce.html). The current sources can be found [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-reduce).
+More information can be found in the [online documentation](https://agraef.github.io/pure-docs/pure-reduce.html). The current sources can be found [here](https://github.com/agraef/pure-lang/tree/master/pure-reduce).
 
 **Download:** [pure-reduce-0.4.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-reduce-0.4.tar.gz)  
 **Mac OS X package:** [pure-reduce-0.4-macosx-x86_64.zip](https://bitbucket.org/purelang/pure-lang/downloads/pure-reduce-0.4-macosx-x86_64.zip)
@@ -354,7 +354,7 @@ A stripped-down Reduce package which is sufficient to build the Reduce library a
 
 A Pure interface to the Berkeley socket functions. Provides most of the core functionality, so you can create sockets for both stream and datagram based protocols and use these to transmit messages. Unix-style file sockets are also available if the host system supports them.
 
-Documentation in html format is available [here](https://puredocs.bitbucket.io/pure-sockets.html). The current sources can be found [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-sockets).
+Documentation in html format is available [here](https://agraef.github.io/pure-docs/pure-sockets.html). The current sources can be found [here](https://github.com/agraef/pure-lang/tree/master/pure-sockets).
 
 **Download:** [pure-sockets-0.7.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-sockets-0.7.tar.gz)
 
@@ -364,7 +364,7 @@ Documentation in html format is available [here](https://puredocs.bitbucket.io/p
 
 Sql3 is an interface to the popular [Sqlite3](http://www.sqlite.org/) database. The module provides a minimal wrapper around Sqlite3's C interface which is designed to give the developer access to all of Sqlite3's features in a way that is convenient for Pure programmers. It provides a handful of convenience functions that make the "core" functions in the interface easier to use, while at the same time "keeping out of the way" so the user can tap into the rest of the C interface directly.
 
-The current sources can be found [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-sql3). Documentation in html format is available [here](https://puredocs.bitbucket.io/pure-sql3.html).
+The current sources can be found [here](https://github.com/agraef/pure-lang/tree/master/pure-sql3). Documentation in html format is available [here](https://agraef.github.io/pure-docs/pure-sql3.html).
 
 **Download:** [pure-sql3-0.5.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-sql3-0.5.tar.gz)
 
@@ -374,7 +374,7 @@ The current sources can be found [here](https://bitbucket.org/purelang/pure-lang
 
 This package provides a light-weight, no frills interface to the C++ dictionary containers `map` and `unordered_map`, see the [C++ standard library documentation](http://en.cppreference.com/w/cpp) for details. The `stldict` module makes these data structures available in Pure land and equips them with a (more or less) idiomatic Pure container interface.
 
-Documentation in html format is available [here](https://puredocs.bitbucket.io/pure-stldict.html). The current sources can be found [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-stldict).
+Documentation in html format is available [here](https://agraef.github.io/pure-docs/pure-stldict.html). The current sources can be found [here](https://github.com/agraef/pure-lang/tree/master/pure-stldict).
 
 **Download:** [pure-stldict-0.8.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-stldict-0.8.tar.gz)
 
@@ -384,7 +384,7 @@ Documentation in html format is available [here](https://puredocs.bitbucket.io/p
 
 The C++ [Standard Template Library](http://www.cplusplus.com/reference/stl/) ("STL") is a library of generic containers (data structures designed for storing other objects) and a rich set of generic algorithms that operate on them. pure-stllib provides Pure interfaces to a selection of containers from the library, specialized to hold pointers to arbitrary Pure expressions. pure-stlvec is a Pure interface to C++'s vector and the STL algorithms that act on them. pure-stlmap is an interface to six (of the eight) of C++'s associative containers: map, set, multimap, multiset, unordered_map and unordered_set.
 
-The current sources can be found [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-stllib). Documentation in html format is available [here](https://puredocs.bitbucket.io/pure-stllib.html).
+The current sources can be found [here](https://github.com/agraef/pure-lang/tree/master/pure-stllib). Documentation in html format is available [here](https://agraef.github.io/pure-docs/pure-stllib.html).
 
 **Download:** [pure-stllib-0.6.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-stllib-0.6.tar.gz)
 
@@ -396,7 +396,7 @@ This is a much improved port of the Q Tk module which lets you develop GUI appli
 
 As a GUI toolkit, Tk is somewhat old-fashioned, but it has a really nice canvas widget and nothing beats Tcl's simplicity if you want to quickly knock out a GUI for your application. Also, the Pure module includes some special support for Peter Baum's [Gnocl](http://www.gnocl.org/) extension which turns Tcl into a frontend for GTK+/Gnome development and provides a convenient alternative to using Pure's GTK+ interface in a direct fashion. Another nice addition is [VTK](http://www.vtk.org/), a powerful open-source 3D visualization toolkit which comes with full Tcl/Tk bindings. Last but not least, Tcl offers its own extensions for almost every area of programming, so this module can also serve as a bridge to various non-GUI libraries.
 
-The current sources can be found [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-tk). Examples are included in the package, and you can also find some complete demo applications [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-tk-examples). Documentation in html format is available [here](https://puredocs.bitbucket.io/pure-tk.html).
+The current sources can be found [here](https://github.com/agraef/pure-lang/tree/master/pure-tk). Examples are included in the package, and you can also find some complete demo applications [here](https://github.com/agraef/pure-lang/tree/master/pure-tk-examples). Documentation in html format is available [here](https://agraef.github.io/pure-docs/pure-tk.html).
 
 **Download:** [pure-tk-0.5.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-tk-0.5.tar.gz)  
 **Windows package:** [pure-tk-0.3.msi](https://bitbucket.org/purelang/pure-lang/downloads/pure-tk-0.3.msi) (You'll also need [Tcl/Tk 8.5](http://www.tcl.tk/software/tcltk/8.5.html). Also, a Windows build of Gnocl 0.9.95 is included in the package. You can also get this as a separate download [here](https://bitbucket.org/purelang/pure-lang/downloads/gnocl0.9.95-win32.zip); this also includes the required libglade dll. Note that in order to use Gnocl on Windows, you'll also need [GTK+ for Windows](http://www.gtk.org/download).)  
@@ -410,6 +410,6 @@ The current sources can be found [here](https://bitbucket.org/purelang/pure-lang
 
 This is a port of Q's [XML](http://www.w3.org/TR/xml) module, which also includes support for [XSLT](http://www.w3.org/TR/xslt). The module provides a simplified interface to the [Gnome libxml2 and libxslt](http://xmlsoft.org/) libraries, and supplies all the necessary data structures and operations to inspect, create, modify and transform XML documents with ease.
 
-Documentation is available online in [html](https://puredocs.bitbucket.io/pure-xml.html) format. The current sources can be found [here](https://bitbucket.org/purelang/pure-lang/src/HEAD/pure-xml/).
+Documentation is available online in [html](https://agraef.github.io/pure-docs/pure-xml.html) format. The current sources can be found [here](https://github.com/agraef/pure-lang/tree/master/pure-xml/).
 
 **Download:** [pure-xml-0.7.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-xml-0.7.tar.gz)
