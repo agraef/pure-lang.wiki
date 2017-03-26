@@ -1,0 +1,41 @@
+diff -ru pandoc-1.5.1.1.orig/INSTALL pandoc-1.5.1.1/INSTALL
+--- pandoc-1.5.1.1.orig/INSTALL	2010-03-29 16:24:56.000000000 +0200
++++ pandoc-1.5.1.1/INSTALL	2013-02-18 09:36:51.791842964 +0100
+@@ -84,7 +84,7 @@
+ 
+ 3.  Build:
+ 
+-        runghc Setup.hs build
++        runghc Setup.hs build --ghc-options=-XFlexibleInstances
+ 
+ 4.  Build API documentation:
+ 
+diff -ru pandoc-1.5.1.1.orig/src/Text/Pandoc/Shared.hs pandoc-1.5.1.1/src/Text/Pandoc/Shared.hs
+--- pandoc-1.5.1.1.orig/src/Text/Pandoc/Shared.hs	2010-03-29 16:24:56.000000000 +0200
++++ pandoc-1.5.1.1/src/Text/Pandoc/Shared.hs	2013-02-18 09:18:32.187871213 +0100
+@@ -280,13 +280,13 @@
+              -- to avoid spurious blank space the note and immediately
+              -- following punctuation.
+              rest1Out <- if null rest1
+-                            then return empty
++                            then return PP.empty
+                             else listWriter rest1
+              rest2Wrapped <- if null rest2
+-                                then return empty
++                                then return PP.empty
+                                 else wrappedTeX includePercent listWriter (tail rest2)
+              noteText <- listWriter [note]
+-             return $ (firstpartWrapped <> if includePercent then PP.char '%' else empty) $$ 
++             return $ (firstpartWrapped <> if includePercent then PP.char '%' else PP.empty) $$ 
+                       (noteText <> rest1Out) $$
+                       rest2Wrapped
+ 
+@@ -307,7 +307,7 @@
+ 
+ -- | Converts a list of wrapped blocks to a Doc, with appropriate spaces around blocks.
+ wrappedBlocksToDoc :: [BlockWrapper] -> Doc
+-wrappedBlocksToDoc = foldr addBlock empty
++wrappedBlocksToDoc = foldr addBlock PP.empty
+      where addBlock (Pad d) accum | isEmpty accum = d
+            addBlock (Pad d) accum = d $$ text "" $$ accum
+            addBlock (Reg d) accum = d $$ accum
