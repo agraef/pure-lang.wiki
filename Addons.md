@@ -22,7 +22,7 @@ Some utility programs written with or for Pure.
 
 ### pure-doc
 
-**Author:** Albert Graef <aggraef at gmail.com>
+**Author:** Albert Graef \<aggraef at gmail.com\>
 
 pure-doc is a simple source documentation and literate programming utility for Pure. It is designed to be used with the excellent [docutils](http://docutils.sourceforge.net) tools and the gentle [RST](http://docutils.sourceforge.net/rst.html) markup format supported by these.
 
@@ -34,7 +34,7 @@ Documentation is available in [html](https://agraef.github.io/pure-docs/pure-doc
 
 ### pure-gen
 
-**Authors:** Albert Graef <aggraef at gmail.com>, Scott E. Dillard
+**Authors:** Albert Graef \<aggraef at gmail.com\>, Scott E. Dillard
 
 pure-gen is a C interface generator for the Pure language. It takes a C header file as input and generates a corresponding Pure module with the constant definitions and extern declarations needed to use the C module from Pure. pure-gen can also generate FFI interfaces rather than externs (using the pure-ffi module, see below), and it can optionally create a C wrapper module which allows you to create interfaces to pretty much any code which can be called via C. Interfaces to C++ can be made using SWIG's new [C language module](http://swig.svn.sourceforge.net/viewvc/swig/branches/gsoc2008-maciekd/Doc/Manual/C.html) which can wrap arbitrary C++ libraries in C.
 
@@ -44,7 +44,7 @@ pure-gen itself is written in Pure, but it uses a [C parser](http://www.sivity.n
 
 ### faust2pd
 
-**Author:** Albert Graef <aggraef at gmail.com>
+**Author:** Albert Graef \<aggraef at gmail.com\>
 
 faust2pd is a little utility to generate "graph-on-parent" GUI abstractions from Faust programs which make it easier to use Faust signal processing units with Miller Puckette's [PureData](http://puredata.info/) (Pd). [Faust](http://faust.grame.fr/) is Yann Orlarey's functional language for real-time audio signal processing. (Pure also provides a direct Faust interface, see the [manual](https://agraef.github.io/pure-docs/pure.html#interfacing-to-faust) for details.) The Pure faust2pd script is an enhanced version of an [earlier Q script](http://q-lang.sourceforge.net/examples.html#Pd).
 
@@ -59,7 +59,7 @@ These plugins let you use Pure as an embedded scripting language in other enviro
 
 ### gnumeric-pure
 
-**Author:** Albert Graef <aggraef at gmail.com>
+**Author:** Albert Graef \<aggraef at gmail.com\>
 
 This package provides a Pure plugin for [Gnumeric](http://projects.gnome.org/gnumeric/), the Gnome spreadsheet. The plugin allows you to extend Gnumeric with functions written in Pure, and also lets you use Gnumeric as a spreadsheet frontend to Pure. All Gnumeric data types are supported, as well as calling Gnumeric functions from Pure code and setting up asynchronous Pure data sources which are executed as background tasks.
 
@@ -71,7 +71,7 @@ Documentation is available in [html](https://agraef.github.io/pure-docs/gnumeric
 
 ### pd-faust
 
-**Author:** Albert Graef <aggraef at gmail.com>
+**Author:** Albert Graef \<aggraef at gmail.com\>
 
 pd-faust is a collection of [Pd](http://puredata.info/) objects written using [pd-pure](#pd-pure) which lets you run [Faust](http://faust.grame.fr/) programs inside Pd. It combines the functionality of [pure-faust](#pure-faust) and [faust2pd](#faust2pd) in a single package, and also features dynamic reloading of Faust plugins, automatic generation of controller GUIs and MIDI/OSC controller mappings, as well as OSC-based controller automation. It thus provides a complete solution for interactively developing Faust dsps in Pd.
 
@@ -84,7 +84,7 @@ pd-faust requires the [pd-pure](#pd-pure) and [pure-faust](#pure-faust) packages
 
 ### pd-pure
 
-**Author:** Albert Graef <aggraef at gmail.com>
+**Author:** Albert Graef \<aggraef at gmail.com\>
 
 Pd a.k.a. [Pure Data](http://puredata.info/) is Miller Puckette's computer music and multimedia software which enables you to create interactive realtime applications in a convenient graphical programming environment. pd-pure is a Pure "loader" extension for Pd, which embeds the Pure interpreter in Pd, so that you can write Pd control and signal objects in Pure. It also offers "livecoding", i.e., the capability to reload your Pure scripts at any time while Pd keeps running. If you're into dataflow programming then this module provides you with an interesting graphical way to run Pure in Pd by simply "patching" Pure functions and other Pd objects together. On the one hand, this gives you a convenient "playground" for developing and testing Pure scripts, on the other hand you can also use it to develop fully-fledged graphical interactive multimedia applications using Pure.
 
@@ -103,7 +103,7 @@ The following library modules can be used in Pure programs. They mostly provide 
 
 ### pure-audio
 
-**Author:** Albert Graef <aggraef at gmail.com>
+**Author:** Albert Graef \<aggraef at gmail.com\>
 
 pure-audio is a digital audio interface for the Pure programming language. It currently includes wrappers for [PortAudio](http://www.portaudio.com/), [FFTW3](http://www.fftw.org/), [libsndfile](http://www.mega-nerd.com/libsndfile/) and [libsamplerate](http://www.mega-nerd.com/SRC/), as well as a `realtime` module which gives Pure scripts access to realtime scheduling on systems which have a pthreads library with the POSIX realtime threads extension.
 
@@ -114,7 +114,7 @@ See the [README](https://github.com/agraef/pure-lang/tree/master/pure-audio/READ
 
 ### pure-avahi
 
-**Author:** Albert Graef <aggraef at gmail.com>
+**Author:** Albert Graef \<aggraef at gmail.com\>
 
 This is a simple interface to [Avahi](http://avahi.org/), a [Zeroconf](http://en.wikipedia.org/wiki/Zero-configuration_networking) implementation for Linux and other Un*x systems. The module lets you publish and query Zeroconf network services using Avahi, allowing you to establish connections for various kinds of TCP and UDP network services without having to manually configure network addresses. It is typically used along with the [pure-sockets](#pure-sockets) module which lets you create the network connections discovered with avahi.
 
@@ -126,7 +126,7 @@ Documentation in html format is available [here](https://agraef.github.io/pure-d
 
 ### pure-csv
 
-**Author:** Eddie Rucker <erucker at bmc.edu>
+**Author:** Eddie Rucker \<erucker at bmc.edu\>
 
 [pure-csv](https://github.com/agraef/pure-lang/tree/master/pure-csv/) is a module for reading and writing Comma Separated Value (CSV) files from within Pure. Please make sure to read the [README](https://github.com/agraef/pure-lang/tree/master/pure-csv/README) file in the package for installation instructions and take a peek in the examples sub-directory for module usage.
 
@@ -143,7 +143,7 @@ Please send bug reports or questions to pure-lang@googlegroups.com.
 
 ### pure-fastcgi
 
-**Author:** Albert Graef <aggraef at gmail.com>
+**Author:** Albert Graef \<aggraef at gmail.com\>
 
 A [FastCGI](http://www.fastcgi.com/) interface, which is useful for developing server-side web applications with Pure. Compared to normal CGI scripts, this has the advantage that the script keeps running and may process as many requests from the web server as you like, in order to reduce startup times and enable caching techniques. Most ordinary CGI scripts can be converted to use FastCGI with minimal changes. Your server needs a FastCGI module to make this work; such modules are readily available for most popular web servers.
 
@@ -153,7 +153,7 @@ Documentation is available [here](https://agraef.github.io/pure-docs/pure-fastcg
 
 ### pure-faust
 
-**Author:** Albert Graef <aggraef at gmail.com>
+**Author:** Albert Graef \<aggraef at gmail.com\>
 
 pure-faust provides an interface to Yann Orlarey's [Faust](http://faust.grame.fr/) programming language, so that you can load and run Faust-generated signal processing modules in Pure. Faust is a functional programming language for real-time sound processing and synthesis developed at [Grame](http://www.grame.fr/) and distributed as GPL'ed software. With Faust you can develop signal processing algorithms in a high-level functional language, but still achieve a performance comparable to carefully handcrafted C routines.
 
@@ -165,7 +165,7 @@ This is a port of an earlier Q module. The current sources can be found [here](h
 
 ### pure-ffi
 
-**Author:** Albert Graef <aggraef at gmail.com>
+**Author:** Albert Graef \<aggraef at gmail.com\>
 
 The [libffi](http://sourceware.org/libffi/) library provides a portable, high level programming interface to various calling conventions. This allows a programmer to call any function specified by a call interface description at run time.
 
@@ -177,7 +177,7 @@ Abridged documentation is available online in [html](https://agraef.github.io/pu
 
 ### pure-g2
 
-**Author:** Albert Graef <aggraef at gmail.com>
+**Author:** Albert Graef \<aggraef at gmail.com\>
 
 This is a straight wrapper of the [g2 graphics library](http://g2.sf.net/).
 
@@ -189,7 +189,7 @@ The current sources can be found [here](https://github.com/agraef/pure-lang/tree
 
 ### pure-gl
 
-**Authors:** Albert Graef <aggraef at gmail.com>, Scott E. Dillard
+**Authors:** Albert Graef \<aggraef at gmail.com\>, Scott E. Dillard
 
 pure-gl is Pure's interface to [OpenGL](http://www.opengl.org/), the well-known graphics library. It covers pretty much all of OpenGL, including the popular extensions. Extensions are loaded on demand, functions will throw an exception if they are not available in your OpenGL implementation.
 
@@ -216,7 +216,7 @@ This module provides an interface to the [Gnuplot](http://www.gnuplot.info/) plo
 
 ### pure-gsl
 
-**Authors:** Albert Graef <aggraef at gmail.com>, Eddie Rucker <erucker at bmc.edu>
+**Authors:** Albert Graef \<aggraef at gmail.com\>, Eddie Rucker \<erucker at bmc.edu\>
 
 Building on Pure's GSL-compatible matrix support, this module aims to provide a complete wrapper for the [GNU Scientific Library](http://www.gnu.org/software/gsl) which offers a wide range of mathematical routines useful for scientific programming, number crunching and signal processing applications. This is work in progress, only a small part of the interface is finished right now. Here is a brief summary of the operations which are implemented:
 
@@ -236,7 +236,7 @@ You can find the current sources [here](https://github.com/agraef/pure-lang/tree
 
 ### pure-gtk
 
-**Author:** Albert Graef <aggraef at gmail.com>
+**Author:** Albert Graef \<aggraef at gmail.com\>
 
 pure-gtk is a collection of bindings to use the [GTK+](http://www.gtk.org) GUI toolkit version 2.x with Pure. The bindings include the gtk (+gdk), glib, atk, cairo and pango libraries, each in their own Pure module. At present these are just straight 1-1 wrappers of the C libraries, created with pure-gen. So they still lack some convenience, but they are perfectly usable already, and a higher-level API for accessing all the functionality will hopefully become available in time.
 
@@ -249,7 +249,7 @@ Note that if your version of GTK+ and/or the support libraries differs widely fr
 
 ### pure-liblo
 
-**Author:** Albert Graef <aggraef at gmail.com>
+**Author:** Albert Graef \<aggraef at gmail.com\>
 
 The [liblo](http://liblo.sourceforge.net/) library is a lightweight C implementation of Berkeley's [OSC](http://opensoundcontrol.org/) ("Open Sound Control") protocol. It allows you to read and write OSC-formatted data across the network, and can also be used to communicate with various OSC-enabled devices and multimedia software in realtime.
 
@@ -262,7 +262,7 @@ Abridged documentation is available online in [html](https://agraef.github.io/pu
 
 ### pure-lilv
 
-**Author:** Albert Graef <aggraef at gmail.com>
+**Author:** Albert Graef \<aggraef at gmail.com\>
 
 This package provides a Pure module for David Robillard's [Lilv](http://drobilla.net/software/lilv/), a library for LV2 plugin host writers. [LV2](http://lv2plug.in/) is the new audio and MIDI plugin standard for Linux and other Unix-like systems, successor of the venerable LADSPA standard. This Pure module lets you write LV2 plugin hosts in Pure, so that you can run LV2 plugins with Pure.
 
@@ -272,7 +272,7 @@ Abridged documentation is available online in [html](https://agraef.github.io/pu
 
 ### pure-lv2
 
-**Author:** Albert Graef <aggraef at gmail.com>
+**Author:** Albert Graef \<aggraef at gmail.com\>
 
 This package provides a generic LV2 plugin wrapper for Pure which can be linked with batch-compiled Pure scripts to obtain LV2 plugin modules. For convenience, a shell script named pure2lv2 is included, which lets you compile the plugin and turn it into a complete LV2 bundle (consisting of an LV2 plugin manifest and the plugin binary), ready to be loaded by any LV2 host.
 
@@ -282,7 +282,7 @@ Abridged documentation is available online in [html](https://agraef.github.io/pu
 
 ### pure-midi
 
-**Author:** Albert Graef <aggraef at gmail.com>
+**Author:** Albert Graef \<aggraef at gmail.com\>
 
 pure-midi is Pure's interface to [MIDI](http://home.roadrunner.com/~jgglatt/), the "Musical Instrument Digital Interface". This module enables you to process MIDI data from hardware devices and other MIDI applications in realtime and also provides support for reading and writing standard MIDI files. To these ends, it provides wrappers around Roger B. Dannenberg's PortMidi library (part of the [PortMedia](http://portmedia.sourceforge.net/) project) and David G. Slomin's midifile library (from his [MIDI Utilities](http://public.sreal.com:8000/~div/midi-utilities/) package).
 
@@ -293,7 +293,7 @@ See the [README](https://github.com/agraef/pure-lang/tree/master/pure-midi/READM
 
 ### pure-mpfr
 
-**Author:** Albert Graef <aggraef at gmail.com>
+**Author:** Albert Graef \<aggraef at gmail.com\>
 
 pure-mpfr is an interface to the [GNU mpfr](http://www.mpfr.org/) library for performing multiprecision floating point arithmetic with proper rounding. The module plugs into Pure's numeric tower, overloading some of the operations in the math.pure module in order to provide seamless integration of mpfr numbers with the Pure language. The desired precision can be changed on the fly, and the module hooks into the interpreter to pretty-print mpfr numbers in decimal format.
 
@@ -303,7 +303,7 @@ The current sources can be found [here](https://github.com/agraef/pure-lang/tree
 
 ### pure-octave
 
-**Author:** Albert Graef <aggraef at gmail.com>
+**Author:** Albert Graef \<aggraef at gmail.com\>
 
 This module provides an interface to [Octave](http://www.octave.org/), the premier open source numeric math software. It embeds the full Octave interpreter into your Pure programs. You can execute arbitrary Octave code, exchange data between Pure and Octave, execute Octave functions directly from Pure (including support for Octave "inline" functions), and also call Pure functions from Octave. The mapping between Pure and Octave data such as matrices and strings is straightforward and handled automatically.
 
@@ -313,7 +313,7 @@ The current sources can be found [here](https://github.com/agraef/pure-lang/tree
 
 ### pure-odbc
 
-**Authors:** Albert Graef <aggraef at gmail.com>, Jiri Spitz
+**Authors:** Albert Graef \<aggraef at gmail.com\>, Jiri Spitz
 
 A port of Q's [ODBC](http://en.wikipedia.org/wiki/Open_Database_Connectivity) module, which provides access to all ODBC-capable databases, including [MySQL](http://www.mysql.com/), [PostgreSQL](http://www.postgresql.org/) and [SQLite](http://www.sqlite.org/) (via the [SQLite ODBC driver](http://www.ch-werner.de/sqliteodbc)). Documentation is available online in [html](https://agraef.github.io/pure-docs/pure-odbc.html) format. The current sources can be found [here](https://github.com/agraef/pure-lang/tree/master/pure-odbc/).
 
@@ -329,7 +329,7 @@ A rational number library, originally written by Rob Hubbard for Q, ported to Pu
 
 ### pure-readline
 
-**Author:** Albert Graef <aggraef at gmail.com>
+**Author:** Albert Graef \<aggraef at gmail.com\>
 
 A simple interface to the GNU readline and BSD editline libraries. The current sources can be found [here](https://github.com/agraef/pure-lang/tree/master/pure-readline/). (Please note that while pure-readline itself is just a few lines of trivial glue code released under a simple all-permissive license, it needs to be linked against either GNU readline or BSD editline, so if you use this module then you are also bound by the corresponding license terms, which means GPLv3+ in the case of readline, and the BSD license in the case of editline.)
 
@@ -337,7 +337,7 @@ A simple interface to the GNU readline and BSD editline libraries. The current s
 
 ### pure-reduce
 
-**Authors:** Albert Graef <aggraef at gmail.com>, Kurt Pagani <kp@scios.ch>
+**Authors:** Albert Graef \<aggraef at gmail.com\>, Kurt Pagani \<kp@scios.ch\>
 
 An interface to [REDUCE](http://reduce-algebra.com/), the venerable computer algebra system which is still going strong. This module embeds the REDUCE system in Pure, so that you can employ Pure as a full-featured computer algebra system. With Pure 0.56 and later this module can also be used in conjunction with the Pure [TeXmacs](TeXmacs) plugin. Please note that this module is still somewhat experimental, but the basic functionality already works, and the package includes some examples illustrating its use.
 
@@ -350,7 +350,7 @@ A stripped-down Reduce package which is sufficient to build the Reduce library a
 
 ### pure-sockets
 
-**Author:** Albert Graef <aggraef at gmail.com>
+**Author:** Albert Graef \<aggraef at gmail.com\>
 
 A Pure interface to the Berkeley socket functions. Provides most of the core functionality, so you can create sockets for both stream and datagram based protocols and use these to transmit messages. Unix-style file sockets are also available if the host system supports them.
 
@@ -360,7 +360,7 @@ Documentation in html format is available [here](https://agraef.github.io/pure-d
 
 ### pure-sql3
 
-**Author:** Peter Summerland, Albert Graef <aggraef at gmail.com>
+**Author:** Peter Summerland, Albert Graef \<aggraef at gmail.com\>
 
 Sql3 is an interface to the popular [Sqlite3](http://www.sqlite.org/) database. The module provides a minimal wrapper around Sqlite3's C interface which is designed to give the developer access to all of Sqlite3's features in a way that is convenient for Pure programmers. It provides a handful of convenience functions that make the "core" functions in the interface easier to use, while at the same time "keeping out of the way" so the user can tap into the rest of the C interface directly.
 
@@ -370,7 +370,7 @@ The current sources can be found [here](https://github.com/agraef/pure-lang/tree
 
 ### pure-stldict
 
-**Author:** Albert Graef <aggraef at gmail.com>
+**Author:** Albert Graef \<aggraef at gmail.com\>
 
 This package provides a light-weight, no frills interface to the C++ dictionary containers `map` and `unordered_map`, see the [C++ standard library documentation](http://en.cppreference.com/w/cpp) for details. The `stldict` module makes these data structures available in Pure land and equips them with a (more or less) idiomatic Pure container interface.
 
@@ -390,7 +390,7 @@ The current sources can be found [here](https://github.com/agraef/pure-lang/tree
 
 ### pure-tk
 
-**Author:** Albert Graef <aggraef at gmail.com>
+**Author:** Albert Graef \<aggraef at gmail.com\>
 
 This is a much improved port of the Q Tk module which lets you develop GUI applications with [Tcl/Tk](http://www.tcl.tk/). The module embeds a Tcl/Tk interpreter in your Pure programs.
 
@@ -406,7 +406,7 @@ The current sources can be found [here](https://github.com/agraef/pure-lang/tree
 
 ### pure-xml
 
-**Author:** Albert Graef <aggraef at gmail.com>
+**Author:** Albert Graef \<aggraef at gmail.com\>
 
 This is a port of Q's [XML](http://www.w3.org/TR/xml) module, which also includes support for [XSLT](http://www.w3.org/TR/xslt). The module provides a simplified interface to the [Gnome libxml2 and libxslt](http://xmlsoft.org/) libraries, and supplies all the necessary data structures and operations to inspect, create, modify and transform XML documents with ease.
 
