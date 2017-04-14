@@ -62,7 +62,7 @@ To compile Pure, you'll need the following tools and libraries:
 
 - The [GNU readline](http://cnswww.cns.cwru.edu/php/chet/readline/rltop.html) library, or some compatible replacement such as [BSD editline](http://www.thrysoee.dk/editline). This isn't a strict requirement, but without it you don't get command line editing in the interactive interpreter. We recommend GNU readline because it's easier to use and has full UTF-8 support, but in some situations BSD editline may be preferable for license reasons or because it's what the operating system provides.
 
-- [LLVM](http://llvm.org). This is the compiler backend Pure uses for its JIT compiler. You only need the LLVM tarball which contains the LLVM library as well as most of the LLVM toolchain. LLVM versions 2.5 thru 3.5 have all been tested extensively and are known to work with Pure. You can find all LLVM releases [here](http://llvm.org/releases/download.html). **Note:** LLVM 3.6 and later or **not** supported yet (cf. ticket #36).
+- [LLVM](http://llvm.org). This is the compiler backend Pure uses for its JIT compiler. You only need the LLVM tarball which contains the LLVM library as well as most of the LLVM toolchain. LLVM versions 2.5 thru 3.5 have all been tested extensively and are known to work with Pure. You can find all LLVM releases [here](http://llvm.org/releases/download.html). **Note:** LLVM 3.6 and later or **not** supported yet (cf. ticket #6).
 
 All dependencies listed above should be readily available for most Linux and BSD systems, except maybe LLVM for which we give some instructions below. Mac OS X users can find all dependencies including LLVM on MacPorts.
 
