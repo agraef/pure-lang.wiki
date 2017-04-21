@@ -130,7 +130,7 @@ For 64 bit Intel Macs, you'll need a 64 bit version of Pd, Pd-Extended or Pd-l2o
 
 * [Pd-0.43.4-extended-macosx106-x86_64.dmg](http://sourceforge.net/projects/pure-data/files/pd-extended/0.43.4/Pd-0.43.4-extended-macosx106-x86_64.dmg/download)
 
-* [pd-l2ork-2.1.1-osx-10.11-x86_64.dmg](https://github.com/agraef/purr-data/releases/download/2.1.1/pd-l2ork-2.1.1-osx-10.11-x86_64.dmg)
+* [pd-l2ork-2.1.2-osx-10.11-x86_64.dmg](https://github.com/agraef/purr-data/releases/download/2.1.2/pd-l2ork-2.1.2-osx-10.11-x86_64.dmg)
 
 These applications normally expect to find their externals on the Pd library path (usually `/Library/Pd` for system-wide and `~/Library/Pd` for personal installation on the Mac, please see the [Pd FAQ](http://puredata.info/docs/faq/how-do-i-install-externals-and-help-files) for details; for Pd-l2ork the directory is named `Library/Pd-l2ork` instead). So you need to tell them where to find the Pure-related externals installed from MacPorts. The easiest way to do this is to just add `/opt/local/lib/pd/extra` to the list of search paths in Pd's `Preferences` dialog.
 
@@ -174,7 +174,7 @@ The following packages are available:
 
 * [pure-tk-0.5-macosx-x86_64.zip](https://bitbucket.org/purelang/pure-lang/downloads/pure-tk-0.5-macosx-x86_64.zip): This is a version of the pure-tk module linked against the OS X Tcl/Tk 8.5 system libraries. Use this as a drop-in replacement for the pure-tk package from MacPorts. The files in this package go into the Pure library directory at `/opt/local/lib/pure`.
 
-* [gnocl-0.9.96-macosx-x86_64.zip](https://bitbucket.org/purelang/pure-lang/downloads/gnocl-0.9.96-macosx-x86_64.zip): This package contains the Gnocl Tcl module and some useful addon modules (GnoclBuilder, GnoclCanvas and GnoclGconf). They are linked against the OS X Tcl/Tk 8.5 system libraries and the Gnome and GTK libraries from MacPorts (you'll need at least libgnome, libgnomecanvas, libgnomeui, libglade2, libnotify and gconf). The package unzips into `Library/Tcl`, so it should be enough to just unzip the package in your home directory to have the package contents installed in the right locations.
+* [gnocl-0.9.96-macosx-x86_64.zip](https://bitbucket.org/purelang/pure-lang/downloads/gnocl-0.9.96-macosx-x86_64.zip): This package contains the Gnocl Tcl module and some useful addon modules (GnoclBuilder, GnoclCanvas and GnoclGconf). They are linked against the OS X Tcl/Tk 8.5 system libraries and the Gnome and GTK libraries from MacPorts (you'll need at least libgnome, libgnomecanvas, libgnomeui, libglade2, libnotify and gconf; the following command will install all of these: `sudo port install libgnome libgnomecanvas libgnomeui libglade2 libnotify`). The package unzips into `Library/Tcl`, so it should be enough to just unzip the package in your home directory to have the package contents installed in the right locations.
 
 * [vtk-6.1-tcltk-macosx-x86_64.zip](https://bitbucket.org/purelang/pure-lang/downloads/vtk-6.1-tcltk-macosx-x86_64.zip): This contains the Tcl/Tk modules from VTK along with all required libraries. They are linked against the OS X Tcl/Tk 8.5 system libraries. Like the Gnocl package, you can simply unzip this package in your home directory to have the files installed in your `~/Library/Tcl` folder.
 
