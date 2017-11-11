@@ -13,7 +13,7 @@ Packages for some older Ubuntu versions can also be found on the [Launchpad](htt
 Please follow the links above for detailed instructions. In brief, use the following commands to add the PPA to your system (shown examples are for Xenial, if you're using a different Ubuntu version then you need to change the suffix of the PPA name accordingly):
 
 ```
-sudo add-apt-repository ppa:dr-graef/pure.xenial
+sudo add-apt-repository ppa:dr-graef/pure-lang.xenial
 sudo apt-get update
 ```
 
