@@ -170,7 +170,7 @@ Here are some links to other software which also uses term rewriting as an under
 - [Maude](http://maude.cs.uiuc.edu/): A programming language supporting both equational and rewriting logic.
 - [Mozart/Oz](http://mozart.github.io/): A multi-paradigm constraint/logic programming language which also supports pattern-matching and rewriting.
 - [OBJ](http://www.cs.ucsd.edu/users/goguen/sys/obj.html): The mother of all algebraic programming and specification languages (actually, an entire family of languages supporting equational programming and theorem proving).
-- [OPAL](http://uebb.cs.tu-berlin.de/~opal/): A more modern algebraic programming language which also includes support for typical FP features such as currying and higher-order functions. (Dead link)
+- [OPAL](https://web.archive.org/web/20160527221023/http://projects.uebb.tu-berlin.de/opal/trac/): A more modern algebraic programming language which also includes support for typical FP features such as currying and higher-order functions. (Dead link)
 - [Otter](http://www.cs.unm.edu/~mccune/otter/): A theorem prover which has an embedded equational programming system.
 - [Q](http://q-lang.sf.net/): Pure's predecessor.
 - [Req](http://wry.me/~darius/): Darius Bacon's calculator programmable with rewrite rules.
