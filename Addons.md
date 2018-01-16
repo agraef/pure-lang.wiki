@@ -50,7 +50,7 @@ faust2pd is a little utility to generate "graph-on-parent" GUI abstractions from
 
 The documentation is available online in [html](https://agraef.github.io/pure-docs/faust2pd.html) format. faust2pd is distributed under GPLv3 (or later), please see the [COPYING](https://github.com/agraef/pure-lang/tree/master/faust2pd/COPYING) file for details. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/faust2pd).
 
-**Download:** [faust2pd-2.15.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/faust2pd-2.15.tar.gz)  
+**Download:** [faust2pd-2.16.tar.gz](https://github.com/agraef/pure-lang/releases/download/faust2pd-2.16/faust2pd-2.16.tar.gz)  
 **Windows package:** [faust2pd-2.12-win32.zip](https://bitbucket.org/purelang/pure-lang/downloads/faust2pd-2.12-win32.zip)
 
 ## Plugins
@@ -77,7 +77,7 @@ pd-faust is a collection of [Pd](http://puredata.info/) objects written using [p
 
 pd-faust requires the [pd-pure](#pd-pure) and [pure-faust](#pure-faust) packages. The documentation is available online in [html](https://agraef.github.io/pure-docs/pd-faust.html) format. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/pd-faust).
 
-**Download:** [pd-faust-0.14.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pd-faust-0.14.tar.gz)  
+**Download:** [pd-faust-0.15.tar.gz](https://github.com/agraef/pure-lang/releases/download/pd-faust-0.15/pd-faust-0.15.tar.gz)  
 **Windows package:** [pd-faust-0.14-win32.zip](https://bitbucket.org/purelang/pure-lang/downloads/pd-faust-0.14-win32.zip)
 
 ![pd-faust](pd-faust.png)
@@ -161,7 +161,7 @@ Please note that recent Pure versions also provide a [direct Faust interface](ht
 
 This is a port of an earlier Q module. The current sources can be found [here](https://github.com/agraef/pure-lang/tree/master/pure-faust). Preliminary documentation is available online in [html](https://agraef.github.io/pure-docs/pure-faust.html) format.
 
-**Download:** [pure-faust-0.11.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-faust-0.11.tar.gz)
+**Download:** [pure-faust-0.13.tar.gz](https://github.com/agraef/pure-lang/releases/download/pure-faust-0.13/pure-faust-0.13.tar.gz)
 
 ### pure-ffi
 
