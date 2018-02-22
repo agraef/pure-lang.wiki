@@ -1,6 +1,6 @@
 # Pure on MS Windows
 
-**This information is outdated.** It pertains to an older Windows build system and distribution. Please check the [Pure on Windows](PureOnWindows) for up-to-date information.
+**This information is outdated.** It pertains to an older Windows build system and distribution. Please check [Pure on Windows](PureOnWindows) for up-to-date information.
 
 ## Introduction
 
