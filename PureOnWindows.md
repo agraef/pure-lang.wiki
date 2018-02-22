@@ -1,0 +1,185 @@
+# Pure on MS Windows
+
+Pure readily compiles from source using the [msys2/mingw](http://www.msys2.org/) environment, please check the [instructions](#compilation-instructions) below. However, the easiest way to get started with Pure on Windows is by using the "one-click" installer.
+
+## One-Click Installer
+
+This package installs the Pure development environment into an existing msys2 installation. It also sets up the environment so that Pure can be run from the Windows command line.
+
+[pure-mingw32.exe](https://github.com/agraef/pure-lang/releases/download/pure-0.66/pure-mingw32.exe)
+
+Please note that this is a x86 (32 bit) version, but it should also work fine on all recent 64 bit Windows versions (Windows 10 has been tested). The package already includes all available [addon](#addons) packages. (Note, however, that the Pd-related packages are distributed separately, see [Pd and Friends](#pd-and-friends) below.)
+
+By default, the installation goes into `c:\msys64` (the default installation path for the 64 bit version of msys2), you will have to adjust this if your msys2 installation lives elsewhere.
+
+The one-click installer requires that you already installed msys2 including gcc and various utilities and libraries as detailed below. You can get msys2 from <http://www.msys2.org/>. Follow the installation instructions there to install msys2. After that, add the following packages inside the msys2 environment using `pacman`:
+
+    pacman -S --needed base-devel mingw-w64-i686-toolchain mingw-w64-i686-llvm35 mingw-w64-i686-emacs w3m
+
+The following additional libraries are needed to make most of the addon modules work:
+
+    pacman -S --needed mingw-w64-i686-glpk mingw-w64-i686-gsl mingw-w64-i686-libxml2 mingw-w64-i686-libxslt mingw-w64-i686-tcl mingw-w64-i686-tk
+
+Also install these for the multimedia modules (pure-audio, pure-midi):
+
+    pacman -S --needed mingw-w64-i686-fftw mingw-w64-i686-libsamplerate mingw-w64-i686-libsndfile mingw-w64-i686-portaudio mingw-w64-i686-portmidi
+
+Then launch the pure-mingw32 installer by double-clicking it. The installer will guide you through the installation and give you the opportunity to change the installation path and choose the package features that you want/need (base system, documentation, examples, data, math, multimedia).
+
+### Old Installer
+
+For the time being, there's also still the old one-click installer available which installs into the Program Files directory:
+
+[pure-0.66.msi](https://github.com/agraef/pure-lang/releases/download/pure-0.66/pure-0.66.msi)
+
+Please note that this distribution is not maintained any longer and the included addons are outdated.
+
+## Running Pure
+
+After finishing the installation try running `pure` from the command line to invoke the interpreter. At the interpreter's prompt, you can type expressions to be evaluated. For instance:
+
+```
+$ pure
+
+ __ \  |   |  __| _ \    Pure 0.66 (i686-w64-mingw32)
+ |   | |   | |    __/    Copyright (c) 2008-2017 by Albert Graef
+ .__/ \__,_|_|  \___|    (Type 'help' for help, 'help copying'
+_|                       for license information.)
+
+Loaded prelude from C:/msys64/mingw32/lib/pure/prelude.pure.
+
+> map (2^) (1..10);
+[2.0,4.0,8.0,16.0,32.0,64.0,128.0,256.0,512.0,1024.0]
+```
+
+To exit the interpreter, type `quit` or `Ctrl+Z` and Enter at the beginning of the interpreter's command line.
+
+The one-click installer comes with online documentation and examples (unless you deselected the corresponding features during installation). You can find these in your msys2 installation under `mingw32/share/doc/pure`. In addition, the `help` command in the Pure interpreter will fire up the online help in a browser. This uses the text-based browser [w3m](http://w3m.sourceforge.net/) by default, which you should have installed earlier. Note that in Windows, the `help` command will pop up w3m in a separate msys2 bash window. Use the `q` key to exit from w3m when done reading the online help.
+
+Of course, it's also possible to use your favorite web browser to read the online help instead. Just set the `PURE_HELP` environment variable to your preferred browser program. E.g., taking Firefox as an example, you can run this on the Windows command line:
+
+    set PATH=%PATH%;"C:\Program Files\Mozilla Firefox"
+	set PURE_HELP=firefox
+
+After relaunching the Pure interpreter, the `help` command will now open help pages in Firefox instead. (If all this seems to be too much hassle, you can also just point your web browser at <https://agraef.github.io/pure-docs/> and read the latest documentation on Github instead.)
+
+## Known Bugs and Workarounds
+
+- As mentioned above, the online help (`help` command in the interpreter) requires w3m by default, which is available in msys2 (you can install it with `pacman -S w3m`), but needs to be run inside msys2 bash to work. This can be achieved by setting the `PURE_HELP` environment variable accordingly. The one-click installer sets that variable in Windows, but for msys2 bash this needs to be done manually in your `.bashrc`, as follows:
+
+        export PURE_HELP="c:/msys64/usr/bin/mintty w3m"
+
+    Note that this makes w3m pop up in a separate msys2 bash window, but at present this appears to be the only way to make it work on Windows.
+
+- The pure-gen program won't find dump-ast unless the `DUMP_AST` environment variable is set. Again, the one-click installer does this for Windows, but for msys2 bash this needs to be done manually in your `.bashrc`, e.g.:
+
+        export DUMP_AST=c:/msys64/mingw32/lib/pure-gen/dump-ast
+
+- `PATH` *must* contain the Pure library directory, so that the dlls of the addon modules are found by (compiled or source) scripts. Again, the one-click installer does this for Windows, but msys2 bash must be handled manually:
+
+        export PATH=/mingw32/lib/pure:$PATH
+
+- The mingw32 readline library apparently does not work in the Windows console, and it also causes various other issues such as input being echoed on the command line. We therefore distribute an interpreter executable which has readline disabled. The Windows command editor will still work, but none of readline's advanced command line editing and completion facilities will be available. An alternative is to just run the Pure interpreter inside Emacs which provides readline-like command editing and completion in pure-eval buffers.
+
+- Interactive input in the Pure interpreter is not working in msys2 bash; the interpreter just seems to hang, so that you have to bail out with Ctrl+C. This is a well-known bug, cf. <https://github.com/Alexpux/MINGW-packages/issues/2645>. The Workaround is to install [winpty](https://github.com/rprichard/winpty/) and invoke pure as `winpty pure`. If you're doing this frequently, you may want to add a corresponding alias to your `.bashrc`:
+
+        alias pure='winpty pure'
+
+- At least when running Windows in VirtualBox, the OpenGL programming examples don't appear to work. This is most likely a VirtualBox-related issue, but if you know how to fix this, or notice any such glitches when running Pure on a real Windows installation, please let us know!
+
+If you can help with any of the above issues or notice any other Windows-specific quirks, please let us know by submitting a [bug report](https://github.com/agraef/pure-lang/issues).
+
+## Addons
+
+Due to platform limitations, the Windows version doesn't currently offer as many addon modules as the Linux and Mac versions, but the most important libraries for system, database, graphics, math and multimedia programming are all there. Specifically, the following modules are known to work and are included in the one-click installer:
+
+- base libraries and utilities: pure-doc, pure-ffi, pure-gen, pure-mpfr, pure-readline, pure-sockets, pure-stldict, pure-stllib, pure-xml
+
+- data: pure-csv, pure-odbc, pure-sql3
+
+- graphics: pure-gl, pure-tk
+
+- math: pure-glpk, pure-gsl, pure-rational, pure-reduce
+
+- multimedia: pure-audio, pure-faust, pure-midi
+
+In addition, the pd-pure and pd-faust externals for Pd are available as separate packages, see [Pd and Friends](#pd-and-friends) below.
+
+## Pure and Emacs
+
+We recommend editing and running Pure scripts using Pure's Emacs mode. This provides you with a comprehensive Pure development environment which supports syntax highlighting, online help, and the ability to invoke the Pure interpreter and run entire Pure scripts or individual code snippets directly in Emacs.
+
+Pure Emacs mode is included in the one-click installer, so you'll be ready to go immediately. To activate Pure mode in Emacs, you still need to add something like these lines to your `.emacs`:
+
+```elisp
+;; Enable w3m and hideshow (this must go before pure-mode to take effect).
+(add-to-list 'load-path "/mingw32/share/emacs/site-lisp/w3m/")
+(require 'w3m-load)
+(require 'hideshow)
+
+;; Enable Pure mode and bind it to the usual file types.
+(require 'pure-mode)
+(setq auto-mode-alist
+      (cons '("\\.pure\\(rc\\)?$" . pure-mode) auto-mode-alist))
+```
+
+Note that the location of your `~/.emacs` will vary depending on whether you're running Emacs inside the Windows command line or msys2 bash. In the former case your Emacs tilde directory will be in `c:\Users\your-name\AppData\Roaming`, in the latter case it's usually `c:/msys64/home/your-name`. You can run Emacs in both environments at the same time, but you'll probably want to keep identical copies of `.emacs` in both directories.
+
+Also note that w3m is used to provide online help in Emacs. For this you need to have both w3m from msys2 and the [emacs-w3m](http://emacs-w3m.namazu.org/) package installed. Since the latter isn't readily available in msys2, we have included it in the one-click installer.
+
+## Pd and Friends
+
+Pure has very good support for interfacing with Miller Puckette's [Pd](http://puredata.info/), a popular graphical multimedia programming environment and free [Max/MSP](http://cycling74.com/) alternative. A brief overview of these facilities can be found on the [Pure Data](PureData) wiki page. The following externals and programs are available as separate MSI packages:
+
+* The [pd-pure](https://agraef.github.io/pure-docs/pd-pure.html) package lets you write Pd externals in Pure. [Download](https://github.com/agraef/pure-lang/releases/download/pd-pure-0.24/pd-pure-mingw32.msi)
+
+* The [pd-faust](https://agraef.github.io/pure-docs/pd-faust.html) package provides you with a dynamic [Faust](Faust) module loader for Pd. [Download](https://github.com/agraef/pure-lang/releases/download/pd-faust-0.15/pd-faust-mingw32.msi)
+
+* The [faust2pd](https://agraef.github.io/pure-docs/faust2pd.html) package provides a little helper script which lets you generate Pd GUI patches from [Faust](Faust) programs. This is needed for the `faust2puredata` script included in the Faust distribution. [Download](https://github.com/agraef/pure-lang/releases/download/faust2pd-2.16/faust2pd-mingw32.msi) (Note that you do *not* need this to run pd-faust, which already includes an improved variant of faust2pd, please check the documentation for details.)
+
+After installation you'll find the `faust2pd` executable in the Pd program directory (from where you can copy it to some directory on your `PATH` so that you can run it on the command line), and the corresponding abstractions, examples, as well as the pd-pure and pd-faust externals will go into the `extra` subdirectory of the program folder where Pd should be able to find them. Note that all installers default to the "Purr Data" flavor of Pd right now, but you can change the target folder during installation.
+
+Before installing any of these packages, you should already have installed one of the available binary Pd distributions for Windows. Miller Puckette's "vanilla" [Pd][pd], Christoph Steiner's [Pd-Extended][pd-extended] and Jonathan Wilkes' Windows port (nick-named "[Purr Data][purr-data]") of Ico Bukvic's [Pd-l2ork][pd-l2ork] are all known to work. (As vanilla Pd comes without any 3rd party externals, and Pd-extended hasn't been updated since 2013, we'd recommend Purr Data, which is relatively new, actively maintained, has all the latest bugfixes, and offers pretty much all of Pd-extended's features and much more. A quick introduction to Purr Data can be found [here](https://agraef.github.io/purr-data-intro/).)
+
+Note that all Pd flavors are distributed as 32 bit applications at present. At the time of this writing, the latest versions can be found here:
+
+* Pd: <http://msp.ucsd.edu/Software/>
+
+* Pd-extended: <https://sourceforge.net/projects/pure-data/files/pd-extended/>
+
+* Purr Data: <https://agraef.github.io/purr-data/>
+
+Please note that after installation, pd-pure and, if you installed it, pd-faust still need to be *activated* by adding them to Pd's startup libraries, as described in the [pd-pure](https://agraef.github.io/pure-docs/pd-pure.html) and [pd-faust](https://agraef.github.io/pure-docs/pd-faust.html) documentation. The precise steps are slightly different depending on which Pd version you use, but generally you can just go to the `Startup` options in the `Preferences` dialog and add `pure` and, if you installed it, `faust/pdfaust` there, in that order. Another possibility is to add the options `-lib pure -lib faust/pdfaust` in the `Startup flags` field.
+
+After committing these changes and restarting the Pd application you should see something similar to the following message in the Pd main window, which indicates that pd-pure was loaded and is ready to go:
+
+    pd-pure 0.24 (pure-0.66) (c) 2009-2017 Albert Graef <aggraef@gmail.com>
+	pd-pure: compiled for pd-0.48 on Feb 17 2018
+
+Likewise, if you installed and activated pd-faust, you'll also see something like this message:
+
+	pd-faust 0.15 (c) 2011-2018 Albert Graef <aggraef@gmail.com>
+    pd-faust: registered with pd-pure
+
+Opening Pd's help browser from the `Help` menu lets you peruse the available examples in the `pure` and `faust` folders, or you can just open the corresponding folders in Explorer and launch the examples from there.
+
+## Compilation Instructions
+
+If you installed all the requisite msys2 packages as described under [One-Click Installer](#one-click-installer) above then you should be able to compile the Pure interpreter and (at least) the addon modules included in the one-click installer in the msys2 environment as usual. In theory, you can just grab the latest source from <https://github.com/agraef/pure-lang> and follow the instructions in the [Getting Started](GettingStarted) wiki page.
+
+It wouldn't be Windows, though, if there weren't some specific quirks to deal with:
+
+- At the time of this writing, msys2 mingw32 lacks the libglob library and related fnmatch.h and glob.h header files required to build the Pure interpreter. (Note that these *are* available in the msys2 msys compilation environment, but this doesn't help when compiling a native Windows application like the Pure interpreter using the mingw32 environment.)
+
+    For the time being, you can grab these from our old [mingw support package](https://bitbucket.org/purelang/pure-lang/downloads/pure-mingw2.zip). (The libglob included in this package is 32 bit only, however, which appears to be the only major roadblock keeping us from compiling a 64 bit version of Pure right now. Thus, if you know where to get a 64 bit build of libglob, please let us know!)
+
+- The msys2 mingw32 `pkg-config` program insists on tacking an absolute path prefix like `c:/msys64` to the Pure installation prefix, even when running inside msys2 bash. This won't really matter as long as you're doing a straight `make install` of any of the addon modules, but it gets in the way when employing the `DESTDIR` make variable to do a staged install. To work around this, `pkg-config` needs to be run with the `--dont-define-prefix` option. This is most easily achieved by replacing `pkg-config` with a shell script installed in some directory which comes *before* `/mingw32/bin` in your `PATH` (I have it in `~/bin`), with the following contents:
+
+        #! /usr/bin/bash
+        /mingw32/bin/pkg-config --dont-define-prefix "$@"
+
+Also note that in order to compile the pure-gen module, which includes a Haskell program employing the language-c parser library (version 0.5, later versions don't work at present), you'll need an installation of the "Haskell Platform for Windows" (32 bit version) available at <https://www.haskell.org/platform/windows.html>. After installing Haskell, add the corresponding bin directory (e.g., `/c/Program Files/Haskell Platform/8.0.2a/bin`) to your `PATH`. Then run `cabal update` and `cabal install language-c-0.5.0` to install the required library.
+
+## Acknowledgments
+
+Thanks are due to the nice folks at [Advanced Installer](https://www.advancedinstaller.com/) who provided me with a [Free Advanced Installer License for Open-Source](https://www.advancedinstaller.com/free-license.html) which I use to create all the Windows packages.

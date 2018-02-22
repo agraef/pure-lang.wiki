@@ -6,11 +6,9 @@ To use any of these, you also need the Pure interpreter. For your convenience, h
 
 * [pure-0.66.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-0.66.tar.gz) (source tarball)
 * [pure-docs-0.66.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-docs-0.66.tar.gz) (documentation)
-* [pure-0.66.msi](https://bitbucket.org/purelang/pure-lang/downloads/pure-0.66.msi) (Windows package in MSI format)
+* [pure-mingw32.exe](https://github.com/agraef/pure-lang/releases/download/pure-0.66/pure-mingw32.exe) (Windows package in MSI format)
 
-Packages of the interpreter and all addons are available for Ubuntu on [Launchpad](https://launchpad.net/~dr-graef), and for Arch Linux in the [Arch User Repositories](https://aur.archlinux.org/packages/?SeB=m&K=pure-aur&PP=100);  please see the the [Pure on Ubuntu](PureOnUbuntu) and [Pure on Arch Linux](ArchPackaging) wiki pages for details. There's also a complete collection of Pure packages for Mac OS X at [MacPorts](http://www.macports.org/); please check the [Pure on Mac OS X](PureOnMacOSX) wiki page for details. More information about ports and packages for other systems and distributions can be found on the main [wiki](Home) page.
-
-Note that the Windows MSI package already includes a reasonably extensive selection of basic addon modules (provided that they are supported on Windows); at the time of this writing these are: pure-csv, pure-doc, pure-fastcgi, pure-faust, pure-ffi, pure-gen, pure-glpk, pure-gsl, pure-mpfr, pure-octave, pure-odbc, pure-readline, pure-reduce, pure-sockets, pure-sql3, pure-stldict, pure-stlmap, pure-stlvec, pure-xml. Some extra addons are also packaged separately for Windows, watch out for "Windows package" in the download links below.
+Packages of the interpreter and all addons are available for Ubuntu on [Launchpad](https://launchpad.net/~dr-graef), and for Arch Linux in the [Arch User Repositories](https://aur.archlinux.org/packages/?SeB=m&K=pure-aur&PP=100);  please see the the [Pure on Ubuntu](PureOnUbuntu) and [Pure on Arch Linux](ArchPackaging) wiki pages for details. There's also a complete collection of Pure packages for Mac OS X at [MacPorts](http://www.macports.org/); please check the [Pure on Mac OS X](PureOnMacOSX) wiki page for details. Likewise, a fairly complete package for Windows is available which installs into an existing [msys2/mingw](http://www.msys2.org/) environment; please check the [Pure on Windows](PureOnWindows) wiki page for details. More information about ports and packages for other systems and distributions can be found on the main [wiki](Home) page.
 
 A classification of the available modules according to topic can be found in the [documentation](https://agraef.github.io/pure-docs/).
 
@@ -51,7 +49,6 @@ faust2pd is a little utility to generate "graph-on-parent" GUI abstractions from
 The documentation is available online in [html](https://agraef.github.io/pure-docs/faust2pd.html) format. faust2pd is distributed under GPLv3 (or later), please see the [COPYING](https://github.com/agraef/pure-lang/tree/master/faust2pd/COPYING) file for details. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/faust2pd).
 
 **Download:** [faust2pd-2.16.tar.gz](https://github.com/agraef/pure-lang/releases/download/faust2pd-2.16/faust2pd-2.16.tar.gz)  
-**Windows package:** [faust2pd-2.12-win32.zip](https://bitbucket.org/purelang/pure-lang/downloads/faust2pd-2.12-win32.zip)
 
 ## Plugins
 
@@ -78,7 +75,6 @@ pd-faust is a collection of [Pd](http://puredata.info/) objects written using [p
 pd-faust requires the [pd-pure](#pd-pure) and [pure-faust](#pure-faust) packages. The documentation is available online in [html](https://agraef.github.io/pure-docs/pd-faust.html) format. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/pd-faust).
 
 **Download:** [pd-faust-0.15.tar.gz](https://github.com/agraef/pure-lang/releases/download/pd-faust-0.15/pd-faust-0.15.tar.gz)  
-**Windows package:** [pd-faust-0.14-win32.zip](https://bitbucket.org/purelang/pure-lang/downloads/pd-faust-0.14-win32.zip)
 
 ![pd-faust](pd-faust.png)
 
@@ -91,9 +87,6 @@ Pd a.k.a. [Pure Data](http://puredata.info/) is Miller Puckette's computer music
 The documentation is available online in [html](https://agraef.github.io/pure-docs/pd-pure.html) format. Like Pd itself, pd-pure is distributed under a BSD-style license, please see the [COPYING](https://github.com/agraef/pure-lang/tree/master/pd-pure/COPYING) file for details. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/pd-pure).
 
 **Download:** [pd-pure-0.24.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pd-pure-0.24.tar.gz)  
-**Windows package:** [pd-pure-0.24-win32.zip](https://bitbucket.org/purelang/pure-lang/downloads/pd-pure-0.24-win32.zip)
-
-The Windows binaries should work with recent versions of Miller Puckette's ["vanilla" Pd](http://puredata.info/download/pure-data), Christoph Steiner's [Pd-Extended](http://puredata.info/download/pd-extended), as well as Jonathan Wilkes' cross-platform Pd-l2ork version, nick-named "[Purr Data](https://git.purrdata.net/jwilkes/purr-data-binaries)". The contents of this package should go into a directory which Pd searches for externals; please check the documentation for details (also note that in addition you need to install the Pure interpreter). Mac users can get a suitable package from MacPorts, please check the [Pure On Mac OS X](PureOnMacOSX#pd-and-friends) wiki page for details.
 
 ![pd-pure](pd-pure.png)
 
@@ -110,7 +103,6 @@ pure-audio is a digital audio interface for the Pure programming language. It cu
 See the [README](https://github.com/agraef/pure-lang/tree/master/pure-audio/README) file for more information. pure-audio is distributed under a BSD-style license, please see the [COPYING](https://github.com/agraef/pure-lang/tree/master/pure-audio/COPYING) file for details. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/pure-audio).
 
 **Download:** [pure-audio-0.6.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-audio-0.6.tar.gz)  
-**Windows package:** [pure-audio-0.5.msi](https://bitbucket.org/purelang/pure-lang/downloads/pure-audio-0.5.msi)
 
 ### pure-avahi
 
@@ -196,7 +188,6 @@ pure-gl is Pure's interface to [OpenGL](http://www.opengl.org/), the well-known 
 See the [README](https://github.com/agraef/pure-lang/tree/master/pure-gl/README) file for more information. pure-gl is distributed under a BSD-style license, please see the [COPYING](https://github.com/agraef/pure-lang/tree/master/pure-gl/COPYING) file for details. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/pure-gl).
 
 **Download:** [pure-gl-0.9.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-gl-0.9.tar.gz)  
-**Windows package:** [pure-gl-0.8.1.msi](https://bitbucket.org/purelang/pure-lang/downloads/pure-gl-0.8.1.msi)
 
 ### pure-glpk
 
@@ -245,7 +236,6 @@ Please see the [README](https://github.com/agraef/pure-lang/tree/master/pure-gtk
 Note that if your version of GTK+ and/or the support libraries differs widely from what I have then you may have to regenerate the headers with pure-gen (`make generate` does this). The present version of the bindings were created with GTK+ 2.24.4 on Ubuntu 11.04.
 
 **Download:** [pure-gtk-0.13.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-gtk-0.12.tar.gz)  
-**Windows package:** [pure-gtk-0.10.msi](https://bitbucket.org/purelang/pure-lang/downloads/pure-gtk-0.10.msi) (*Note:* You'll also need [GTK+ 2.22](http://www.gtk.org/download-windows.html) from the GTK+ website.)
 
 ### pure-liblo
 
@@ -258,7 +248,6 @@ The Pure module provides complete Pure bindings of liblo (`lo.pure`) along with 
 Abridged documentation is available online in [html](https://agraef.github.io/pure-docs/pure-liblo.html) format. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/pure-liblo).
 
 **Download:** [pure-liblo-0.9.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-liblo-0.9.tar.gz)  
-**Windows package:** [pure-liblo-0.8.msi](https://bitbucket.org/purelang/pure-lang/downloads/pure-liblo-0.8.msi)
 
 ### pure-lilv
 
@@ -289,7 +278,6 @@ pure-midi is Pure's interface to [MIDI](http://home.roadrunner.com/~jgglatt/), t
 See the [README](https://github.com/agraef/pure-lang/tree/master/pure-midi/README) file for more information. pure-midi is distributed under a BSD-style license, please see the [COPYING](https://github.com/agraef/pure-lang/tree/master/pure-midi/COPYING) file for details. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/pure-midi).
 
 **Download:** [pure-midi-0.6.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-midi-0.6.tar.gz)  
-**Windows package:** [pure-midi-0.6.msi](https://bitbucket.org/purelang/pure-lang/downloads/pure-midi-0.6.msi)
 
 ### pure-mpfr
 
@@ -399,7 +387,7 @@ As a GUI toolkit, Tk is somewhat old-fashioned, but it has a really nice canvas 
 The current sources can be found [here](https://github.com/agraef/pure-lang/tree/master/pure-tk). Examples are included in the package, and you can also find some complete demo applications [here](https://github.com/agraef/pure-lang/tree/master/pure-tk-examples). Documentation in html format is available [here](https://agraef.github.io/pure-docs/pure-tk.html).
 
 **Download:** [pure-tk-0.5.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-tk-0.5.tar.gz)  
-**Windows package:** [pure-tk-0.3.msi](https://bitbucket.org/purelang/pure-lang/downloads/pure-tk-0.3.msi) (You'll also need [Tcl/Tk 8.5](http://www.tcl.tk/software/tcltk/8.5.html). Also, a Windows build of Gnocl 0.9.95 is included in the package. You can also get this as a separate download [here](https://bitbucket.org/purelang/pure-lang/downloads/gnocl0.9.95-win32.zip); this also includes the required libglade dll. Note that in order to use Gnocl on Windows, you'll also need [GTK+ for Windows](http://www.gtk.org/download).)  
+
 **Mac OS X package:** [pure-tk-0.5-macosx-x86_64.zip](https://bitbucket.org/purelang/pure-lang/downloads/pure-tk-0.5-macosx-x86_64.zip) (This provides an alternative to the MacPorts pure-tk package which links against the system Tcl/Tk libraries. The [Pure On Mac OS X](PureOnMacOSX#vtk-and-gnocl) wiki page lists the other optional bits and pieces that you will want to get to make the Gnocl and VTK interfaces work.)
 
 ![pure-tk](pong.png)
