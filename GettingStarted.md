@@ -16,7 +16,7 @@ The easiest way to install Pure is from a binary package:
 
 - FreeBSD ports by Zhihao Yuan are available in the [FreshPorts](http://www.freshports.org/lang/pure/) collection.
 
-- For Windows we provide an msi package, available at this site, which includes all needed third-party libraries, online documentation and a nice GUI frontend for editing and running Pure scripts.
+- For Windows we provide an msi package, please check our [Pure On Windows X](PureOnWindows) wiki page for details.
 
 Pointers to other ports and packages can be found on the main [wiki](Home) page.
 

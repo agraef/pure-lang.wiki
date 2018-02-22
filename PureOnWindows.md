@@ -6,7 +6,7 @@ Pure readily compiles from source using the [msys2/mingw](http://www.msys2.org/)
 
 This package installs the Pure development environment into an existing msys2 installation. It also sets up the environment so that Pure can be run from the Windows command line.
 
-[pure-mingw32.exe](https://github.com/agraef/pure-lang/releases/download/pure-0.66/pure-mingw32.exe)
+Download the current version (0.66): [pure-mingw32.exe](https://github.com/agraef/pure-lang/releases/download/pure-0.66/pure-mingw32.exe)
 
 Please note that this is a x86 (32 bit) version, but it should also work fine on all recent 64 bit Windows versions (Windows 10 has been tested). The package already includes all available [addon](#addons) packages. (Note, however, that the Pd-related packages are distributed separately, see [Pd and Friends](#pd-and-friends) below.)
 
@@ -30,9 +30,9 @@ Then launch the pure-mingw32 installer by double-clicking it. The installer will
 
 For the time being, there's also still the old one-click installer available which installs into the Program Files directory:
 
-[pure-0.66.msi](https://github.com/agraef/pure-lang/releases/download/pure-0.66/pure-0.66.msi)
+Download the old (and obsolete) installer: [pure-0.66.msi](https://github.com/agraef/pure-lang/releases/download/pure-0.66/pure-0.66.msi)
 
-Please note that this distribution is not maintained any longer and the included addons are outdated.
+Please note that this distribution is not supported any longer and the included addons are outdated.
 
 ## Running Pure
 
@@ -79,9 +79,9 @@ After relaunching the Pure interpreter, the `help` command will now open help pa
 
         export PATH=/mingw32/lib/pure:$PATH
 
-- The mingw32 readline library apparently does not work in the Windows console, and it also causes various other issues such as input being echoed on the command line. We therefore distribute an interpreter executable which has readline disabled. The Windows command editor will still work, but none of readline's advanced command line editing and completion facilities will be available. An alternative is to just run the Pure interpreter inside Emacs which provides readline-like command editing and completion in pure-eval buffers.
+- The mingw32 readline library apparently does not work in the Windows console, and it also causes various other issues such as input being echoed on the command line. We therefore distribute an interpreter executable which has readline disabled. The Windows command editor will still work, but none of readline's advanced command line editing and completion facilities will be available. An alternative is to just run the Pure interpreter inside [Emacs](#pure-and-emacs) which provides readline-like command editing and completion in pure-eval buffers.
 
-- Interactive input in the Pure interpreter is not working in msys2 bash; the interpreter just seems to hang, so that you have to bail out with Ctrl+C. This is a well-known bug, cf. <https://github.com/Alexpux/MINGW-packages/issues/2645>. The Workaround is to install [winpty](https://github.com/rprichard/winpty/) and invoke pure as `winpty pure`. If you're doing this frequently, you may want to add a corresponding alias to your `.bashrc`:
+- Interactive input in the Pure interpreter is not working in msys2 bash; the interpreter just seems to hang, so that you have to bail out with Ctrl+C. This is a well-known bug, and the best available workaround is to install [winpty](https://github.com/rprichard/winpty/) and invoke pure as `winpty pure`. If you're doing this frequently, you may want to add a corresponding alias to your `.bashrc`:
 
         alias pure='winpty pure'
 
@@ -123,9 +123,9 @@ Pure Emacs mode is included in the one-click installer, so you'll be ready to go
       (cons '("\\.pure\\(rc\\)?$" . pure-mode) auto-mode-alist))
 ```
 
-Note that the location of your `~/.emacs` will vary depending on whether you're running Emacs inside the Windows command line or msys2 bash. In the former case your Emacs tilde directory will be in `c:\Users\your-name\AppData\Roaming`, in the latter case it's usually `c:/msys64/home/your-name`. You can run Emacs in both environments at the same time, but you'll probably want to keep identical copies of `.emacs` in both directories.
+Note that the location of your `~/.emacs` will vary depending on whether you're running Emacs from Windows or inside msys2 bash. In the former case your Emacs tilde directory will be in `c:\Users\your-name\AppData\Roaming` (in modern Windows versions at least), in the latter case it's usually `c:/msys64/home/your-name`. You can run Emacs in both environments at the same time, but you'll probably want to keep identical copies of `.emacs` in both directories.
 
-Also note that w3m is used to provide online help in Emacs. For this you need to have both w3m from msys2 and the [emacs-w3m](http://emacs-w3m.namazu.org/) package installed. Since the latter isn't readily available in msys2, we have included it in the one-click installer.
+Also note that w3m is used to provide online help in Emacs. For this you need to have both w3m from msys2 and the [emacs-w3m](http://emacs-w3m.namazu.org/) package installed. Since the latter isn't readily available in msys2, we have included it (as an option) in the one-click installer.
 
 ## Pd and Friends
 
@@ -141,9 +141,14 @@ After installation you'll find the `faust2pd` executable in the Pd program direc
 
 Before installing any of these packages, you should already have installed one of the available binary Pd distributions for Windows. Miller Puckette's "vanilla" [Pd][pd], Christoph Steiner's [Pd-Extended][pd-extended] and Jonathan Wilkes' Windows port (nick-named "[Purr Data][purr-data]") of Ico Bukvic's [Pd-l2ork][pd-l2ork] are all known to work. (As vanilla Pd comes without any 3rd party externals, and Pd-extended hasn't been updated since 2013, we'd recommend Purr Data, which is relatively new, actively maintained, has all the latest bugfixes, and offers pretty much all of Pd-extended's features and much more. A quick introduction to Purr Data can be found [here](https://agraef.github.io/purr-data-intro/).)
 
-Note that all Pd flavors are distributed as 32 bit applications at present. At the time of this writing, the latest versions can be found here:
+[pd]: http://puredata.info/download/pure-data
+[pd-extended]: http://puredata.info/download/pd-extended
+[pd-l2ork]: http://l2ork.music.vt.edu/main/make-your-own-l2ork/software/
+[purr-data]: https://agraef.github.io/purr-data/
 
-* Pd: <http://msp.ucsd.edu/Software/>
+Note that all Pd flavors on Windows are distributed as 32 bit applications at present. At the time of this writing, the latest versions can be found here:
+
+* Pd: <http://msp.ucsd.edu/software.html>
 
 * Pd-extended: <https://sourceforge.net/projects/pure-data/files/pd-extended/>
 
@@ -182,4 +187,4 @@ Also note that in order to compile the pure-gen module, which includes a Haskell
 
 ## Acknowledgments
 
-Thanks are due to the nice folks at [Advanced Installer](https://www.advancedinstaller.com/) who provided me with a [Free Advanced Installer License for Open-Source](https://www.advancedinstaller.com/free-license.html) which I use to create all the Windows packages.
+Thanks are due to the nice folks at [Advanced Installer](https://www.advancedinstaller.com/) who kindly provided me with a [Free Advanced Installer License for Open-Source](https://www.advancedinstaller.com/free-license.html) which I use to create all the Windows packages.

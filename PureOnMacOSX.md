@@ -126,7 +126,7 @@ There's currently no port for Pd in MacPorts, so you'll have to install one of t
 
 For 64 bit Intel Macs, you'll need a 64 bit version of Pd, Pd-Extended or Pd-l2ork to use the externals. At the time of this writing, the latest versions can be found here:
 
-* Pd: <http://msp.ucsd.edu/Software/>
+* Pd: <http://msp.ucsd.edu/software.html>
 
 * Pd-extended: <https://sourceforge.net/projects/pure-data/files/pd-extended/>
 
