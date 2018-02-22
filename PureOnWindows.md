@@ -30,7 +30,7 @@ Then launch the pure-mingw32 installer by double-clicking it. The installer will
 
 For the time being, there's also still the old one-click installer available which installs into the Program Files directory:
 
-Download the old (and obsolete) installer: [pure-0.66.msi](https://github.com/agraef/pure-lang/releases/download/pure-0.66/pure-0.66.msi)
+Download the old (and obsolete) installer: [pure-0.66.msi](https://bitbucket.org/purelang/pure-lang/downloads/pure-0.66.msi)
 
 Please note that this distribution is not supported any longer and the included addons are outdated.
 

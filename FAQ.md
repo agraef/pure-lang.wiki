@@ -24,7 +24,7 @@ Pure is unique in that it combines general term rewriting with modern-style func
 
 - Pure has an efficient MATLAB-like, GSL-compatible **matrix type** which makes it easy to interface to languages and libraries for doing numeric computations and digital signal processing. In particular, Pure interfaces to (GNU) Fortran, Octave and Grame's Faust, and you can directly invoke GSL routines on Pure matrices. In a way, this is like having Haskell, Octave, DSP programming and the term rewriting capabilities of a computer algebra system under one hood.
 
-- It goes without saying that Pure can be used used for **mathematical applications**, but there's also a growing collection of extension modules for **GUI**, **graphics**, **multimedia**, **database** and **web programming** which makes Pure useful as a kind of **algebraic/functional scripting language** for a variety of purposes.
+- It goes without saying that Pure can be used for **mathematical applications**, but there's also a growing collection of extension modules for GUI, graphics, multimedia, database and web programming which makes Pure useful as a kind of **algebraic/functional scripting language** for a variety of purposes.
 
 - Last but not least, Pure is **embeddable**, so you can use it as a component to run Pure scripts in your own C/C++ programs. This has also been put to good use to run Pure in a number of environments where you normally wouldn't expect it. In particular, we invite you to have a look at Pure's [Pd](PureData) plugin which seamlessly integrates Pure into Miller Puckette's state-of-the-art open-source graphical dataflow programming environment. In a similar vein, Pure is also available as a plugin for [TeXmacs](TeXmacs), the free scientific text editor from the GNU Project.
 
