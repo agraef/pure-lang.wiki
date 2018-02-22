@@ -181,6 +181,6 @@ Term rewriting is an important concept in both mathematical logic and computer s
 - Baader, Nipkow: [Term Rewriting and All That](https://www21.in.tum.de/~nipkow/TRaAT/)
 - Terese: [Term Rewriting Systems](http://www.cambridge.org/catalogue/catalogue.asp?isbn=9780521391153)
 
-NB: You will find that the Terese book attributes the term matching technique I invented to the wrong people, shame on you! But otherwise it's a very good and all-encompassing book about term rewriting. Also note that both books *will* be a hard read for anyone not proficient in (university level) mathematics.
+NB: You will find that the Terese book attributes the term matching technique I invented to the wrong people, shame on them! But otherwise it's a very good and all-encompassing book about term rewriting. Also note that both books *will* be a hard read for anyone not proficient in (university level) mathematics.
 
 Please see the [Rewriting Home Page](http://rewriting.loria.fr/) for a comprehensive list of available literature.
