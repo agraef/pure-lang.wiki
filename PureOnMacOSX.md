@@ -126,11 +126,11 @@ There's currently no port for Pd in MacPorts, so you'll have to install one of t
 
 For 64 bit Intel Macs, you'll need a 64 bit version of Pd, Pd-Extended or Pd-l2ork to use the externals. At the time of this writing, the latest versions can be found here:
 
-* [pd-0.47-1-64bit.mac.tar.gz](http://msp.ucsd.edu/Software/pd-0.47-1-64bit.mac.tar.gz)
+* Pd: <http://msp.ucsd.edu/Software/>
 
-* [Pd-0.43.4-extended-macosx106-x86_64.dmg](http://sourceforge.net/projects/pure-data/files/pd-extended/0.43.4/Pd-0.43.4-extended-macosx106-x86_64.dmg/download)
+* Pd-extended: <https://sourceforge.net/projects/pure-data/files/pd-extended/>
 
-* [pd-l2ork-2.1.2-osx-10.11-x86_64.dmg](https://github.com/agraef/purr-data/releases/download/2.1.2/pd-l2ork-2.1.2-osx-10.11-x86_64.dmg)
+* Purr Data: <https://agraef.github.io/purr-data/>
 
 These applications normally expect to find their externals on the Pd library path (usually `/Library/Pd` for system-wide and `~/Library/Pd` for personal installation on the Mac, please see the [Pd FAQ](http://puredata.info/docs/faq/how-do-i-install-externals-and-help-files) for details; for Pd-l2ork the directory is named `Library/Pd-l2ork` instead). So you need to tell them where to find the Pure-related externals installed from MacPorts. The easiest way to do this is to just add `/opt/local/lib/pd/extra` to the list of search paths in Pd's `Preferences` dialog.
 
