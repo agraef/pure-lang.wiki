@@ -160,7 +160,7 @@ Likewise, if you installed and activated pd-faust, you'll also see something lik
 
 Opening Pd's help browser from the `Help` menu lets you peruse the available examples in the `pure` and `faust` folders which can be found under `/opt/local/lib/pd/extra`, or you can just open these folders in Finder and launch the examples from there.
 
-Other related software can be found on my [personal Bitbucket page](https://bitbucket.org/agraef/agraef.bitbucket.org). Some interesting items there are, e.g., the [pd-lv2plugin](https://bitbucket.org/agraef/pd-lv2plugin) and [pd-mdnsbrowser](https://bitbucket.org/agraef/pd-mdnsbrowser) externals, for which you can find Mac binaries in the Downloads sections of these repositories. These externals all require pd-pure to run.
+Other related software can be found on my [personal Github page](https://agraef.github.io/). Some interesting items there are, e.g., the [pd-lv2plugin](https://bitbucket.org/agraef/pd-lv2plugin) and [pd-mdnsbrowser](https://bitbucket.org/agraef/pd-mdnsbrowser) externals, for which you can find Mac binaries in the Downloads sections of these repositories. These externals all require pd-pure to run.
 
 ## VTK and Gnocl
 

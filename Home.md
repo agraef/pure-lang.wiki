@@ -26,12 +26,12 @@ Porting to other POSIX platforms should be a piece of cake. In principle Pure sh
 
 ## Documentation and Examples
 
--   Pure Language and Library Documentation ([html](https://agraef.github.io/pure-docs/), [pdf](https://agraef.github.io/pure-docs/puredoc.pdf), [tarball](https://bitbucket.org/purelang/pure-lang/downloads/pure-docs-0.66.tar.gz))
+-   Pure Language and Library Documentation ([html](https://agraef.github.io/pure-docs/), [pdf](https://agraef.github.io/pure-docs/puredoc.pdf), [tarball](https://github.com/agraef/pure-lang/releases/download/pure-0.66/pure-docs-0.66.tar.gz))
 
     This is the full documentation with all the gory details (currently at 900+ pages). You can also read this as online documentation with the `help` command in the interpreter. This is intended primarily as a reference manual, although you may want to at least skim through [The Pure Manual](https://agraef.github.io/pure-docs/pure.html) to pick up the language. In particular, the [Examples](https://agraef.github.io/pure-docs/pure.html#examples) section of the Pure Manual can be used as a Pure tutorial.
 
--   There's an alternative set of documentation files ([html](https://agraef.github.io/pure-lang/markdown/index.html), [pdf](https://agraef.github.io/pure-lang/markdown/puredoc.pdf)) generated from [Markdown](https://en.wikipedia.org/wiki/Markdown) with [Pandoc](http://johnmacfarlane.net/pandoc/), but at present it's still a bit experimental and lacks some features of the "official" documentation above. (While Markdown may be the way of the future, it has some limitations when creating large collections of interconnected programming manuals, so the Pure documentation still relies on the older [RST](https://en.wikipedia.org/wiki/ReStructuredText) format and Python's [Sphinx](http://sphinx-doc.org) document generation system right now.)
-  
+-   There's an alternative set of documentation files ([html](https://agraef.github.io/pure-lang/markdown/index.html), [pdf](https://agraef.github.io/pure-lang/markdown/puredoc.pdf)) generated from [Markdown](https://en.wikipedia.org/wiki/Markdown) with [Pandoc](http://johnmacfarlane.net/pandoc/), but at present it's still a bit experimental and lacks some features of the "official" documentation above. It's also not updated regularly and thus almost surely outdated. (While Markdown may be the way of the future, it has some limitations when creating large collections of interconnected programming manuals, so the Pure documentation still relies on the older [RST](https://en.wikipedia.org/wiki/ReStructuredText) format and Python's [Sphinx](http://sphinx-doc.org) document generation system right now.)
+
 -   Pure Quick Reference ([pdf](https://agraef.github.io/pure-lang/quickref/pure-quickref.pdf))
 
     This is a quick guide to Pure for the impatient (80+ pages) which explains the most important parts of the language. Includes examples, references, index and an appendix with the Pure grammar and a brief introduction to term rewriting. This is what you should read first if the amount of information in the reference documentation seems overwhelming.  
@@ -60,13 +60,13 @@ We also have a [#pure-lang](irc://irc.freenode.net/pure-lang) IRC channel on [fr
 
 ## Source Code
 
-- [Release tarballs](https://bitbucket.org/purelang/pure-lang/downloads)
+- [Release tarballs](https://github.com/agraef/pure-lang/releases)
 - [Git repository](https://github.com/agraef/pure-lang)
-- Old releases at [GoogleCode](http://code.google.com/p/pure-lang/downloads) and even older (historic) releases at [SourceForge](http://sf.net/projects/pure-lang/files/pure/)
+- Old releases at [GoogleCode](http://code.google.com/p/pure-lang/downloads) and even older (historic) releases at [SourceForge](http://sf.net/projects/pure-lang/files/pure/) (the old Pure repository from SourceForge with releases up to 0.8 also has a [mirror](https://github.com/agraef/prehistoric-pure) on Github)
 
 ## Packages and Ports
 
-- Windows installers for Pure and several addons are available in the [Downloads](https://bitbucket.org/purelang/pure-lang/downloads) section.
+- Windows installers for Pure and several addons are available. Please check the [Pure on Windows](PureOnWindows) wiki page for details.
 - [MacPorts](http://www.macports.org/) provides a complete [collection of ports](https://www.macports.org/ports.php?by=category&substr=pure) for Pure and all its addon modules maintained by Ryan Schmidt. Please check the [Pure on Mac OS X](PureOnMacOSX) wiki page for details.
 - A complete set of Pure packages by Björn Lindig, Alastair Pharo and others for [Arch Linux](http://www.archlinux.org/) is available in the [AUR](https://aur.archlinux.org/packages/?SeB=m&K=pure-aur&PP=100), please check the [Pure on Arch Linux](ArchPackaging) wiki page for details.
 - Packages for various [Ubuntu](http://www.ubuntu.com/) releases are available on [Launchpad](https://launchpad.net/~dr-graef), please check the [Pure on Ubuntu](PureOnUbuntu) wiki page for details.

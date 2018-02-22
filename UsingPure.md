@@ -222,11 +222,3 @@ asitdepends has implemented a [Pure mode](http://sourceforge.net/tracker/index.p
 Adam Sanderson has created a [TextMate bundle](http://endofline.wordpress.com/2009/09/03/textmate-bundle-for-pure/) for Pure, which provides syntax highlighting, some useful completions, and documentation look up in MacroMates' [TextMate](http://macromates.com/) editor for OSX. Other supported OSX editors are [BBEdit](http://www.barebones.com/products/bbedit/) and [TextWrangler](http://www.barebones.com/products/TextWrangler/); a corresponding syntax highlighting file by Hoigaard/autotelicum is available in the main Pure package.
 
 Adam's TextMate bundle has also been ported over to [Sublime Text](http://www.sublimetext.com/) which has gained much popularity recently and is available for all major platforms (Linux, Mac OSX and Windows). This port is named [Sublime Pure](https://bitbucket.org/agraef/sublime-pure) and is available in its own repository on Bitbucket. It doesn't offer some of the more advanced features of the TextMate bundle yet, but adds support for the Sublime Text build system and snippets, and has been updated to the latest Pure syntax.
-
-## Pure on Windows
-
-You can find a Windows MSI package for Pure in the [downloads](https://bitbucket.org/purelang/pure-lang/downloads/) section. This package also includes a little Notepad-like application named PurePad which lets you edit and run Pure scripts on Windows. (Of course it is also possible to run the Pure interpreter directly from the command line or inside a Windows port of Emacs as described above.) PurePad has a simple text editor which does not support syntax highlighting, but it provides the necessary operations to run scripts and locate source lines for error messages. It also offers complete online help.
-
-Here's a screenshot showing PurePad with a Pure script loaded:
-
-![PurePad](purepad.png)

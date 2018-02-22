@@ -4,8 +4,8 @@ To turn Pure into a practical programming tool, we strive to provide a collectio
 
 To use any of these, you also need the Pure interpreter. For your convenience, here are the download links for the latest version:
 
-* [pure-0.66.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-0.66.tar.gz) (source tarball)
-* [pure-docs-0.66.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-docs-0.66.tar.gz) (documentation)
+* [pure-0.66.tar.gz](https://github.com/agraef/pure-lang/releases/download/pure-0.66/pure-0.66.tar.gz) (source tarball)
+* [pure-docs-0.66.tar.gz](https://github.com/agraef/pure-lang/releases/download/pure-0.66/pure-docs-0.66.tar.gz) (documentation)
 * [pure-mingw32.exe](https://github.com/agraef/pure-lang/releases/download/pure-0.66/pure-mingw32.exe) (Windows package in MSI format)
 
 Packages of the interpreter and all addons are available for Ubuntu on [Launchpad](https://launchpad.net/~dr-graef), and for Arch Linux in the [Arch User Repositories](https://aur.archlinux.org/packages/?SeB=m&K=pure-aur&PP=100);  please see the the [Pure on Ubuntu](PureOnUbuntu) and [Pure on Arch Linux](ArchPackaging) wiki pages for details. There's also a complete collection of Pure packages for Mac OS X at [MacPorts](http://www.macports.org/); please check the [Pure on Mac OS X](PureOnMacOSX) wiki page for details. Likewise, a fairly complete package for Windows is available which installs into an existing [msys2/mingw](http://www.msys2.org/) environment; please check the [Pure on Windows](PureOnWindows) wiki page for details. More information about ports and packages for other systems and distributions can be found on the main [wiki](Home) page.
