@@ -168,6 +168,8 @@ Likewise, if you installed and activated pd-faust, you'll also see something lik
 
 Opening Pd's help browser from the `Help` menu lets you peruse the available examples in the `pure` and `faust` folders, or you can just open the corresponding folders in Explorer and launch the examples from there.
 
+Note that in order to write your own Faust programs for use with pd-faust, you'll also need Grame's Faust compiler for which we also have a msys2/mingw32 package available; please check the [Faust](Faust) wiki page for details.
+
 ## Compilation Instructions
 
 If you installed all the requisite msys2 packages as described under [One-Click Installer](#one-click-installer) above then you should be able to compile the Pure interpreter and (at least) the addon modules included in the one-click installer in the msys2 environment as usual. In theory, you can just grab the latest source from <https://github.com/agraef/pure-lang> and follow the instructions in the [Getting Started](GettingStarted) wiki page.
