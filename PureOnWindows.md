@@ -172,20 +172,16 @@ Note that in order to write your own Faust programs for use with pd-faust, you'l
 
 ## Compilation Instructions
 
-If you installed all the requisite msys2 packages as described under [One-Click Installer](#one-click-installer) above then you should be able to compile the Pure interpreter and (at least) the addon modules included in the one-click installer in the msys2 environment as usual. In theory, you can just grab the latest source from <https://github.com/agraef/pure-lang> and follow the instructions in the [Getting Started](GettingStarted) wiki page.
+In addition to the requisite msys2 packages listed under [One-Click Installer](#one-click-installer) above, you also need the GNU glob library. Unpack [libglob.tar.gz](libglob.tar.gz) and run `make && make install` in the mingw32 environment, then you should be able to compile the Pure interpreter and (at least) the addon modules included in the one-click installer as usual. That is, in theory you can just grab the latest source from <https://github.com/agraef/pure-lang> and follow the instructions in the [Getting Started](GettingStarted) wiki page.
 
-It wouldn't be Windows, though, if there weren't some specific quirks to deal with:
+It wouldn't be Windows, though, if there weren't some specific quirks to deal with. Specifically, the msys2 mingw32 `pkg-config` program insists on tacking on an absolute path prefix like `c:/msys64` to the Pure installation prefix, even when running inside msys2 bash. This won't really matter as long as you're doing a straight `make install` of any of the addon modules, but it gets in the way when employing the `DESTDIR` make variable to do a staged install. To work around this, `pkg-config` needs to be run with the `--dont-define-prefix` option. This is most easily achieved by replacing `pkg-config` with a shell script installed in some directory which comes *before* `/mingw32/bin` in your `PATH` (I have it in `~/bin`), with the following contents:
 
-- At the time of this writing, msys2 mingw32 lacks the libglob library and related fnmatch.h and glob.h header files required to build the Pure interpreter. (Note that these *are* available in the msys2 msys compilation environment, but this doesn't help when compiling a native Windows application like the Pure interpreter using the mingw32 environment.)
+    #! /usr/bin/bash
+    /mingw32/bin/pkg-config --dont-define-prefix "$@"
 
-    For the time being, you can grab these from our old [mingw support package](https://bitbucket.org/purelang/pure-lang/downloads/pure-mingw2.zip). (The libglob included in this package is 32 bit only, however, which appears to be the only major roadblock keeping us from compiling a 64 bit version of Pure right now. Thus, if you know where to get a 64 bit build of libglob, please let us know!)
+Also note that in order to compile the dump-ast program in the pure-gen module, you'll need the Haskell language-c parser library (version 0.5 or earlier, later versions don't work at present). To get this up and running, you'll need an installation of the "Haskell Platform for Windows" (32 bit version) available at <https://www.haskell.org/platform/windows.html>. After installing Haskell, add the corresponding bin directory (e.g., `/c/Program Files/Haskell Platform/8.0.2a/bin`) to your `PATH`. Then run `cabal update` and `cabal install language-c-0.5.0` to install the required library.
 
-- The msys2 mingw32 `pkg-config` program insists on tacking an absolute path prefix like `c:/msys64` to the Pure installation prefix, even when running inside msys2 bash. This won't really matter as long as you're doing a straight `make install` of any of the addon modules, but it gets in the way when employing the `DESTDIR` make variable to do a staged install. To work around this, `pkg-config` needs to be run with the `--dont-define-prefix` option. This is most easily achieved by replacing `pkg-config` with a shell script installed in some directory which comes *before* `/mingw32/bin` in your `PATH` (I have it in `~/bin`), with the following contents:
-
-        #! /usr/bin/bash
-        /mingw32/bin/pkg-config --dont-define-prefix "$@"
-
-Also note that in order to compile the pure-gen module, which includes a Haskell program employing the language-c parser library (version 0.5, later versions don't work at present), you'll need an installation of the "Haskell Platform for Windows" (32 bit version) available at <https://www.haskell.org/platform/windows.html>. After installing Haskell, add the corresponding bin directory (e.g., `/c/Program Files/Haskell Platform/8.0.2a/bin`) to your `PATH`. Then run `cabal update` and `cabal install language-c-0.5.0` to install the required library.
+Finally, note that in principle the same process can be applied in the mingw64 environment in order to get a x86_64 build of Pure. The one roadblock there right now is that msys2 mingw64 employs setjmp/longjmp in order to implement C++ exception handling, which interferes with Pure's use of setjmp/longjmp to implement its own exception handling facility, making the interpreter crash whenever a Pure exception is thrown (cf. [issue #16](https://github.com/agraef/pure-lang/issues/16)).
 
 ## Acknowledgments
 
