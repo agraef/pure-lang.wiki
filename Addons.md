@@ -6,11 +6,18 @@ To use any of these, you also need the Pure interpreter. For your convenience, h
 
 * [pure-0.66.tar.gz](https://github.com/agraef/pure-lang/releases/download/pure-0.66/pure-0.66.tar.gz) (source tarball)
 * [pure-docs-0.66.tar.gz](https://github.com/agraef/pure-lang/releases/download/pure-0.66/pure-docs-0.66.tar.gz) (documentation)
-* [pure-mingw32.exe](https://github.com/agraef/pure-lang/releases/download/pure-0.66/pure-mingw32.exe) (Windows package in MSI format)
 
-Packages of the interpreter and all addons are available for Ubuntu on [Launchpad](https://launchpad.net/~dr-graef), and for Arch Linux in the [Arch User Repositories](https://aur.archlinux.org/packages/?SeB=m&K=pure-aur&PP=100);  please see the the [Pure on Ubuntu](PureOnUbuntu) and [Pure on Arch Linux](ArchPackaging) wiki pages for details. There's also a complete collection of Pure packages for Mac OS X at [MacPorts](http://www.macports.org/); please check the [Pure on Mac OS X](PureOnMacOSX) wiki page for details. Likewise, a fairly complete package for Windows is available which installs into an existing [msys2/mingw](http://www.msys2.org/) environment; please check the [Pure on Windows](PureOnWindows) wiki page for details. More information about ports and packages for other systems and distributions can be found on the main [wiki](Home) page.
+Ready-made packages of the interpreter and addons are available on all major platforms:
 
-A classification of the available modules according to topic can be found in the [documentation](https://agraef.github.io/pure-docs/).
+- Arch Linux (via the [Arch User Repositories](https://aur.archlinux.org/packages/?SeB=m&K=pure-aur&PP=100)):   see [Pure on Arch Linux](ArchPackaging)
+
+- Ubuntu (via [Launchpad](https://launchpad.net/~dr-graef)): see [Pure on Ubuntu](PureOnUbuntu)
+
+- macOS / OS X (via [MacPorts](http://www.macports.org/)): see [Pure on Mac OS X](PureOnMacOSX)
+
+- Windows (via [msys2/mingw](http://www.msys2.org/)): see [Pure on Windows](PureOnWindows)
+
+Please also check the main [wiki](Home) page for more information about ports and packages for other systems and distributions. A classification of the available modules according to topic can be found in the [documentation](https://agraef.github.io/pure-docs/).
 
 ---
 
