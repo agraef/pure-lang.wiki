@@ -32,11 +32,7 @@ Same goes for the pure-mingw64 installer, but in that case you'll have to instal
 
 ### Old Installer
 
-For the time being, there's also still the old one-click installer available which installs into the Program Files directory (this is 32 bit only).
-
-Download the old (and obsolete) installer: [pure-0.66.msi](https://bitbucket.org/purelang/pure-lang/downloads/pure-0.66.msi)
-
-Please note that this distribution is not supported any longer and some of the included addons are outdated.
+For the time being, there's also still the old one-click installer available which installs into the Program Files directory (this is 32 bit only): [pure-0.66.msi](https://bitbucket.org/purelang/pure-lang/downloads/pure-0.66.msi). Please note that this distribution is not supported any longer and some of the included addons may be outdated.
 
 ## Running Pure
 
