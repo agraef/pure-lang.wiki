@@ -73,11 +73,11 @@ After relaunching the Pure interpreter, the `help` command will now open help pa
 
 - The pure-gen program won't find dump-ast unless the `DUMP_AST` environment variable is set. Again, the one-click installer does this for Windows, but for msys2 bash this needs to be done manually in your `.bashrc`, e.g.:
 
-        export DUMP_AST=c:/msys64/mingw32/lib/pure-gen/dump-ast
+        export DUMP_AST=c:/msys64$MINGW_PREFIX/lib/pure-gen/dump-ast
 
 - `PATH` *must* contain the Pure library directory, so that the dlls of the addon modules are found by (compiled or source) scripts. Again, the one-click installer does this for Windows, but msys2 bash must be handled manually:
 
-        export PATH=/mingw32/lib/pure:$PATH
+        export PATH=$MINGW_PREFIX/lib/pure:$PATH
 
 - The mingw32 readline library apparently does not work in the Windows console, and it also causes various other issues such as input being echoed on the command line. We therefore distribute an interpreter executable which has readline disabled. The Windows command editor will still work, but none of readline's advanced command line editing and completion facilities will be available. An alternative is to just run the Pure interpreter inside [Emacs](#pure-and-emacs) which provides readline-like command editing and completion in pure-eval buffers.
 
@@ -177,11 +177,22 @@ In addition to the requisite msys2 packages listed under [One-Click Installer](#
 It wouldn't be Windows, though, if there weren't some specific quirks to deal with. Specifically, the msys2 mingw32 `pkg-config` program insists on tacking on an absolute path prefix like `c:/msys64` to the Pure installation prefix, even when running inside msys2 bash. This won't really matter as long as you're doing a straight `make install` of any of the addon modules, but it gets in the way when employing the `DESTDIR` make variable to do a staged install. To work around this, `pkg-config` needs to be run with the `--dont-define-prefix` option. This is most easily achieved by replacing `pkg-config` with a shell script installed in some directory which comes *before* `/mingw32/bin` in your `PATH` (I have it in `~/bin`), with the following contents:
 
     #! /usr/bin/bash
-    /mingw32/bin/pkg-config --dont-define-prefix "$@"
+    $MINGW_PREFIX/bin/pkg-config --dont-define-prefix "$@"
 
 Also note that in order to compile the dump-ast program in the pure-gen module, you'll need the Haskell language-c parser library (version 0.5 or earlier, later versions don't work at present). To get this up and running, you'll need an installation of the "Haskell Platform for Windows" (32 bit version) available at <https://www.haskell.org/platform/windows.html>. After installing Haskell, add the corresponding bin directory (e.g., `/c/Program Files/Haskell Platform/8.0.2a/bin`) to your `PATH`. Then run `cabal update` and `cabal install language-c-0.5.0` to install the required library.
 
-Finally, note that in principle the same process can be applied in the mingw64 environment in order to get a x86_64 build of Pure. The one roadblock there right now is that msys2 mingw64 employs setjmp/longjmp in order to implement C++ exception handling, which interferes with Pure's use of setjmp/longjmp to implement its own exception handling facility, making the interpreter crash whenever a Pure exception is thrown (cf. [issue #16](https://github.com/agraef/pure-lang/issues/16)).
+### 64 Bit Builds
+
+The process sketched out above can be applied in an analogous fashion in the mingw64 environment in order to get a x86\_64 build of Pure. Make sure to install the x86\_64 development packages, e.g.:
+
+    pacman -S --needed mingw-w64-x86_64-toolchain mingw-w64-x86_64-llvm35 mingw-w64-x86_64-emacs
+
+Add the x86\_64 packages for the other required libraries listed under [One-Click Installer](#one-click-installer), replacing `i686` with `x86_64`:
+
+    pacman -S --needed mingw-w64-x86_64-glpk mingw-w64-x86_64-gsl mingw-w64-x86_64-libxml2 mingw-w64-x86_64-libxslt mingw-w64-x86_64-tcl mingw-w64-x86_64-tk
+    pacman -S --needed mingw-w64-x86_64-fftw mingw-w64-x86_64-libsamplerate mingw-w64-x86_64-libsndfile mingw-w64-x86_64-portaudio mingw-w64-x86_64-portmidi
+
+Also install libglob in the mingw64 environment as explained above. The rest of the compilation process should be literally the same, just running in mingw64 bash instead of mingw32.
 
 ## Acknowledgments
 
