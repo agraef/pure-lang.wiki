@@ -8,7 +8,7 @@ This package installs the Pure development environment into an existing msys2 in
 
 Download the current version (0.66): [pure-mingw32.exe](https://github.com/agraef/pure-lang/releases/download/pure-0.66/pure-mingw32.exe)
 
-Please note that this is the x86 (32 bit) version, but it should also work fine on all recent 64 bit Windows versions (Windows 10 has been tested). There's also an experimental 64 bit version of the installer: [pure-mingw64.exe](https://github.com/agraef/pure-lang/releases/download/pure-0.66/pure-mingw64.exe)
+Please note that this is the x86 (32 bit) version, but it should also work fine on all recent 64 bit Windows versions (Windows 10 has been tested). There's also an experimental 64 bit version of the installer: [pure-mingw64.exe](https://github.com/agraef/pure-lang/releases/download/pure-0.66/pure-mingw64.exe). (With some diligence, the 32 and 64 bit versions can even be run alongside each other. However, you may have to juggle with the Windows environment variables like `Path` and `PURELIB` to make that work.)
 
 In either case, the package already includes all available [addon](#addons) packages. (Note, however, that the Pd-related packages are distributed separately, see [Pd and Friends](#pd-and-friends) below.)
 
@@ -28,15 +28,15 @@ Also install these for the multimedia modules (pure-audio, pure-midi):
 
 Then launch the pure-mingw32 installer by double-clicking it. The installer will guide you through the installation and give you the opportunity to change the installation path and choose the package features that you want/need (base system, documentation, examples, data, math, multimedia).
 
-Same goes for the pure-mingw64 installer, but in that case you'll have to install the corresponding x86\_64 packages of the compiler and the libraries (just replace `i686` with `x86_64 in the package names listed above).
+Same goes for the pure-mingw64 installer, but in that case you'll have to install the corresponding x86\_64 packages of the compiler and the libraries (just replace `i686` with `x86_64` in the package names listed above).
 
 ### Old Installer
 
-For the time being, there's also still the old one-click installer available which installs into the Program Files directory:
+For the time being, there's also still the old one-click installer available which installs into the Program Files directory (this is 32 bit only).
 
 Download the old (and obsolete) installer: [pure-0.66.msi](https://bitbucket.org/purelang/pure-lang/downloads/pure-0.66.msi)
 
-Please note that this distribution is not supported any longer and the included addons are outdated.
+Please note that this distribution is not supported any longer and some of the included addons are outdated.
 
 ## Running Pure
 
@@ -141,7 +141,7 @@ Pure has very good support for interfacing with Miller Puckette's [Pd](http://pu
 
 * The [faust2pd](https://agraef.github.io/pure-docs/faust2pd.html) package provides a little helper script which lets you generate Pd GUI patches from [Faust](Faust) programs. This is needed for the `faust2puredata` script included in the Faust distribution. [Download](https://github.com/agraef/pure-lang/releases/download/faust2pd-2.16/faust2pd-mingw32.msi) (Note that you do *not* need this to run pd-faust, which already includes an improved variant of faust2pd, please check the documentation for details.)
 
-After installation you'll find the `faust2pd` executable in the Pd program directory (from where you can copy it to some directory on your `PATH` so that you can run it on the command line), and the corresponding abstractions, examples, as well as the pd-pure and pd-faust externals will go into the `extra` subdirectory of the program folder where Pd should be able to find them. Note that all installers default to the "Purr Data" flavor of Pd right now, but you can change the target folder during installation.
+Please note that these are all 32 bit packages, so they also require a 32 bit installation of the Pure interpreter (pure-mingw32 installer). After installation you'll find the `faust2pd` executable in the Pd program directory (from where you can copy it to some directory on your `PATH` so that you can run it on the command line), and the corresponding abstractions, examples, as well as the pd-pure and pd-faust externals will go into the `extra` subdirectory of the program folder where Pd should be able to find them. Note that all installers default to the "Purr Data" flavor of Pd nowadays, but you can change the target folder during installation.
 
 Before installing any of these packages, you should already have installed one of the available binary Pd distributions for Windows. Miller Puckette's "vanilla" [Pd][pd], Christoph Steiner's [Pd-Extended][pd-extended] and Jonathan Wilkes' Windows port (nick-named "[Purr Data][purr-data]") of Ico Bukvic's [Pd-l2ork][pd-l2ork] are all known to work. (As vanilla Pd comes without any 3rd party externals, and Pd-extended hasn't been updated since 2013, we'd recommend Purr Data, which is relatively new, actively maintained, has all the latest bugfixes, and offers pretty much all of Pd-extended's features and much more. A quick introduction to Purr Data can be found [here](https://agraef.github.io/purr-data-intro/).)
 
@@ -150,7 +150,7 @@ Before installing any of these packages, you should already have installed one o
 [pd-l2ork]: http://l2ork.music.vt.edu/main/make-your-own-l2ork/software/
 [purr-data]: https://agraef.github.io/purr-data/
 
-Note that all Pd flavors on Windows are distributed as 32 bit applications at present. At the time of this writing, the latest versions can be found here:
+Note that all Pd flavors on Windows are distributed as 32 bit applications at present. Download links for the latest versions and other information can be found under these URLs:
 
 * Pd: <http://msp.ucsd.edu/software.html>
 
