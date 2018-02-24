@@ -8,9 +8,11 @@ This package installs the Pure development environment into an existing msys2 in
 
 Download the current version (0.66): [pure-mingw32.exe](https://github.com/agraef/pure-lang/releases/download/pure-0.66/pure-mingw32.exe)
 
-Please note that this is a x86 (32 bit) version, but it should also work fine on all recent 64 bit Windows versions (Windows 10 has been tested). The package already includes all available [addon](#addons) packages. (Note, however, that the Pd-related packages are distributed separately, see [Pd and Friends](#pd-and-friends) below.)
+Please note that this is the x86 (32 bit) version, but it should also work fine on all recent 64 bit Windows versions (Windows 10 has been tested). There's also an experimental 64 bit version of the installer: [pure-mingw64.exe](https://github.com/agraef/pure-lang/releases/download/pure-0.66/pure-mingw64.exe)
 
-By default, the installation goes into `c:\msys64` (the default installation path for the 64 bit version of msys2), you will have to adjust this if your msys2 installation lives elsewhere.
+In either case, the package already includes all available [addon](#addons) packages. (Note, however, that the Pd-related packages are distributed separately, see [Pd and Friends](#pd-and-friends) below.)
+
+By default, the installation goes into `c:\msys64` (the default installation path for the 64 bit version of msys2), you will have to adjust this if your msys2 installation lives elsewhere (e.g., if you installed the 32 bit msys2 version for some reason).
 
 The one-click installer requires that you already installed msys2 including gcc and various utilities and libraries as detailed below. You can get msys2 from <http://www.msys2.org/>. Follow the installation instructions there to install msys2. After that, add the following packages inside the msys2 environment using `pacman`:
 
@@ -25,6 +27,8 @@ Also install these for the multimedia modules (pure-audio, pure-midi):
     pacman -S --needed mingw-w64-i686-fftw mingw-w64-i686-libsamplerate mingw-w64-i686-libsndfile mingw-w64-i686-portaudio mingw-w64-i686-portmidi
 
 Then launch the pure-mingw32 installer by double-clicking it. The installer will guide you through the installation and give you the opportunity to change the installation path and choose the package features that you want/need (base system, documentation, examples, data, math, multimedia).
+
+Same goes for the pure-mingw64 installer, but in that case you'll have to install the corresponding x86\_64 packages of the compiler and the libraries (just replace `i686` with `x86_64 in the package names listed above).
 
 ### Old Installer
 
@@ -79,7 +83,7 @@ After relaunching the Pure interpreter, the `help` command will now open help pa
 
         export PATH=$MINGW_PREFIX/lib/pure:$PATH
 
-- The mingw32 readline library apparently does not work in the Windows console, and it also causes various other issues such as input being echoed on the command line. We therefore distribute an interpreter executable which has readline disabled. The Windows command editor will still work, but none of readline's advanced command line editing and completion facilities will be available. An alternative is to just run the Pure interpreter inside [Emacs](#pure-and-emacs) which provides readline-like command editing and completion in pure-eval buffers.
+- The mingw readline library apparently does not work in the Windows console, and it also causes various other issues such as input being echoed on the command line. We therefore distribute an interpreter executable which has readline disabled. The Windows command editor will still work, but none of readline's advanced command line editing and completion facilities will be available. An alternative is to just run the Pure interpreter inside [Emacs](#pure-and-emacs) which provides readline-like command editing and completion in pure-eval buffers.
 
 - Interactive input in the Pure interpreter is not working in msys2 bash; the interpreter just seems to hang, so that you have to bail out with Ctrl+C. This is a well-known bug, and the best available workaround is to install [winpty](https://github.com/rprichard/winpty/) and invoke pure as `winpty pure`. If you're doing this frequently, you may want to add a corresponding alias to your `.bashrc`:
 
@@ -174,7 +178,7 @@ Note that in order to write your own Faust programs for use with pd-faust, you'l
 
 In addition to the requisite msys2 packages listed under [One-Click Installer](#one-click-installer) above, you also need the GNU glob library. Unpack [libglob.tar.gz](libglob.tar.gz) and run `make && make install` in the mingw32 environment, then you should be able to compile the Pure interpreter and (at least) the addon modules included in the one-click installer as usual. That is, in theory you can just grab the latest source from <https://github.com/agraef/pure-lang> and follow the instructions in the [Getting Started](GettingStarted) wiki page.
 
-It wouldn't be Windows, though, if there weren't some specific quirks to deal with. Specifically, the msys2 mingw32 `pkg-config` program insists on tacking on an absolute path prefix like `c:/msys64` to the Pure installation prefix, even when running inside msys2 bash. This won't really matter as long as you're doing a straight `make install` of any of the addon modules, but it gets in the way when employing the `DESTDIR` make variable to do a staged install. To work around this, `pkg-config` needs to be run with the `--dont-define-prefix` option. This is most easily achieved by replacing `pkg-config` with a shell script installed in some directory which comes *before* `/mingw32/bin` in your `PATH` (I have it in `~/bin`), with the following contents:
+It wouldn't be Windows, though, if there weren't some specific quirks to deal with. Specifically, the msys2 `pkg-config` program insists on tacking on an absolute path prefix like `c:/msys64` to the Pure installation prefix, even when running inside msys2 bash. This won't really matter as long as you're doing a straight `make install` of any of the addon modules, but it gets in the way when employing the `DESTDIR` make variable to do a staged install. To work around this, `pkg-config` needs to be run with the `--dont-define-prefix` option. This is most easily achieved by replacing `pkg-config` with a shell script installed in some directory which comes *before* `/mingw32/bin` in your `PATH` (I have it in `~/bin`), with the following contents:
 
     #! /usr/bin/bash
     $MINGW_PREFIX/bin/pkg-config --dont-define-prefix "$@"
@@ -187,12 +191,12 @@ The process sketched out above can be applied in an analogous fashion in the min
 
     pacman -S --needed mingw-w64-x86_64-toolchain mingw-w64-x86_64-llvm35 mingw-w64-x86_64-emacs
 
-Add the x86\_64 packages for the other required libraries listed under [One-Click Installer](#one-click-installer), replacing `i686` with `x86_64`:
+Add the x86\_64 packages for the other required libraries listed under [One-Click Installer](#one-click-installer) as needed, replacing `i686` with `x86_64`:
 
     pacman -S --needed mingw-w64-x86_64-glpk mingw-w64-x86_64-gsl mingw-w64-x86_64-libxml2 mingw-w64-x86_64-libxslt mingw-w64-x86_64-tcl mingw-w64-x86_64-tk
     pacman -S --needed mingw-w64-x86_64-fftw mingw-w64-x86_64-libsamplerate mingw-w64-x86_64-libsndfile mingw-w64-x86_64-portaudio mingw-w64-x86_64-portmidi
 
-Also install libglob in the mingw64 environment as explained above. The rest of the compilation process should be literally the same, just running in mingw64 bash instead of mingw32.
+Also install libglob in the mingw64 environment, running `make && make install` as explained above. The rest of the compilation process should be literally the same, just running in mingw64 bash instead of mingw32.
 
 ## Acknowledgments
 
