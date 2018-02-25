@@ -12,7 +12,7 @@ Please note that this is the x86 (32 bit) version, but it should also work fine 
 
 By default, the installation goes into `c:\msys64` (the default installation path for the 64 bit version of msys2), you will have to adjust this if your msys2 installation lives elsewhere (e.g., if you installed the 32 bit msys2 version for some reason).
 
-The one-click installer requires that you already installed msys2 including gcc and various utilities and libraries as detailed below. You can get msys2 from <http://www.msys2.org/>. Follow the installation instructions there to install msys2. After that, add the following packages inside the msys2 environment using `pacman`:
+The one-click installer requires that you install msys2 including gcc and various utilities and libraries as detailed below. You can get msys2 from <http://www.msys2.org/>. Follow the installation instructions there to install msys2. After that, add the following packages inside the msys2 environment using `pacman`:
 
     pacman -S --needed base-devel mingw-w64-i686-toolchain mingw-w64-i686-llvm35 mingw-w64-i686-emacs w3m
 
@@ -24,7 +24,7 @@ Also install these for the multimedia modules (pure-audio, pure-midi):
 
     pacman -S --needed mingw-w64-i686-fftw mingw-w64-i686-libsamplerate mingw-w64-i686-libsndfile mingw-w64-i686-portaudio mingw-w64-i686-portmidi
 
-Then launch the pure-mingw32 installer by double-clicking it. The installer will guide you through the installation and give you the opportunity to change the installation path and choose the package features that you want/need (base system, documentation, examples, data, math, multimedia).
+Then launch the pure-mingw32 installer by double-clicking it. The installer will guide you through the installation and give you the opportunity to change the installation path and choose the package features that you want/need (base system, documentation, examples, data, math, multimedia, etc.).
 
 ### 64 Bit Installer
 
@@ -32,7 +32,13 @@ There's also a 64 bit version of the installer: [pure-mingw64.exe](https://githu
 
 **CAVEAT:** The pure-mingw64 installer is still considered highly **experimental** at this point, so expect some bugs. We **strongly** recommend using pure-mingw32 instead if possible.
 
-Also note that for the pure-mingw64 installer you'll have to install the corresponding x86\_64 packages of the compiler and the libraries (just replace `i686` with `x86_64` in the package lists above). With some diligence, the 32 and 64 bit versions can be run alongside each other. However, you may have to juggle with the Windows environment variables like `Path` and `PURELIB` to make that work.
+Also note that for the pure-mingw64 installer you'll have to install the x86\_64 packages of the compiler and the libraries (replacing `i686` with `x86_64` in the package lists above):
+
+    pacman -S --needed mingw-w64-x86_64-toolchain mingw-w64-x86_64-llvm35 mingw-w64-x86_64-emacs
+    pacman -S --needed mingw-w64-x86_64-glpk mingw-w64-x86_64-gsl mingw-w64-x86_64-libxml2 mingw-w64-x86_64-libxslt mingw-w64-x86_64-tcl mingw-w64-x86_64-tk
+    pacman -S --needed mingw-w64-x86_64-fftw mingw-w64-x86_64-libsamplerate mingw-w64-x86_64-libsndfile mingw-w64-x86_64-portaudio mingw-w64-x86_64-portmidi
+
+With some diligence, the 32 and 64 bit versions can be run alongside each other. However, you may have to juggle with the Windows environment variables like `Path` and `PURELIB` to make that work.
 
 ### Old Installer
 
@@ -58,7 +64,7 @@ Loaded prelude from C:/msys64/mingw32/lib/pure/prelude.pure.
 
 To exit the interpreter, type `quit` or `Ctrl+Z` and Enter at the beginning of the interpreter's command line.
 
-The one-click installer comes with online documentation and examples (unless you deselected the corresponding features during installation). You can find these in your msys2 installation under `mingw32/share/doc/pure`. In addition, the `help` command in the Pure interpreter will fire up the online help in a browser. This uses the text-based browser [w3m](http://w3m.sourceforge.net/) by default, which you should have installed earlier. Note that in Windows, the `help` command will pop up w3m in a separate msys2 bash window. Use the `q` key to exit from w3m when done reading the online help.
+The one-click installer comes with online documentation and examples (unless you deselected the corresponding features during installation). You can find these in your msys2 installation under `mingw32/lib/pure/docs/` (documentation in html format) and `mingw32/share/doc/pure/` (documentation in pdf format and examples). In addition, the `help` command in the Pure interpreter will fire up the online help in a browser. This uses the text-based browser [w3m](http://w3m.sourceforge.net/) by default, which you should have installed earlier. Note that in Windows, the `help` command will pop up w3m in a separate msys2 bash window. Use the `q` key to exit from w3m when done reading the online help.
 
 Of course, it's also possible to use your favorite web browser to read the online help instead. Just set the `PURE_HELP` environment variable to your preferred browser program. E.g., taking Firefox as an example, you can run this on the Windows command line:
 
@@ -97,17 +103,19 @@ If you can help with any of the above issues or notice any other Windows-specifi
 
 Due to platform limitations, the Windows version doesn't currently offer as many addon modules as the Linux and Mac versions, but the most important libraries for system, database, graphics, math and multimedia programming are all there. Specifically, the following modules are known to work and are included in the one-click installer:
 
-- base libraries and utilities: pure-doc, pure-ffi, pure-gen, pure-mpfr, pure-readline, pure-sockets, pure-stldict, pure-stllib, pure-xml
+- **base:** pure-doc, pure-ffi, pure-gen, pure-mpfr, pure-readline, pure-sockets, pure-stldict, pure-stllib, pure-xml
 
-- data: pure-csv, pure-odbc, pure-sql3
+- **data:** pure-csv, pure-odbc, pure-sql3
 
-- graphics: pure-gl, pure-tk
+- **graphics:** pure-gl, pure-tk
 
-- math: pure-glpk, pure-gsl, pure-rational, pure-reduce
+- **math:** pure-glpk, pure-gsl, pure-rational, pure-reduce
 
-- multimedia: pure-audio, pure-faust, pure-midi
+- **multimedia:** pure-audio, pure-faust, pure-midi
 
 In addition, the pd-pure and pd-faust externals for Pd are available as separate packages, see [Pd and Friends](#pd-and-friends) below.
+
+Please check the [Addons](Addons) page for more information.
 
 ## Pure and Emacs
 
@@ -183,20 +191,11 @@ It wouldn't be Windows, though, if there weren't some specific quirks to deal wi
     #! /usr/bin/bash
     $MINGW_PREFIX/bin/pkg-config --dont-define-prefix "$@"
 
-Also note that in order to compile the dump-ast program in the pure-gen module, you'll need the Haskell language-c parser library (version 0.5 or earlier, later versions don't work at present). To get this up and running, you'll need an installation of the "Haskell Platform for Windows" (32 bit version) available at <https://www.haskell.org/platform/windows.html>. After installing Haskell, add the corresponding bin directory (e.g., `/c/Program Files/Haskell Platform/8.0.2a/bin`) to your `PATH`. Then run `cabal update` and `cabal install language-c-0.5.0` to install the required library.
+Also note that in order to compile the dump-ast program in the pure-gen module, you'll need the Haskell language-c parser library (version 0.5 or earlier, later versions don't work at present). To get this up and running, you'll need an installation of the "Haskell Platform for Windows" available at <https://www.haskell.org/platform/windows.html>. After installing Haskell, add the corresponding bin directory (e.g., `/c/Program Files/Haskell Platform/8.0.2a/bin`) to your `PATH`. Then run `cabal update` and `cabal install language-c-0.5.0` to install the required library.
 
 ### 64 Bit Builds
 
-The process sketched out above can be applied in an analogous fashion in the mingw64 environment in order to get a x86\_64 build of Pure. Make sure to install the x86\_64 development packages, e.g.:
-
-    pacman -S --needed mingw-w64-x86_64-toolchain mingw-w64-x86_64-llvm35 mingw-w64-x86_64-emacs
-
-Add the x86\_64 packages for the other required libraries listed under [One-Click Installer](#one-click-installer) as needed, replacing `i686` with `x86_64`:
-
-    pacman -S --needed mingw-w64-x86_64-glpk mingw-w64-x86_64-gsl mingw-w64-x86_64-libxml2 mingw-w64-x86_64-libxslt mingw-w64-x86_64-tcl mingw-w64-x86_64-tk
-    pacman -S --needed mingw-w64-x86_64-fftw mingw-w64-x86_64-libsamplerate mingw-w64-x86_64-libsndfile mingw-w64-x86_64-portaudio mingw-w64-x86_64-portmidi
-
-Also install libglob in the mingw64 environment, running `make && make install` as explained above. The rest of the compilation process should be literally the same, just running in mingw64 bash instead of mingw32.
+The process sketched out above can be applied in an analogous fashion in the mingw64 environment in order to get a x86\_64 build of Pure. Make sure to install the x86\_64 development packages using `pacman`. You'll also have to install libglob in the mingw64 environment, running `make && make install` as explained above. The rest of the compilation process should be literally the same, just running in mingw64 bash instead of mingw32.
 
 ## Acknowledgments
 
