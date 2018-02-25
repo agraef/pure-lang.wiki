@@ -8,9 +8,7 @@ This package installs the Pure development environment into an existing msys2 in
 
 Download the current version (0.66): [pure-mingw32.exe](https://github.com/agraef/pure-lang/releases/download/pure-0.66/pure-mingw32.exe)
 
-Please note that this is the x86 (32 bit) version, but it should also work fine on all recent 64 bit Windows versions (Windows 10 has been tested). There's also an experimental 64 bit version of the installer: [pure-mingw64.exe](https://github.com/agraef/pure-lang/releases/download/pure-0.66/pure-mingw64.exe). (With some diligence, the 32 and 64 bit versions can even be run alongside each other. However, you may have to juggle with the Windows environment variables like `Path` and `PURELIB` to make that work.)
-
-In either case, the package already includes all available [addon](#addons) packages. (Note, however, that the Pd-related packages are distributed separately, see [Pd and Friends](#pd-and-friends) below.)
+Please note that this is the x86 (32 bit) version, but it should also work fine on all recent 64 bit Windows versions (Windows 10 has been tested). The installer already includes all [addon](#addons) packages which are supported on Windows right now. (Note, however, that the Pd-related packages are distributed separately, see [Pd and Friends](#pd-and-friends) below.)
 
 By default, the installation goes into `c:\msys64` (the default installation path for the 64 bit version of msys2), you will have to adjust this if your msys2 installation lives elsewhere (e.g., if you installed the 32 bit msys2 version for some reason).
 
@@ -28,7 +26,13 @@ Also install these for the multimedia modules (pure-audio, pure-midi):
 
 Then launch the pure-mingw32 installer by double-clicking it. The installer will guide you through the installation and give you the opportunity to change the installation path and choose the package features that you want/need (base system, documentation, examples, data, math, multimedia).
 
-Same goes for the pure-mingw64 installer, but in that case you'll have to install the corresponding x86\_64 packages of the compiler and the libraries (just replace `i686` with `x86_64` in the package names listed above).
+### 64 Bit Installer
+
+There's also a 64 bit version of the installer: [pure-mingw64.exe](https://github.com/agraef/pure-lang/releases/download/pure-0.66/pure-mingw64.exe).
+
+**CAVEAT:** The pure-mingw64 installer is still considered highly **experimental** at this point, so expect some bugs. We **strongly** recommend using pure-mingw32 instead if possible.
+
+Also note that for the pure-mingw64 installer you'll have to install the corresponding x86\_64 packages of the compiler and the libraries (just replace `i686` with `x86_64` in the package lists above). With some diligence, the 32 and 64 bit versions can be run alongside each other. However, you may have to juggle with the Windows environment variables like `Path` and `PURELIB` to make that work.
 
 ### Old Installer
 
