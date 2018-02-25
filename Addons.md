@@ -45,7 +45,7 @@ pure-gen is a C interface generator for the Pure language. It takes a C header f
 
 pure-gen itself is written in Pure, but it uses a [C parser](https://hackage.haskell.org/package/language-c) written in [Haskell](http://www.haskell.org). A manual page is included, you can also read this online in [html](https://agraef.github.io/pure-docs/pure-gen.html) format. pure-gen is distributed under a BSD-style license, please see the [COPYING](https://github.com/agraef/pure-lang/tree/master/pure-gen/COPYING) file for details. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/pure-gen).
 
-**Download:** [pure-gen-0.20.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-gen-0.20.tar.gz)
+**Download:** [pure-gen-0.21.tar.gz](https://github.com/agraef/pure-lang/releases/download/pure-gen-0.21/pure-gen-0.21.tar.gz)
 
 ### faust2pd
 
@@ -81,7 +81,7 @@ pd-faust is a collection of [Pd](http://puredata.info/) objects written using [p
 
 pd-faust requires the [pd-pure](#pd-pure) and [pure-faust](#pure-faust) packages. The documentation is available online in [html](https://agraef.github.io/pure-docs/pd-faust.html) format. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/pd-faust).
 
-**Download:** [pd-faust-0.15.tar.gz](https://github.com/agraef/pure-lang/releases/download/pd-faust-0.15/pd-faust-0.15.tar.gz)  
+**Download:** [pd-faust-0.16.tar.gz](https://github.com/agraef/pure-lang/releases/download/pd-faust-0.16/pd-faust-0.16.tar.gz)  
 
 ![pd-faust](pd-faust.png)
 
@@ -93,7 +93,7 @@ Pd a.k.a. [Pure Data](http://puredata.info/) is Miller Puckette's computer music
 
 The documentation is available online in [html](https://agraef.github.io/pure-docs/pd-pure.html) format. Like Pd itself, pd-pure is distributed under a BSD-style license, please see the [COPYING](https://github.com/agraef/pure-lang/tree/master/pd-pure/COPYING) file for details. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/pd-pure).
 
-**Download:** [pd-pure-0.24.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pd-pure-0.24.tar.gz)  
+**Download:** [pd-pure-0.25.tar.gz](https://github.com/agraef/pure-lang/releases/download/pd-pure-0.25/pd-pure-0.25.tar.gz)  
 
 ![pd-pure](pd-pure.png)
 
