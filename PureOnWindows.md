@@ -20,6 +20,10 @@ The following additional libraries are needed to make most of the addon modules 
 
     pacman -S --needed mingw-w64-i686-glpk mingw-w64-i686-gsl mingw-w64-i686-libxml2 mingw-w64-i686-libxslt mingw-w64-i686-tcl mingw-w64-i686-tk
 
+The following are needed for GTK+/Gnocl development in Pure (cf. [GTK+ and Gnocl](#gtk-and-gnocl) below):
+
+    pacman -S --needed mingw-w64-i686-gtk2 mingw-w64-i686-glade mingw-w64-i686-libnotify mingw-w64-i686-libgnomecanvas
+
 Also install these for the multimedia modules (pure-audio, pure-midi):
 
     pacman -S --needed mingw-w64-i686-fftw mingw-w64-i686-libsamplerate mingw-w64-i686-libsndfile mingw-w64-i686-portaudio mingw-w64-i686-portmidi
@@ -91,7 +95,7 @@ After relaunching the Pure interpreter, the `help` command will now open help pa
 
 - The mingw readline library apparently does not work in the Windows console, and it also causes various other issues such as input being echoed on the command line. We therefore distribute an interpreter executable which has readline disabled. The Windows command editor will still work, but none of readline's advanced command line editing and completion facilities will be available. An alternative is to just run the Pure interpreter inside [Emacs](#pure-and-emacs) which provides readline-like command editing and completion in pure-eval buffers.
 
-- Interactive input in the Pure interpreter is not working in msys2 bash; the interpreter just seems to hang, so that you have to bail out with Ctrl+C. This is a well-known bug, and the best available workaround is to install [winpty](https://github.com/rprichard/winpty/) and invoke pure as `winpty pure`. If you're doing this frequently, you may want to add a corresponding alias to your `.bashrc`:
+- Interactive input in the Pure interpreter is not working in msys2 bash; the interpreter just seems to hang, so that you have to bail out with Ctrl+C. This is a well-known bug, and the best available workaround is to install [winpty](https://github.com/rprichard/winpty/) (readily available as a package in msys2) and invoke pure as `winpty pure`. If you're doing this frequently, you may want to add a corresponding alias to your `.bashrc`:
 
         alias pure='winpty pure'
 
@@ -107,7 +111,7 @@ Due to platform limitations, the Windows version doesn't currently offer as many
 
 - **data:** pure-csv, pure-odbc, pure-sql3
 
-- **graphics:** pure-gl, pure-tk
+- **graphics:** pure-gl, pure-gtk, pure-tk
 
 - **math:** pure-glpk, pure-gsl, pure-rational, pure-reduce
 
@@ -181,6 +185,16 @@ Likewise, if you installed and activated pd-faust, you'll also see something lik
 Opening Pd's help browser from the `Help` menu lets you peruse the available examples in the `pure` and `faust` folders, or you can just open the corresponding folders in Explorer and launch the examples from there.
 
 Note that in order to write your own Faust programs for use with pd-faust, you'll also need Grame's Faust compiler for which we also have a msys2/mingw32 package available; please check the [Faust](Faust) wiki page for details.
+
+## GTK+ and Gnocl
+
+The one-click installer includes the necessary addons for GTK+ (version 2) development, including an interface to Peter G. Baum's and William J. Giddings' Tcl-Gnome/GTK+ bridge [Gnocl](http://www.gnocl.org/) which lets you develop Gnome/GTK+ applications using pure-tk. You can live without these, but then the Pure GTK+ and Gnocl examples won't run and you'll miss out on some really useful possibilities for Pure GUI programming beyond the basic Tcl/Tk interface.
+
+Note that you have to leave the graphics feature in the installer enabled to have these available. As noted in [One-Click Installer](#one-click-installer), you'll also need to have the following msys2/mingw32 packages installed:
+
+    pacman -S --needed mingw-w64-i686-gtk2 mingw-w64-i686-glade mingw-w64-i686-libnotify mingw-w64-i686-libgnomecanvas
+
+Check examples/gtk and examples/tk under mingw32/share/doc/pure for some examples -- the latter contains the Gnocl examples, as these are run through the pure-tk module. (NOTE: The [VTK](http://www.vtk.org/) examples won't work right now since msys2 only has VTK 8.x, whereas VTK version 6.3 seems to be the last VTK version which comes with a proper set of Tcl modules which can be loaded inside a standard tclsh.)
 
 ## Compilation Instructions
 
