@@ -10,25 +10,31 @@ Download the current version (0.66): [pure-mingw32.exe](https://github.com/agrae
 
 Please note that this is the x86 (32 bit) version, but it should also work fine on all recent 64 bit Windows versions (Windows 10 has been tested). The installer already includes all [addon](#addons) packages which are supported on Windows right now. (Note, however, that the Pd-related packages are distributed separately, see [Pd and Friends](#pd-and-friends) below.)
 
+First, set up the msys2 environment as discussed under [Installing Msys2](installing-msys2) below. Then launch the pure-mingw32 installer by double-clicking it. The installer will guide you through the installation and give you the opportunity to change the installation path and choose the package features that you want/need (base system, documentation, examples, data, math, multimedia, etc.).
+
 By default, the installation goes into `c:\msys64` (the default installation path for the 64 bit version of msys2), you will have to adjust this if your msys2 installation lives elsewhere (e.g., if you installed the 32 bit msys2 version for some reason).
 
-The one-click installer requires that you install msys2 including gcc and various utilities and libraries as detailed below. You can get msys2 from <http://www.msys2.org/>. Follow the installation instructions there to install msys2. After that, add the following packages inside the msys2 environment using `pacman`:
+### Installing Msys2
+
+Before installing Pure, you first need to install msys2 including gcc and various utilities and libraries as detailed below. (The process is rather straightforward, but not fully automatic which is why the one-click installer doesn't include the necessary setup right now.) Note that you really **must install msys2 first**, because the msys2 installer will refuse to install into an existing non-empty directory.
+
+You can get msys2 from <http://www.msys2.org/>. Follow the installation instructions there to install msys2. After that, add the following packages inside the msys2 environment using `pacman`:
 
     pacman -S --needed base-devel mingw-w64-i686-toolchain mingw-w64-i686-llvm35 mingw-w64-i686-emacs w3m
 
-The following additional libraries are needed to make most of the addon modules work:
+The following additional libraries are needed to make the base and math modules work:
 
-    pacman -S --needed mingw-w64-i686-glpk mingw-w64-i686-gsl mingw-w64-i686-libxml2 mingw-w64-i686-libxslt mingw-w64-i686-tcl mingw-w64-i686-tk
+    pacman -S --needed mingw-w64-i686-glpk mingw-w64-i686-gsl mingw-w64-i686-libxml2 mingw-w64-i686-libxslt
 
-The following are needed for GTK+/Gnocl development in Pure (cf. [GTK+ and Gnocl](#gtk-and-gnocl) below):
+The following are needed for GUI development (Tcl/Tk and GTK+/Gnocl, cf. [GTK+ and Gnocl](#gtk-and-gnocl) below):
 
-    pacman -S --needed mingw-w64-i686-gtk2 mingw-w64-i686-glade mingw-w64-i686-libnotify mingw-w64-i686-libgnomecanvas
+    pacman -S --needed mingw-w64-i686-gtk2 mingw-w64-i686-glade mingw-w64-i686-libnotify mingw-w64-i686-libgnomecanvas mingw-w64-i686-tcl mingw-w64-i686-tk
 
 Also install these for the multimedia modules (pure-audio, pure-midi):
 
     pacman -S --needed mingw-w64-i686-fftw mingw-w64-i686-libsamplerate mingw-w64-i686-libsndfile mingw-w64-i686-portaudio mingw-w64-i686-portmidi
 
-Then launch the pure-mingw32 installer by double-clicking it. The installer will guide you through the installation and give you the opportunity to change the installation path and choose the package features that you want/need (base system, documentation, examples, data, math, multimedia, etc.).
+Feel free to leave away packages not required for your setup. E.g., if you are not interested in graphics and multimedia development, then just the first two `pacman` commands above will install everything you need for basic Pure development.
 
 ### 64 Bit Installer
 
@@ -95,7 +101,7 @@ After relaunching the Pure interpreter, the `help` command will now open help pa
 
 - The mingw readline library apparently does not work in the Windows console, and it also causes various other issues such as input being echoed on the command line. We therefore distribute an interpreter executable which has readline disabled. The Windows command editor will still work, but none of readline's advanced command line editing and completion facilities will be available. An alternative is to just run the Pure interpreter inside [Emacs](#pure-and-emacs) which provides readline-like command editing and completion in pure-eval buffers.
 
-- Interactive input in the Pure interpreter is not working in msys2 bash; the interpreter just seems to hang, so that you have to bail out with Ctrl+C. This is a well-known bug, and the best available workaround is to install [winpty](https://github.com/rprichard/winpty/) (readily available as a package in msys2) and invoke pure as `winpty pure`. If you're doing this frequently, you may want to add a corresponding alias to your `.bashrc`:
+- Interactive input in the Pure interpreter is not working in msys2 bash; the interpreter just seems to hang, so that you have to bail out with Ctrl+C. This is a well-known bug which also affects other programs, and the best available workaround is to install [winpty](https://github.com/rprichard/winpty/) (readily available as a package in msys2) and invoke pure as `winpty pure`. If you're doing this frequently, you may want to add a corresponding alias to your `.bashrc`:
 
         alias pure='winpty pure'
 
@@ -105,7 +111,7 @@ If you can help with any of the above issues or notice any other Windows-specifi
 
 ## Addons
 
-Due to platform limitations, the Windows version doesn't currently offer as many addon modules as the Linux and Mac versions, but the most important libraries for system, database, graphics, math and multimedia programming are all there. Specifically, the following modules are known to work and are included in the one-click installer:
+Due to platform limitations, the Windows version doesn't currently offer as many [addon modules](Addons) as the Linux and Mac versions, but the most important libraries for system, database, graphics, math and multimedia programming are all there. Specifically, the following modules are known to work and are included in the one-click installer:
 
 - **base:** pure-doc, pure-ffi, pure-gen, pure-mpfr, pure-readline, pure-sockets, pure-stldict, pure-stllib, pure-xml
 
@@ -118,8 +124,6 @@ Due to platform limitations, the Windows version doesn't currently offer as many
 - **multimedia:** pure-audio, pure-faust, pure-midi
 
 In addition, the pd-pure and pd-faust externals for Pd are available as separate packages, see [Pd and Friends](#pd-and-friends) below.
-
-Please check the [Addons](Addons) page for more information.
 
 ## Pure and Emacs
 
@@ -188,7 +192,7 @@ Note that in order to write your own Faust programs for use with pd-faust, you'l
 
 ## GTK+ and Gnocl
 
-The one-click installer includes the necessary addons for GTK+ (version 2) development, including an interface to Peter G. Baum's and William J. Giddings' Tcl-Gnome/GTK+ bridge [Gnocl](http://www.gnocl.org/) which lets you develop Gnome/GTK+ applications using pure-tk. You can live without these, but then the Pure GTK+ and Gnocl examples won't run and you'll miss out on some really useful possibilities for Pure GUI programming beyond the basic Tcl/Tk interface.
+The one-click installer includes the necessary addons for GTK+ (version 2) development, including an interface to Peter G. Baum's and William J. Giddings' Tcl-Gnome/GTK+ bridge [Gnocl](http://www.gnocl.org/) which lets you develop Gnome/GTK+ applications using pure-tk.
 
 Note that you have to leave the graphics feature in the installer enabled to have these available. As noted in [One-Click Installer](#one-click-installer), you'll also need to have the following msys2/mingw32 packages installed:
 
