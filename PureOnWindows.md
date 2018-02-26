@@ -99,7 +99,7 @@ After relaunching the Pure interpreter, the `help` command will now open help pa
 
         alias pure='winpty pure'
 
-- At least when running Windows in VirtualBox, the OpenGL programming examples don't appear to work. This is most likely a VirtualBox-related issue, but if you know how to fix this, or notice any such glitches when running Pure on a real Windows installation, please let us know!
+- Msys2 apparently ships a broken freeglut library, which affects the pure-gl GLUT module. Therefore the one-click installer comes with its own freeglut.dll which gets installed into the Pure library directory.
 
 If you can help with any of the above issues or notice any other Windows-specific quirks, please let us know by submitting a [bug report](https://github.com/agraef/pure-lang/issues).
 
