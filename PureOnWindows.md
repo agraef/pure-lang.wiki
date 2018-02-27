@@ -10,7 +10,7 @@ Download the current version (0.66): [pure-mingw32.exe](https://github.com/agrae
 
 Please note that this is the x86 (32 bit) version, but it should also work fine on all recent 64 bit Windows versions (Windows 10 has been tested). The installer already includes all [addon](#addons) packages which are supported on Windows right now. (Note, however, that the Pd-related packages are distributed separately, see [Pd and Friends](#pd-and-friends) below.)
 
-First, set up the msys2 environment as discussed under [Installing Msys2](installing-msys2) below. Then launch the pure-mingw32 installer by double-clicking it. The installer will guide you through the installation and give you the opportunity to change the installation path and choose the package features that you want/need (base system, documentation, examples, data, math, multimedia, etc.).
+First, set up the msys2 environment as discussed under [Installing Msys2](installing-msys2) below. Then launch the pure-mingw32 installer by double-clicking it. The installer will guide you through the installation and give you the opportunity to change the installation path and choose the package features that you want/need (base, documentation, examples, data, graphics, math, multimedia, etc.).
 
 By default, the installation goes into `c:\msys64` (the default installation path for the 64 bit version of msys2), you will have to adjust this if your msys2 installation lives elsewhere (e.g., if you installed the 32 bit msys2 version for some reason).
 
