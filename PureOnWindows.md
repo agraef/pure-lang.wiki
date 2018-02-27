@@ -216,7 +216,7 @@ Before you try any of these examples with the pure-tk module, we recommend that 
     package require GnoclBuilder
     package require GnoclCanvas
 
-If everything is in good working order, then these commands should print the package version numbers (6.3 for ``vtk``, 0.9.96 for ``Gnocl`` and ``GnoclBuilder``, 0.9.95 for ``GnoclCanvas``). If you get a bunch of error messages instead, then most likely some required libraries are missing; double-check that you really have all the requisite mingw32 Tcl/Tk, Gnome/GTK and VTK libraries mentioned above installed.
+If everything is in good working order, then these commands should print the package version numbers (6.3 for `vtk`, 0.9.96 for `Gnocl` and `GnoclBuilder`, 0.9.95 for `GnoclCanvas`). If you get a bunch of error messages instead, then most likely some required libraries are missing; double-check that you really have all the requisite mingw32 Tcl/Tk, Gnome/GTK and VTK libraries mentioned above installed.
 
 ## Compilation Instructions
 

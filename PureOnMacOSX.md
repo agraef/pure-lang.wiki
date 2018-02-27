@@ -191,7 +191,7 @@ Before you use these libraries with the pure-tk module, we recommend checking th
 
 (Make sure that you really run this with the system Tcl shell `/usr/bin/tclsh`; if you get a bunch of "can't find package" error messages instead then most likely you invoked the wrong Tcl shell.) 
 
-If everything works as it should, then these commands should print the package version numbers (6.1 for ``vtk``, 0.9.96 for ``Gnocl`` and ``GnoclBuilder``, 0.9.95 for ``GnoclCanvas`` and ``GnoclGconf``). If you get a bunch of error messages instead, then most likely some required libraries are missing; check that you have the system Tcl/Tk framework and the MacPorts Gnome/GTK libraries installed. (In addition to the Gnome/GTK libraries from MacPorts you'll need at least Xcode and the XQuartz X server; please consult the [MacPorts installation instructions](http://www.macports.org/install.php) for information on how to get these up and running.)
+If everything works as it should, then these commands should print the package version numbers (6.1 for `vtk`, 0.9.96 for `Gnocl` and `GnoclBuilder`, 0.9.95 for `GnoclCanvas` and `GnoclGconf`). If you get a bunch of error messages instead, then most likely some required libraries are missing; check that you have the system Tcl/Tk framework and the MacPorts Gnome/GTK libraries installed. (In addition to the Gnome/GTK libraries from MacPorts you'll need at least Xcode and the XQuartz X server; please consult the [MacPorts installation instructions](http://www.macports.org/install.php) for information on how to get these up and running.)
 
 [w3m]: http://w3m.sourceforge.net/
 [pd]: http://puredata.info/download/pure-data
