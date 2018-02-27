@@ -26,7 +26,7 @@ The following additional libraries are needed to make the base and math modules 
 
     pacman -S --needed mingw-w64-i686-glpk mingw-w64-i686-gsl mingw-w64-i686-libxml2 mingw-w64-i686-libxslt
 
-The following are needed for GUI development (Tcl/Tk and GTK+/Gnocl, cf. [GTK+ and Gnocl](#gtk-and-gnocl) below):
+The following are needed for GUI development (Tcl/Tk and GTK+/Gnocl, cf. [GTK+, Gnocl and VTK](#gtk-gnocl-and-vtk) below):
 
     pacman -S --needed mingw-w64-i686-gtk2 mingw-w64-i686-glade mingw-w64-i686-libnotify mingw-w64-i686-libgnomecanvas mingw-w64-i686-tcl mingw-w64-i686-tk
 
