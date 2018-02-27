@@ -190,15 +190,33 @@ Opening Pd's help browser from the `Help` menu lets you peruse the available exa
 
 Note that in order to write your own Faust programs for use with pd-faust, you'll also need Grame's Faust compiler for which we also have a msys2/mingw32 package available; please check the [Faust](Faust) wiki page for details.
 
-## GTK+ and Gnocl
+## GTK+, Gnocl and VTK
 
-The one-click installer includes the necessary addons for GTK+ (version 2) development, including an interface to Peter G. Baum's and William J. Giddings' Tcl-Gnome/GTK+ bridge [Gnocl](http://www.gnocl.org/) which lets you develop Gnome/GTK+ applications using pure-tk.
+The one-click installer includes the necessary addons for Tcl/Tk and GTK+ (version 2) development, including an interface to Peter G. Baum's and William J. Giddings' Tcl-Gnome/GTK+ bridge [Gnocl](http://www.gnocl.org/) which lets you develop Gnome/GTK+ applications using pure-tk.
 
 Note that you have to leave the graphics feature in the installer enabled to have these available. As noted in [One-Click Installer](#one-click-installer), you'll also need to have the following msys2/mingw32 packages installed:
 
     pacman -S --needed mingw-w64-i686-gtk2 mingw-w64-i686-glade mingw-w64-i686-libnotify mingw-w64-i686-libgnomecanvas
 
-Check examples/gtk and examples/tk under mingw32/share/doc/pure for some examples -- the latter contains the Gnocl examples, as these are run through the pure-tk module. (NOTE: The [VTK](http://www.vtk.org/) examples won't work right now since msys2 only has VTK 8.x, whereas VTK version 6.3 seems to be the last VTK version which comes with a proper set of Tcl modules which can be loaded inside a standard tclsh.)
+Check examples/gtk and examples/tk under mingw32/share/doc/pure for some examples -- the latter contains the Gnocl examples, as these are run through the pure-tk module.
+
+In addition, pure-tk also lets you interface to [VTK](http://www.vtk.org/), in order to do advanced 3D graphics and scientific visualizations using VTK's Tcl/Tk bindings. An example can be found in examples/tk/earth.pure.
+
+This requires a VTK version with a proper collection of Tcl modules which can be loaded inside a standard tclsh. The latest such version seems to be VTK 6.3. Since msys2 only ships VTK 8.x at present, we provide a ready-to-use package for VTK 6.3 here: [mingw-w64-i686-vtk-6.3.0-1-any.pkg.tar.xz](mingw-w64-i686-vtk-6.3.0-1-any.pkg.tar.xz). Install this with pacman as follows:
+
+    pacman -U mingw-w64-i686-vtk-6.3.0-1-any.pkg.tar.xz
+
+This package is currently available for mingw32 only, but if you want you can roll your own from the PKGBUILD in this zip archive: [mingw-w64-vtk.zip](mingw-w64-vtk.zip). (This is an older revision of the PKGBUILD from <https://github.com/alexpux/mingw-packages>, with some modifications to make it compile again. I also removed the Qt dependency which makes the footprint of the installation much smaller.)
+
+Before you try any of these examples with the pure-tk module, we recommend that you check that the Gnocl and VTK modules can be loaded by the Tcl interpreter. This can be done by running `tclsh` from the command line and entering the following Tcl commands:
+
+    package require vtk
+
+    package require Gnocl
+    package require GnoclBuilder
+    package require GnoclCanvas
+
+If everything is in good working order, then these commands should print the package version numbers (6.3 for ``vtk``, 0.9.96 for ``Gnocl`` and ``GnoclBuilder``, 0.9.95 for ``GnoclCanvas``). If you get a bunch of error messages instead, then most likely some required libraries are missing; double-check that you really have all the requisite mingw32 Tcl/Tk, Gnome/GTK and VTK libraries mentioned above installed.
 
 ## Compilation Instructions
 
