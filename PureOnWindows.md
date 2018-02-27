@@ -192,7 +192,7 @@ Note that in order to write your own Faust programs for use with pd-faust, you'l
 
 ## GTK+, Gnocl and VTK
 
-The one-click installer includes the necessary addons for Tcl/Tk and GTK+ (version 2) development, including an interface to Peter G. Baum's and William J. Giddings' Tcl-Gnome/GTK+ bridge [Gnocl](http://www.gnocl.org/) which lets you develop Gnome/GTK+ applications using pure-tk.
+The one-click installer includes the necessary addons for Tcl/Tk 8.6 and GTK+ 2 development, including an interface to Peter G. Baum's and William J. Giddings' Tcl-Gnome/GTK+ bridge [Gnocl](http://www.gnocl.org/) which lets you develop Gnome/GTK+ applications using pure-tk.
 
 Note that you have to leave the graphics feature in the installer enabled to have these available. As noted in [One-Click Installer](#one-click-installer), you'll also need to have the following msys2/mingw32 packages installed:
 
@@ -208,7 +208,7 @@ This requires a VTK version with a proper collection of Tcl modules which can be
 
 This package is currently available for mingw32 only, but if you want you can roll your own from the PKGBUILD in this zip archive: [mingw-w64-vtk.zip](mingw-w64-vtk.zip). (This is an older revision of the PKGBUILD from <https://github.com/alexpux/mingw-packages>, with some modifications to make it compile again. I also removed the Qt dependency which makes the footprint of the installation much smaller.)
 
-Before you try any of these examples with the pure-tk module, we recommend that you check that the Gnocl and VTK modules can be loaded by the Tcl interpreter. This can be done by running `tclsh` from the command line and entering the following Tcl commands:
+**NOTE:** Before you try any of these examples with the pure-tk module, we recommend that you check that the Gnocl and VTK modules can be loaded by the Tcl interpreter. This can be done by running `tclsh` from the command line and entering the following Tcl commands:
 
     package require vtk
 
@@ -216,7 +216,7 @@ Before you try any of these examples with the pure-tk module, we recommend that 
     package require GnoclBuilder
     package require GnoclCanvas
 
-If everything is in good working order, then these commands should print the package version numbers (6.3 for `vtk`, 0.9.96 for `Gnocl` and `GnoclBuilder`, 0.9.95 for `GnoclCanvas`). If you get a bunch of error messages instead, then most likely some required libraries are missing; double-check that you really have all the requisite mingw32 Tcl/Tk, Gnome/GTK and VTK libraries mentioned above installed.
+If everything is in good working order, then these commands should print the package version numbers (6.3 for `vtk`, 0.9.96 for `Gnocl` and `GnoclBuilder`, 0.9.95 for `GnoclCanvas`). If you get a bunch of error messages instead, then most likely some required libraries are missing; double-check that you really have all the aforementioned mingw32 Tcl/Tk, Gnome/GTK and VTK libraries installed.
 
 ## Compilation Instructions
 
