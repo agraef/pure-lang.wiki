@@ -206,6 +206,8 @@ This requires a VTK version with a proper collection of Tcl modules which can be
 
     pacman -U mingw-w64-i686-vtk-6.3.0-1-any.pkg.tar.xz
 
+Afterwards, add the line `IgnorePkg = mingw-w64-i686-vtk` to your /etc/pacman.conf, so that pacman doesn't want to upgrade to a newer VTK package (which won't do you much good) when you update your msys2 system.
+
 This package is currently available for mingw32 only, but if you want you can roll your own from the PKGBUILD in this zip archive: [mingw-w64-vtk.zip](mingw-w64-vtk.zip). (This is an older revision of the PKGBUILD from <https://github.com/alexpux/mingw-packages>, with some modifications to make it compile again. I also removed the Qt dependency which makes the footprint of the installation much smaller.)
 
 **NOTE:** Before you try any of these examples with the pure-tk module, we recommend that you check that the Gnocl and VTK modules can be loaded by the Tcl interpreter. This can be done by running `tclsh` from the command line and entering the following Tcl commands:
