@@ -153,9 +153,9 @@ Pure can be also run as a plugin in the scientific editor [TeXmacs](http://www.t
 
 - Install [TeXmacs](http://www.texmacs.org/tmweb/download/windows.en.html) and run it once. (The version that works best for me on Windows is [1.99.4](http://ftp.texmacs.org/TeXmacs/tmftp/windows/TeXmacs-1.99.4-installer.exe). YMMV, though, so check the link to find a version of the package that suits you.)
 
-- Locate your `AppData\Roaming\TeXmacs` directory in your home directory (which will have been created by TeXmacs when you first ran it).
+- Locate the `AppData\Roaming\TeXmacs` directory in your home directory (which will have been created by TeXmacs when you first ran it).
 
-- Clone the [pure-lang](https://github.com/agraef/pure-lang.git) git repository and copy the contents (`packages` and `plugins`) of `pure-lang/pure/texmacs` to your `AppData\Roaming\TeXmacs` directory.
+- Clone the [pure-lang](https://github.com/agraef/pure-lang.git) git repository and copy the contents of `pure-lang/pure/texmacs` (i.e., the `packages` and `plugins` folders) to your `AppData\Roaming\TeXmacs` directory.
 
 - Relaunch TeXmacs and run `Tools | Update | Plugins` to make sure that it picks up the new plugin configuration.
 
