@@ -90,7 +90,7 @@ This will add a new Pd menu to the Pure mode menu. More information about this c
 
 ## Pure and TeXmacs
 
-Pure can be also run as a plugin in the scientific editor [TeXmacs][texmacs], please check our [TeXmacs](TeXmacs) wiki page for details. The plugin also works on Mac OS X (with some caveats, see the notes below), but isn't included in the MacPorts packages right now, so you'll have to install it manually. To make things easier, we have prepared a package which should help you get up and running quickly on the Mac. Here's what you'll need:
+Pure can be also run as a plugin in the scientific editor [TeXmacs][texmacs], please check our [TeXmacs](TeXmacs) wiki page for details. The plugin also works on Mac OS X, but isn't included in the MacPorts packages right now, so you'll have to install it manually. To make things easier, we have prepared a package which should help you get up and running quickly on the Mac. Here's what you'll need:
 
 * [TeXmacs](http://www.texmacs.org/tmweb/download/macosx.en.html): There's a port for TeXmacs in MacPorts, but I could never get it to work, so I recommend going with one of the ready-made OS X packages from the TeXmacs website instead. The version that works best for me on Sierra is in the [TeXmacs-1.99.4.dmg](http://www.texmacs.org/Download/ftp/tmftp/macos/TeXmacs-1.99.4.dmg) disk image. (YMMV, though, so check the link to find a version of the package that works for you.)
 
