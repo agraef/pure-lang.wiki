@@ -106,7 +106,7 @@ After finishing the installation, you can fire up TeXmacs and kick the tires. If
 
 Here are some common pitfalls you may run into, with some remarks that will hopefully help you get Pure running smoothly in TeXmacs, as it's supposed to:
 
-* If the Pure sessions don't show up in the menu after installing the plugin, try to remove the `~/.TeXmacs` folder, recreate it, install the plugin into it, and finally relaunch TeXmacs. I found that this was needed with some TeXmacs versions so that they pick up the changes in the plugin configuration. (Of course, you may want to back up your `~/.TeXmacs` folder first in case you have some other local customizations in there.)
+* If the Pure sessions don't show up in the menu after installing the plugin, try `Tools | Update | Plugins`.
 
 * If the Pure sessions are working, but the `Pure` menu (which appears next to the `Insert` menu when the cursor is in a Pure session) comes up empty, then most likely you forgot to install the Pure documentation files (see above). Once you install these, the `Pure` menu will show a few options to access the Pure online help when inside a Pure session, and the TeXmacs toolbar will also have an additional `?` button which does the same. Also note that outside of Pure sessions the Pure menu won't be available, unless you also have Pure *scripts* enabled in a document (`Document | Scripts | Pure` menu option), in which case it also shows a few options for creating inline Pure snippets ("evaluation tags" and "switches" in TeXmacs parlance).
 
