@@ -267,7 +267,7 @@ Abridged documentation is available online in [html](https://agraef.github.io/pu
 
 **Author:** Albert Graef \<aggraef at gmail.com\>
 
-pure-midi is Pure's interface to [MIDI](http://home.roadrunner.com/~jgglatt/), the "Musical Instrument Digital Interface". This module enables you to process MIDI data from hardware devices and other MIDI applications in realtime and also provides support for reading and writing standard MIDI files. To these ends, it provides wrappers around Roger B. Dannenberg's PortMidi library (part of the [PortMedia](http://portmedia.sourceforge.net/) project) and David G. Slomin's midifile library (from his [MIDI Utilities](http://public.sreal.com:8000/~div/midi-utilities/) package).
+pure-midi is Pure's interface to [MIDI](http://home.roadrunner.com/~jgglatt/), the "Musical Instrument Digital Interface". This module enables you to process MIDI data from hardware devices and other MIDI applications in realtime and also provides support for reading and writing standard MIDI files. To these ends, it provides wrappers around Roger B. Dannenberg's PortMidi library (part of the [PortMedia](http://portmedia.sourceforge.net/) project) and David G. Slomin's midifile library (from his [MIDI Utilities](https://github.com/dgslomin/divs-midi-utilities) package).
 
 See the [README](https://github.com/agraef/pure-lang/tree/master/pure-midi/README) file for more information. pure-midi is distributed under a BSD-style license, please see the [COPYING](https://github.com/agraef/pure-lang/tree/master/pure-midi/COPYING) file for details. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/pure-midi).
 
