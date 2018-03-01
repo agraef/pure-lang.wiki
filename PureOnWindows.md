@@ -210,6 +210,8 @@ Opening Pd's help browser from the `Help` menu lets you peruse the available exa
 
 Note that in order to write your own Faust programs for use with pd-faust, you'll also need Grame's Faust compiler for which we also have a msys2/mingw32 package available; please check the [Faust](Faust) wiki page for details.
 
+[**Download**](https://github.com/agraef/faust-msys2/releases/download/2.5.21/faust-mingw32-2.5.21.msi)
+
 ## GTK+, Gnocl and VTK
 
 The one-click installer includes the necessary addons for Tcl/Tk 8.6 and GTK+ 2 development, including an interface to Peter G. Baum's and William J. Giddings' Tcl-Gnome/GTK+ bridge [Gnocl](http://www.gnocl.org/) which lets you develop Gnome/GTK+ applications using pure-tk.
