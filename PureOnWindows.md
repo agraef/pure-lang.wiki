@@ -40,7 +40,7 @@ Feel free to leave away packages not required for your setup. E.g., if you are n
 
 There's also a 64 bit version of the installer: [pure-mingw64.exe](https://github.com/agraef/pure-lang/releases/download/pure-0.66/pure-mingw64.exe).
 
-**CAVEAT:** The pure-mingw64 installer is still considered highly **experimental** at this point, so expect some bugs. We **strongly** recommend using pure-mingw32 instead if possible.
+**CAVEAT:** The pure-mingw64 installer is still considered highly **experimental** at this point, so expect some bugs. It also lacks some of the addon modules right now (specifically, anything related to GTK+ development). We **strongly** recommend using pure-mingw32 instead if possible.
 
 Also note that for the pure-mingw64 installer you'll have to install the x86\_64 packages of the compiler and the libraries (replacing `i686` with `x86_64` in the package lists above):
 
