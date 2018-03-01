@@ -165,13 +165,15 @@ After finishing the installation, you can fire up TeXmacs and kick the tires. If
 
 Pure has very good support for interfacing with Miller Puckette's [Pd](http://puredata.info/), a popular graphical multimedia programming environment and free [Max/MSP](http://cycling74.com/) alternative. A brief overview of these facilities can be found on the [Pure Data](PureData) wiki page. The following externals and programs are available as separate MSI packages:
 
-* The [pd-pure](https://agraef.github.io/pure-docs/pd-pure.html) package lets you write Pd externals in Pure. [Download](https://github.com/agraef/pure-lang/releases/download/pd-pure-0.24/pd-pure-mingw32.msi)
+* The [pd-pure](https://agraef.github.io/pure-docs/pd-pure.html) package lets you write Pd externals in Pure. [**Download**](https://github.com/agraef/pure-lang/releases/download/pd-pure-0.25/pd-pure-mingw32.msi)
 
-* The [pd-faust](https://agraef.github.io/pure-docs/pd-faust.html) package provides you with a dynamic [Faust](Faust) module loader for Pd. [Download](https://github.com/agraef/pure-lang/releases/download/pd-faust-0.15/pd-faust-mingw32.msi)
+* The [pd-faust](https://agraef.github.io/pure-docs/pd-faust.html) package provides you with a dynamic [Faust](Faust) module loader for Pd. [**Download**](https://github.com/agraef/pure-lang/releases/download/pd-faust-0.16/pd-faust-mingw32.msi)
 
-* The [faust2pd](https://agraef.github.io/pure-docs/faust2pd.html) package provides a little helper script which lets you generate Pd GUI patches from [Faust](Faust) programs. This is needed for the `faust2puredata` script included in the Faust distribution. [Download](https://github.com/agraef/pure-lang/releases/download/faust2pd-2.16/faust2pd-mingw32.msi) (Note that you do *not* need this to run pd-faust, which already includes an improved variant of faust2pd, please check the documentation for details.)
+* The [faust2pd](https://agraef.github.io/pure-docs/faust2pd.html) package provides a little helper script which lets you generate Pd GUI patches from [Faust](Faust) programs. This package is **largely obsolete** as it has been superseded by pd-faust, but it is needed to run the `faust2puredata` script included in the Faust distribution and so we provide this legacy package for those who are still using that. [**Download**](https://github.com/agraef/pure-lang/releases/download/faust2pd-2.16/faust2pd-mingw32.msi)
 
-Please note that these are all 32 bit packages, so they also require a 32 bit installation of the Pure interpreter (pure-mingw32 installer). After installation you'll find the `faust2pd` executable in the Pd program directory (from where you can copy it to some directory on your `PATH` so that you can run it on the command line), and the corresponding abstractions, examples, as well as the pd-pure and pd-faust externals will go into the `extra` subdirectory of the program folder where Pd should be able to find them. Note that all installers default to the "Purr Data" flavor of Pd nowadays, but you can change the target folder during installation.
+Please note that these are all 32 bit packages, so they also require a 32 bit installation of the Pure interpreter (pure-mingw32 installer). After installation you'll find the pd-pure and pd-faust externals in the `extra` subdirectory of the program folder where Pd should be able to find them. Also note that all installers default to the "Purr Data" flavor of Pd nowadays, but you can change the target folder during installation if you'd like to install the externals into the Pd or Pd-extended program folders instead.
+
+### Installing Pd
 
 Before installing any of these packages, you should already have installed one of the available binary Pd distributions for Windows. Miller Puckette's "vanilla" [Pd][pd], Christoph Steiner's [Pd-Extended][pd-extended] and Jonathan Wilkes' Windows port (nick-named "[Purr Data][purr-data]") of Ico Bukvic's [Pd-l2ork][pd-l2ork] are all known to work. (As vanilla Pd comes without any 3rd party externals, and Pd-extended hasn't been updated since 2013, we'd recommend Purr Data, which is relatively new, actively maintained, has all the latest bugfixes, and offers pretty much all of Pd-extended's features and much more. A quick introduction to Purr Data can be found [here](https://agraef.github.io/purr-data-intro/).)
 
@@ -188,19 +190,23 @@ Note that all Pd flavors on Windows are distributed as 32 bit applications at pr
 
 * Purr Data: <https://agraef.github.io/purr-data/>
 
+### Enabling Pd-Pure and Pd-Faust in Pd
+
 Please note that after installation, pd-pure and, if you installed it, pd-faust still need to be *activated* by adding them to Pd's startup libraries, as described in the [pd-pure](https://agraef.github.io/pure-docs/pd-pure.html) and [pd-faust](https://agraef.github.io/pure-docs/pd-faust.html) documentation. The precise steps are slightly different depending on which Pd version you use, but generally you can just go to the `Startup` options in the `Preferences` dialog and add `pure` and, if you installed it, `faust/pdfaust` there, in that order. Another possibility is to add the options `-lib pure -lib faust/pdfaust` in the `Startup flags` field.
 
 After committing these changes and restarting the Pd application you should see something similar to the following message in the Pd main window, which indicates that pd-pure was loaded and is ready to go:
 
-    pd-pure 0.24 (pure-0.66) (c) 2009-2017 Albert Graef <aggraef@gmail.com>
+    pd-pure 0.25 (pure-0.66) (c) 2009-2017 Albert Graef <aggraef@gmail.com>
 	pd-pure: compiled for pd-0.48 on Feb 17 2018
 
 Likewise, if you installed and activated pd-faust, you'll also see something like this message:
 
-	pd-faust 0.15 (c) 2011-2018 Albert Graef <aggraef@gmail.com>
+	pd-faust 0.16 (c) 2011-2018 Albert Graef <aggraef@gmail.com>
     pd-faust: registered with pd-pure
 
 Opening Pd's help browser from the `Help` menu lets you peruse the available examples in the `pure` and `faust` folders, or you can just open the corresponding folders in Explorer and launch the examples from there.
+
+### Installing the Faust Compiler
 
 Note that in order to write your own Faust programs for use with pd-faust, you'll also need Grame's Faust compiler for which we also have a msys2/mingw32 package available; please check the [Faust](Faust) wiki page for details.
 
@@ -210,7 +216,7 @@ The one-click installer includes the necessary addons for Tcl/Tk 8.6 and GTK+ 2 
 
 Note that you have to leave the graphics feature in the installer enabled to have these available. As noted in [One-Click Installer](#one-click-installer), you'll also need to have the following msys2/mingw32 packages installed:
 
-    pacman -S --needed mingw-w64-i686-gtk2 mingw-w64-i686-glade mingw-w64-i686-libnotify mingw-w64-i686-libgnomecanvas
+    pacman -S --needed mingw-w64-i686-gtk2 mingw-w64-i686-glade mingw-w64-i686-libnotify mingw-w64-i686-libgnomecanvas mingw-w64-i686-tcl mingw-w64-i686-tk
 
 Check examples/gtk and examples/tk under mingw32/share/doc/pure for some examples -- the latter contains the Gnocl examples, as these are run through the pure-tk module.
 
