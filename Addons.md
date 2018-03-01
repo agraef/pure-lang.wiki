@@ -227,7 +227,7 @@ pure-gtk is a collection of bindings to use the [GTK+](http://www.gtk.org) GUI t
 
 Please see the [README](https://github.com/agraef/pure-lang/tree/master/pure-gtk/README) file for installation instructions and licensing conditions, and [hello.pure](https://github.com/agraef/pure-lang/tree/master/pure-gtk/examples/hello.pure) in the source for a basic example. The files [uiexample.pure](https://github.com/agraef/pure-lang/tree/master/pure-gtk/examples/uiexample.pure) and [uiexample.glade](https://github.com/agraef/pure-lang/tree/master/pure-gtk/examples/uiexample.glade) show how to run a GUI created with the [Glade](http://glade.gnome.org/) interface builder.
 
-Note that if your version of GTK+ and/or the support libraries differs widely from what I have then you may have to regenerate the headers with pure-gen (`make generate` does this). The present version of the bindings were created with GTK+ 2.24.4 on Ubuntu 11.04.
+Note that if your version of GTK+ and/or the support libraries differs widely from what I have then you may have to regenerate the headers with pure-gen (`make generate` does this). The present version of the bindings was created with GTK+ 2.24.23 on Linux.
 
 **Download:** [pure-gtk-0.13.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-gtk-0.12.tar.gz)  
 
