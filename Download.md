@@ -5,9 +5,9 @@ The current version of the Pure interpreter can be downloaded here:
 * [pure-0.66.tar.gz](https://github.com/agraef/pure-lang/releases/download/pure-0.66/pure-0.66.tar.gz) (source tarball)
 * [pure-docs-0.66.tar.gz](https://github.com/agraef/pure-lang/releases/download/pure-0.66/pure-docs-0.66.tar.gz) (documentation)
 
-Current development sources and released tarballs are available in the [git repository](https://github.com/agraef/pure-lang).
+Current development sources and released tarballs are available in the [git repository](https://github.com/agraef/pure-lang). Older releases can be found on [Bitbucket](https://bitbucket.org/purelang/pure-lang/downloads/).
 
-Installation instructions can be found on the [Getting Started](GettingStarted) page or, if you need something more comprehensive, in the [manual](https://agraef.github.io/pure-docs/install.html).
+Please see the [Getting Started](GettingStarted) page for installation instructions or, if you need something more comprehensive, the [manual](https://agraef.github.io/pure-docs/install.html) has very detailed instructions.
 
 Please also check the [Addons](Addons) page for Pure's official collection of addon library modules, utilities and plugins.
 
