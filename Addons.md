@@ -1,23 +1,10 @@
 # Addon modules for the Pure language
 
-To turn Pure into a practical programming tool, we strive to provide a collection of useful addon modules and interfaces to third-party libraries covering various important programming areas, such as GUI, graphics, multimedia, databases, scientific programming, computer algebra etc. Suggestions and contributions are welcome. This page lists the addon modules which are already available or under development. Most of the addons are distributed under a commercial-friendly LGPL or BSD-style license. Please refer to the documentation in each package for copyright/license notes and installation instructions.
+To turn Pure into a practical programming tool, we strive to provide a collection of useful addon modules and interfaces to third-party libraries covering various important programming areas, such as GUI, graphics, multimedia, databases, scientific programming, computer algebra etc. Suggestions and contributions are always welcome.
 
-To use any of these, you also need the Pure interpreter. For your convenience, here are the download links for the latest version:
+This page lists the addon modules which are already available or under development. Most of the addons are distributed under a commercial-friendly LGPL or BSD-style license. Please refer to the documentation in each package for copyright/license notes and installation instructions. A classification of the available modules according to topic can be found in the [documentation](https://agraef.github.io/pure-docs/).
 
-* [pure-0.66.tar.gz](https://github.com/agraef/pure-lang/releases/download/pure-0.66/pure-0.66.tar.gz) (source tarball)
-* [pure-docs-0.66.tar.gz](https://github.com/agraef/pure-lang/releases/download/pure-0.66/pure-docs-0.66.tar.gz) (documentation)
-
-Ready-made packages of the interpreter and addons are available on all major platforms:
-
-- Arch Linux (via the [Arch User Repositories](https://aur.archlinux.org/packages/?SeB=m&K=pure-aur&PP=100)):   see [Pure on Arch Linux](ArchPackaging)
-
-- Ubuntu (via [Launchpad](https://launchpad.net/~dr-graef)): see [Pure on Ubuntu](PureOnUbuntu)
-
-- macOS / OS X (via [MacPorts](http://www.macports.org/)): see [Pure on Mac OS X](PureOnMacOSX)
-
-- Windows (via [msys2/mingw](http://www.msys2.org/)): see [Pure on Windows](PureOnWindows)
-
-Please also check the main [wiki](Home) page for more information about ports and packages for other systems and distributions. A classification of the available modules according to topic can be found in the [documentation](https://agraef.github.io/pure-docs/).
+To use any of these, you also need the Pure interpreter, which is available from the [Download](Download) page.
 
 ---
 

@@ -4,17 +4,7 @@ This page provides some information to help you get up and running quickly.
 
 ## Introduction
 
-The easiest way to install Pure is from a binary package:
-
-- Thanks to the work of Björn Lindig, Deokjae Lee, Alastair Pharo and others, a *very* complete and up-to-date collection of packages for Arch Linux is available in the [Arch User Repositories](https://aur.archlinux.org/packages/?SeB=m&K=pure-aur&PP=100), please check the [Pure on Arch Linux](ArchPackaging) wiki page for more details on this.
-
-- A fairly complete collection of packages for various recent Ubuntu releases can be found on [Launchpad](https://launchpad.net/~dr-graef), please check the [Pure on Ubuntu](PureOnUbuntu) wiki page for details.
-
-- Ryan Schmidt maintains an OS X port at the [MacPorts](http://www.macports.org/) project, please check our [Pure On Mac OS X](PureOnMacOSX) wiki page for details.
-
-- For Windows we provide an MSI package, please check our [Pure On Windows](PureOnWindows) wiki page for details.
-
-Pointers to other ports and packages can be found on the main [wiki](Home) page.
+The easiest way to install Pure is from a binary package. Ready-made packages of the interpreter and addons are available on all major platforms, please check the [Download](Download) page for information.
 
 Compiling Pure from source isn't all that difficult either, once you have all the required tools and libraries installed. Most of these are readily available on Linux and other Unix-like systems.
 
@@ -24,7 +14,7 @@ Head over to the [pure-lang](http://groups.google.com/group/pure-lang) Google gr
 
 ## Getting Pure
 
-To install Pure from source, you can either go with the released source tarballs (available in the [downloads](https://github.com/agraef/pure-lang/releases) section), or use the latest development sources in the source code [repository](https://github.com/agraef/pure-lang). Please note that the Pure project uses the [Git](https://git-scm.com/) DVCS to manage its source code, so you'll have to install the Git software to get access to the repository.
+To install Pure from source, you can either go with the released source tarballs, or use the latest development sources in the source code repository, please check the [Download](Download) page for links to these. The Pure project uses the [Git](https://git-scm.com/) DVCS to manage its source code, so you'll have to install the Git software to get access to the repository.
 
 Depending on the method you choose, **either** unpack the `pure-x.y.tar.gz` archive you downloaded (where `x.y` is the version number):
 
