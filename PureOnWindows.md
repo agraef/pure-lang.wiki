@@ -161,6 +161,22 @@ Pure can be also run as a plugin in the scientific editor [TeXmacs](http://www.t
 
 After finishing the installation, you can fire up TeXmacs and kick the tires. If everything was installed properly then you should be able to find some Pure-related items in TeXmacs' `Insert | Session` menu. Create a new document and try the `Insert | Session | Pure` command to insert a basic Pure session. The interpreter should start up right inside the TeXmacs document and leave you at its command prompt, where you can start evaluating Pure expressions. More information can be found in TeXmacs' help menu, under `Help | Plug-ins | Pure`.
 
+## Pure and Octave
+
+The [pure-octave](https://agraef.github.io/pure-docs/pure-octave.html) addon allows you to run an embedded version of the [Octave](http://www.octave.org/) interpreter in Pure, please check our [Octave](Octave) wiki page for details. This doesn't work with the official Windows builds of Octave yet, and building Octave in msys2 is no easy undertaking. Therefore we provide a build of pure-octave which is statically linked against Octave 4.0.3 and provides everything that's needed for running Octave code in Pure in a reasonably small and self-contained package (you still have to install some library dependencies, though, see below).
+
+[**Download**](https://github.com/agraef/pure-lang/releases/download/pure-octave-0.9/pure-octave-mingw32.msi)
+
+In addition, you'll also need to install the following packages in msys2:
+
+    pacman -S --needed mingw-w64-i686-curl mingw-w64-i686-fftw mingw-w64-i686-fontconfig mingw-w64-i686-freetype mingw-w64-i686-glpk mingw-w64-i686-hdf5 mingw-w64-i686-openblas mingw-w64-i686-pcre mingw-w64-i686-readline mingw-w64-i686-portaudio mingw-w64-i686-libsndfile mingw-w64-i686-gcc-libgfortran mingw-w64-i686-zlib
+
+These provide the system libraries (dlls) that the embedded Octave interpreter needs.
+
+**Known issues:** For (currently) unknown reasons, plotting doesn't work, even if you have gnuplot installed and it works on the command line.
+
+Please note that this package is still experimental, so please [report any bugs](https://github.com/agraef/pure-lang/issues) that you find.
+
 ## Pd and Friends
 
 Pure has very good support for interfacing with Miller Puckette's [Pd](http://puredata.info/), a popular graphical multimedia programming environment and free [Max/MSP](http://cycling74.com/) alternative. A brief overview of these facilities can be found on the [Pure Data](PureData) wiki page. The following externals and programs are available as separate MSI packages:
