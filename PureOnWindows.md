@@ -169,7 +169,7 @@ In addition, you'll also need to install the following packages in msys2:
 
 These provide the system libraries (dlls) that the embedded Octave interpreter needs.
 
-**Known issues:** For (currently) unknown reasons, plotting doesn't work, even if you have gnuplot installed and it works on the command line.
+**Known issues:** For (currently) unknown reasons, plotting doesn't work, even if you have [gnuplot](https://sourceforge.net/projects/gnuplot) installed and it works on the command line.
 
 Please note that this package is still experimental, so please [report any bugs](https://github.com/agraef/pure-lang/issues) that you find.
 
