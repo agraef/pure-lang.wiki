@@ -149,17 +149,13 @@ Also note that w3m is used to provide online help in Emacs. For this you need to
 
 ## Pure and TeXmacs
 
-Pure can be also run as a plugin in the scientific editor [TeXmacs](http://www.texmacs.org/), please check our [TeXmacs](TeXmacs) wiki page for details. The plugin also works on Windows, but isn't included in the one-click installer, so you'll have to install it manually. Here's what you'll need:
+Pure can be also run as a plugin in the scientific editor [TeXmacs](http://www.texmacs.org/), please check our [TeXmacs](TeXmacs) wiki page for details. The plugin also works on Windows, but isn't included in the one-click installer, so you'll have to install it separately. Here's what you'll need:
 
-- Install [TeXmacs](http://www.texmacs.org/tmweb/download/windows.en.html) and run it once. (The version that works best for me on Windows is [1.99.4](http://ftp.texmacs.org/TeXmacs/tmftp/windows/TeXmacs-1.99.4-installer.exe). YMMV, though, so check the link to find a version of the package that suits you.)
+- Install [TeXmacs](http://www.texmacs.org/tmweb/download/windows.en.html), if you haven't already. (The version that works best for me on Windows is [1.99.4](http://ftp.texmacs.org/TeXmacs/tmftp/windows/TeXmacs-1.99.4-installer.exe). YMMV, though, so check the link to find a version of the package that suits you.)
 
-- Locate the `AppData\Roaming\TeXmacs` directory in your home directory (which will have been created by TeXmacs when you first ran it).
+- Install the [texmacs-pure](https://github.com/agraef/pure-lang/releases/download/pure-0.66/texmacs-pure-mingw32.msi) package. Make sure that you select the same target directory that you also installed TeXmacs in. Usually this will be something like `c:\Program Files (x86)\TeXmacs`.
 
-- Clone the [pure-lang](https://github.com/agraef/pure-lang.git) git repository and copy the contents of `pure-lang/pure/texmacs` (i.e., the `packages` and `plugins` folders) to your `AppData\Roaming\TeXmacs` directory.
-
-- Relaunch TeXmacs and run `Tools | Update | Plugins` to make sure that it picks up the new plugin configuration.
-
-After finishing the installation, you can fire up TeXmacs and kick the tires. If everything was installed properly then you should be able to find some Pure-related items in TeXmacs' `Insert | Session` menu. Create a new document and try the `Insert | Session | Pure` command to insert a basic Pure session. The interpreter should start up right inside the TeXmacs document and leave you at its command prompt, where you can start evaluating Pure expressions. More information can be found in TeXmacs' help menu, under `Help | Plug-ins | Pure`.
+Afterwards, launch TeXmacs, run `Tools | Update | Plugins` to update the plugin configuration and start kicking the tires. If everything was installed properly then you should be able to find some Pure-related items in TeXmacs' `Insert | Session` menu. Create a new document and try the `Insert | Session | Pure` command to insert a basic Pure session. The interpreter should start up right inside the TeXmacs document and leave you at its command prompt, where you can start evaluating Pure expressions. More information can be found in TeXmacs' help menu, under `Help | Plug-ins | Pure`.
 
 ## Pure and Octave
 
