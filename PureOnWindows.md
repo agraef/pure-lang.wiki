@@ -123,7 +123,7 @@ Due to platform limitations, the Windows version doesn't currently offer as many
 
 - **multimedia:** pure-audio, pure-faust, pure-midi
 
-In addition, the pd-pure and pd-faust externals for Pd are available as separate packages, see [Pd and Friends](#pd-and-friends) below.
+In addition, the TeXmacs plugin, the pure-octave module and the pd-pure and pd-faust externals for Pd are available as separate packages, see [Pure and TeXmacs](#pure-and-texmacs), [Pure and Octave](#pure-and-octave) and [Pd and Friends](#pd-and-friends) below.
 
 ## Pure and Emacs
 
