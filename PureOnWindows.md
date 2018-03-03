@@ -169,9 +169,11 @@ In addition, you'll also need to install the following packages in msys2:
 
 These provide the system libraries (dlls) that the embedded Octave interpreter needs.
 
-**Known issues:** For (currently) unknown reasons, plotting doesn't work, even if you have [gnuplot](https://sourceforge.net/projects/gnuplot) installed and it works on the command line.
+Please note that this package is still experimental, so your [bug reports](https://github.com/agraef/pure-lang/issues) are appreciated.
 
-Please note that this package is still experimental, so please [report any bugs](https://github.com/agraef/pure-lang/issues) that you find.
+Also note that in order to utilize the plotting functions in gnuplot.pure, you'll need to have [gnuplot](http://www.gnuplot.info/) installed. This is available as a package in msys2, but that version was half-broken when I tried it, so I recommend downloading the latest version from [SourceForge](https://sourceforge.net/projects/gnuplot) instead ([5.2.2](https://sourceforge.net/projects/gnuplot/files/gnuplot/5.2.2/gp522-win32-mingw.exe/download) at the time of this writing). You'll also have to make sure that the location of the gnuplot binary is in your `PATH` so that Octave can find it, or put something like this into your `~/.octaverc`:
+
+    gnuplot_binary ("c:/gnuplot/bin/gnuplot.exe")
 
 ## Pd and Friends
 
