@@ -127,9 +127,11 @@ In addition, the TeXmacs plugin, the pure-octave module and the pd-pure and pd-f
 
 ## Pure and Emacs
 
-We recommend editing and running Pure scripts using Pure's Emacs mode. This provides you with a comprehensive Pure development environment which supports syntax highlighting, online help, and the ability to invoke the Pure interpreter and run entire Pure scripts or individual code snippets directly in Emacs.
+We recommend editing and running Pure scripts using Pure's Emacs mode. This provides you with a comprehensive Pure development environment which supports syntax highlighting, auto indentation and completion, online help, and the ability to invoke the Pure interpreter directly in Emacs.
 
-Pure Emacs mode is included in the one-click installer, so you'll be ready to go immediately. To activate Pure mode in Emacs, you still need to add something like these lines to your `.emacs`:
+Following the instructions under [One-Click Installer](#one-click-installer) above, you should have already installed emacs and w3m in msys2 (the latter is needed to provide Pure's online help in Emacs, see below). Pure Emacs mode is included in the one-click installer, so you'll be ready to go immediately. (In order to facilitate using Emacs in Windows, you can just locate the `runemacs` executable in `c:\msys64\mingw32\bin` and create an application launcher for it on the desktop as usual.)
+
+To activate Pure mode in Emacs, you still need to add something like these lines to your `.emacs`:
 
 ```elisp
 ;; Enable w3m and hideshow (this must go before pure-mode to take effect).
@@ -143,9 +145,11 @@ Pure Emacs mode is included in the one-click installer, so you'll be ready to go
       (cons '("\\.pure\\(rc\\)?$" . pure-mode) auto-mode-alist))
 ```
 
+This enables Pure mode on .pure files in Emacs and also provides the necessary facilities for online help (using w3m) and code folding (collapsing and expanding comments and block structure, using the hideshow package). Note that to use w3m in Emacs, you also need to have the [emacs-w3m](http://emacs-w3m.namazu.org/) package installed. Since the latter isn't readily available in msys2, we have included it (as an option) in the one-click installer.
+
 Note that the location of your `~/.emacs` will vary depending on whether you're running Emacs from Windows or inside msys2 bash. In the former case your Emacs tilde directory will be in `c:\Users\your-name\AppData\Roaming` (in modern Windows versions at least), in the latter case it's usually `c:/msys64/home/your-name`. You can run Emacs in both environments at the same time, but you'll probably want to keep identical copies of `.emacs` in both directories.
 
-Also note that w3m is used to provide online help in Emacs. For this you need to have both w3m from msys2 and the [emacs-w3m](http://emacs-w3m.namazu.org/) package installed. Since the latter isn't readily available in msys2, we have included it (as an option) in the one-click installer.
+Pure mode provides a wealth of features and customization options. You can find out about these in Emacs' Pure menu which appears after opening a .pure file. In particular, `Describe Pure mode` (`C-h m`) shows all the commands that are available, `Pure Help` (`C-c h`) lets you read the online help, and `Customize` lets you tailor the mode to your liking. Pure mode also lets you run entire Pure scripts or individual code snippets from Emacs, using the commands under `Pure | Execute`.
 
 ## Pure and TeXmacs
 
