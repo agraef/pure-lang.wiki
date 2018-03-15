@@ -124,75 +124,49 @@ Properties of `stldict`:
 
 ## Using the Pure Sphinx Framework
 
-You can use the Pure sphinx framework to format the Pure documentation in your local copy of the pure-lang repository. This is mainly useful for project members who want to test their documentation before committing to the repositories, and for users who want to get their hands on the latest bits of documentation which might not be online yet.
+(Notes originally written by Peter Summerland, revised and continually updated by Albert Gräf.)
 
-The following notes by Peter Summerland describe the steps needed to get the necessary software installed, so that you can run Sphinx on the Pure documentation files. The steps should be followed in the indicated order.
+The Pure project uses the ReST markup language and Python's Sphinx framework for all its documentation. Ready-made documentation files in html and pdf formats are available online in a separate Git repository at https://agraef.github.io/pure-docs/. But you can also build the Pure documentation yourself in your local clone of the pure-lang repository. This is mainly useful for project members who want to test their documentation before committing to the repositories, and for users who want to get their hands on the latest bits of documentation which might not be online yet.
 
-### Important Notes
+If you want to embark on this, you'll need a custom Sphinx version and a special Pygments module which provide support for the Pure language. In the following subsection, we first discuss how to get all the requisite software up and running.
 
-- These instructions assume that you're using **version 2** of the Python interpreter. Python version 3 is known to have some issues with the Pygments version provided here, so you should make sure that you install all components under Python2. Recent Linux distributions may ship Python3 as the default Python version, so with these distributions you'll have to make sure that the appropriate versions of the requisite packages (python2-setuptools, python2-docutils) are installed and that `python2` rather than `python` is invoked when building and installing the pygments, sphinx and puredomain packages, i.e., the `setup` program should be invoked like this: 
+### Prerequisites
 
-        python2 setup.py build
-        sudo python2 setup.py install
+Note that you'll need the Python2 version of all packages which follow. First, make sure that you have the python2-setuptools and python2-docutils packages installed. Next you'll have to install a custom version of Sphinx, therefore also make sure that you do **not** have the python2-sphinx package installed.
 
-- Before creating the Sphinx documentation, make sure that you **have the Pure sources configured**. That is, run `cd pure && autoreconf && ./configure` in your repository clone if you haven't already done so. The Makefile there is needed to properly format the Pure and Pure Library manuals. Otherwise Sphinx will give you strange errors and parts of the documentation (in particular the Pure Library Manual) will be broken.
+You'll need an older version of Sphinx and the Sphinx "puredomain" module, as well as a Pygments addon module, which provide support for the Pure language. A suitable version of Sphinx can be found here: https://bitbucket.org/purelang/pure-lang/downloads/sphinx.tar.bz2. Extract the tarball, cd into the resulting sphinx directory and run the following commands to build and install this package:
 
-- The instructions below talk about the **formatting of the TeXmacs documentation**. While Pure's TeXmacs plugin is still well-supported, the build system for the TeXmacs-formatted documentation is somewhat arcane and brittle -- in particular, it needs GNU awk, [xvfb](http://linux.die.net/man/1/xvfb) (don't ask) and a really ancient [pandoc](http://pandoc.org/) version to build, which may or may not work on your system. So we recommend using the ready-made TeXmacs docs available at https://github.com/agraef/pure-docs instead.
+    python2 setup.py build
+    sudo python2 setup.py install
 
-### Comments
+Next, get a working copy of the pygments-lexer-pure repository:
 
-This is a somewhat verbose version of instructions that Albert sent me to help me set up the Pure sphinx framework on my system.
+    git clone https://github.com/agraef/pygments-lexer-pure.git
 
-1. In order to be able to refer to a specific directory, I'll assume that you have a directory, ~/Downloads, that you can use for the installation. Obviously you could use another directory. 
+Chdir into pygments-lexer-pure and install the pygments module:
 
-2. For the same reason, I'll assume that you have set up a local copy of the pure-lang repository in your ~/Downloads directory. I.e., your copy is at ~/Downloads/pure-lang. If you haven't set up a local copy, the repository is available at https://github.com/agraef/pure-lang.
+    python2 setup.py build
+    sudo python2 setup.py install
 
-3. The step-by-step instructions that follow were tested on Mint 11 (katya), using python-docutils version 0.7-2 and python-setuptools version 0.6.15-1ubuntu1. Katya is based on Ubuntu 11.04, so the same instructions work there. The instructions should also work with other recent Linux distributions, but might need minor adjustments concerning package names etc.
+Finally, get a working copy of the Pure source code repository:
 
+    git clone https://github.com/agraef/pure-lang
 
-### Step-by-Step Installation Instructions
+Chdir into pure-lang/sphinx/puredomain and install the puredomain module:
 
-1. If you haven't already done so, install the python-setuptools and python-docutils packages using your package manager (synaptic et al).
+    python2 setup.py build
+    sudo python2 setup.py install
 
-2. While in the package manager, make sure that you do **not** have the python-sphinx or python-pygments packages installed. If they are installed already for some reason, please remove those packages. You'll install your own versions of these packages below.
+Before creating the Sphinx documentation, make sure that you also **have the Pure sources configured**. To these ends, run `autoreconf && ./configure` in pure-lang/pure. The Makefile there is needed to properly format the Pure and Pure Library manuals. Otherwise Sphinx will give you strange errors and parts of the documentation (in particular the Pure Library Manual) will be broken.
 
-3. cd to ~/Downloads, download the patched Pygments tarball at https://bitbucket.org/purelang/pure-lang/downloads/pygments-1.3.1+pure.tar.bz2 and unpack the tarball. This is a Pygments version which has been patched up to provide the necessary support for highlighting Pure code.
+Optionally, if you also want to build the TeXmacs-formatted documentation, you'll need a current version of TeXmacs (readily available as a package in most Linux distributions, otherwise you can get it from the [TeXmacs website](http://www.texmacs.org)), GNU awk and the (really old) 1.5 version of [pandoc](http://pandoc.org/). Because modern systems will usually ship much newer versions of pandoc, we provide a statically linked binary package in this tarball: [pandoc-1.5.1.1-x86_64.tar.bz2](https://bitbucket.org/purelang/pure-lang/downloads/pandoc-1.5.1.1-x86_64.tar.bz2). Extract the tarball to any location that seems convenient, and make sure that you have the included pandoc-1.5.1.1/bin directory in your `PATH` when running `make texmacs`. (NB: While Pure's TeXmacs plugin is still well-supported, the build system for the TeXmacs-formatted documentation is somewhat arcane and brittle. If it seems too much hassle for you, consider using the ready-made TeXmacs docs available at https://github.com/agraef/pure-docs instead.)
 
-4. cd to ~/Downloads/pygments and install the patched Pygments package by executing the following commands:
+### Building the Documentation
 
-        python setup.py build
-        sudo python setup.py install
+Finally, cd into pure-lang/sphinx and kick the tires. To see if things are working, you can run `make allhtml` to format the docs in your local copy of the pure-lang repository. If you do, the generated html files will be at pure-lang/sphinx/build/html.
 
-5. cd back to ~/Downloads and download the latest Sphinx from http://sphinx-doc.org/. You can either get a tarball or clone the source repository by executing:
+You can also run just `make` if you want to build the pdf manual in addition to the html files. This requires a fairly complete TeX installation such as texlive, and you also need some extra fonts and styles not usually installed by default, specifically: texlive-fonts-extra and texlive-latex-extra.
 
-        hg clone https://bitbucket.org/birkenfeld/sphinx
+Sphinx also supports a couple of other formats; e.g., it's possible to format the documentation as a Windows html help file or as an ebook. Please check pure-lang/sphinx/Makefile for details. You can also run `make help` to see the available options.
 
-    Make sure you get version 1.1 or later. Versions up to 1.1.3 have been tested. If you find that the latest sources don't work for you, you can also grab a specific version like this:
-
-        hg clone -r 1.1.3 https://bitbucket.org/birkenfeld/sphinx
-
-6. cd to ~/Downloads/sphinx and install sphinx by executing the following commands:
-
-        python setup.py build
-        sudo python setup.py install
-
-7. cd back to ~/Downloads and copy the puredomain directory in the pure-lang repository into ~/Downloads by executing the following command:
-
-        cp -p -r pure-lang/sphinx/puredomain .
-
-8. cd into ~/Downloads/puredomain and install the Sphinx Pure domain by executing the following commands:
-
-        python setup.py build
-        sudo python setup.py install
-
-9. cd into ~/Downloads/pure-lang/sphinx and kick the tires. To see if things are working, you can run "make allhtml" to format the docs in your local copy of the pure-lang repository. If you do, the generated html files will be at ~/Downloads/pure-lang/sphinx/build/html.
-
-    You can run "make" if you want to build the pdf manual in addition to the html files, but this requires a fairly complete TeX installation. You can use texlive from the Ubuntu/Mint package repos for that, but you also need some extra fonts and styles not usually installed by default, specifically: texlive-fonts-extra and texlive-latex-extra.
-
-    Sphinx also supports a couple of other formats; e.g., it's possible to format the documentation as a Windows html help file or as an ebook. Please check pure-lang/sphinx/Makefile for details. You can also run "make help" to see the available options.
-
-10. There's special support to build TeXmacs-formatted docs with "make texmacs". For that you have to build the html documentation first, and you need to have both GNU awk and [pandoc](http://johnmacfarlane.net/pandoc/) installed.
-
-    [Pandoc 1.5.1.1](http://johnmacfarlane.net/pandoc/releases.html#pandoc-1.5.1.1-2010-03-29) is known to work; newer releases from 1.9 onwards do *not* work right now. If you're lucky, you'll be able to find the 1.5.x version in your distro's repositories, if not then you'll either have to compile it yourself (the Glasgow Haskell compiler, ghc, is needed to do that), or you can use the binary package for Linux x86_64 systems provided [here](https://bitbucket.org/purelang/pure-lang/downloads/pandoc-1.5.1.1-x86_64.tar.bz2). There's also a little [patch](pandoc-1.5.1.1-ghc7.diff) for making the source compile with early ghc7 releases. Unfortunately, later ghc7 releases won't build pandoc 1.5 even with this patch any more, so getting the binary package is your best bet in this case.
-
-11. To clean up, cd back to ~/Downloads and delete the puredomain, sphinx and pygments directories and the downloaded Pygments tarball.
+As already noted, there's special support to build TeXmacs-formatted docs with `make texmacs`. For that you have to build the html documentation first, and make sure that you have pandoc 1.5 installed and in your `PATH`, see [above](#prerequisites).
