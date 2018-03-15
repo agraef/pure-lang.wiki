@@ -1,5 +1,7 @@
 # Frequently asked questions, with answers
 
+**NOTE:** Some of the entries here are fairly old and thus may be inaccurate or outdated. If you notice any such mishaps then please let us now by submitting a bug report. Also, contributions are always welcome; please feel free to add to this page as needed and send us your changes in any convenient form.
+
 ## General
 
 ### What is Pure?
@@ -50,7 +52,7 @@ On Linux, you have to run `ldconfig` after installing Pure, so that the dynamic 
 
 If you installed Pure in a nonstandard location which you can't (or don't want to) add to `/etc/ld.so.conf`, you can also set the `LD_LIBRARY_PATH` environment variable accordingly. Please see `man ld.so` for details.
 
-### Compiling Pure on NetBSD.
+### Compiling Pure on NetBSD
 
 For convenience, you should set the following environment variables in your shell startup script:
 
