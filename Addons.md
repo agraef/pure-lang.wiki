@@ -291,7 +291,7 @@ This module provides an interface to [Octave](http://www.octave.org/), the premi
 
 The current sources can be found [here](https://github.com/agraef/pure-lang/tree/master/pure-octave). pure-octave is distributed under the GPLv3 (or later), see the [COPYING](https://github.com/agraef/pure-lang/tree/master/pure-octave/COPYING) file for details. Documentation in html format is available [here](https://agraef.github.io/pure-docs/pure-octave.html).
 
-**Download:** [pure-octave-0.8.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-octave-0.8.tar.gz)
+**Download:** [pure-octave-0.9.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-octave-0.9.tar.gz)
 
 ### pure-odbc
 
