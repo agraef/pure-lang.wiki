@@ -52,7 +52,7 @@ With some diligence, the 32 and 64 bit versions can be run alongside each other.
 
 ### Old Installer
 
-For the time being, there's also still the old one-click installer available which installs into the Program Files directory (this is 32 bit only): [pure-0.66.msi](https://bitbucket.org/purelang/pure-lang/downloads/pure-0.66.msi). Please note that this distribution is not supported any longer and some of the included addons may be outdated.
+For the time being, there's also still the old one-click installer available which installs into the Program Files directory (this is 32 bit only): [pure-0.66.msi](https://bitbucket.org/purelang/pure-lang/downloads/pure-0.66.msi). Please note that this distribution is outdated and not supported any longer.
 
 ## Running Pure
 
