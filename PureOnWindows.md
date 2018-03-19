@@ -6,7 +6,7 @@ Pure readily compiles from source using the [msys2/mingw](http://www.msys2.org/)
 
 This package installs the Pure development environment into an existing msys2 installation. It also sets up the environment so that Pure can be run from the Windows command line.
 
-Download the current version (0.66): [pure-mingw32.exe](https://github.com/agraef/pure-lang/releases/download/pure-0.66/pure-mingw32.exe)
+Download the current version (0.67): [pure-mingw32.exe](https://github.com/agraef/pure-lang/releases/download/pure-0.67/pure-mingw32.exe)
 
 Please note that this is the x86 (32 bit) version, but it should also work fine on all recent 64 bit Windows versions (Windows 10 has been tested). The installer already includes all [addon](#addons) packages which are supported on Windows right now. (Note, however, that the Pd-related packages are distributed separately, see [Pd and Friends](#pd-and-friends) below.)
 
@@ -38,7 +38,7 @@ Feel free to leave away packages not required for your setup. E.g., if you are n
 
 ### 64 Bit Installer
 
-There's also a 64 bit version of the installer: [pure-mingw64.exe](https://github.com/agraef/pure-lang/releases/download/pure-0.66/pure-mingw64.exe).
+There's also a 64 bit version of the installer: [pure-mingw64.exe](https://github.com/agraef/pure-lang/releases/download/pure-0.67/pure-mingw64.exe).
 
 **CAVEAT:** The pure-mingw64 installer is still considered highly **experimental** at this point, so expect some bugs. It also lacks some of the addon modules right now (specifically, anything related to GTK+ development). We **strongly** recommend using pure-mingw32 instead if possible.
 
@@ -61,8 +61,8 @@ After finishing the installation try running `pure` from the command line to inv
 ```
 $ pure
 
- __ \  |   |  __| _ \    Pure 0.66 (i686-w64-mingw32)
- |   | |   | |    __/    Copyright (c) 2008-2017 by Albert Graef
+ __ \  |   |  __| _ \    Pure 0.67 (i686-w64-mingw32)
+ |   | |   | |    __/    Copyright (c) 2008-2018 by Albert Graef
  .__/ \__,_|_|  \___|    (Type 'help' for help, 'help copying'
 _|                       for license information.)
 
@@ -157,7 +157,7 @@ Pure can be also run as a plugin in the scientific editor [TeXmacs](http://www.t
 
 - Install [TeXmacs](http://www.texmacs.org/tmweb/download/windows.en.html), if you haven't already. (The version that works best for me on Windows is [1.99.4](http://ftp.texmacs.org/TeXmacs/tmftp/windows/TeXmacs-1.99.4-installer.exe). YMMV, though, so check the link to find a version of the package that suits you.)
 
-- Install the [texmacs-pure](https://github.com/agraef/pure-lang/releases/download/pure-0.66/texmacs-pure-mingw32.msi) package. Make sure that you select the same target directory that you also installed TeXmacs in. Usually this will be something like `c:\Program Files (x86)\TeXmacs`.
+- Install the [texmacs-pure](https://github.com/agraef/pure-lang/releases/download/pure-0.67/texmacs-pure-mingw32.msi) package. Make sure that you select the same target directory that you also installed TeXmacs in. Usually this will be something like `c:\Program Files (x86)\TeXmacs`.
 
 Afterwards, launch TeXmacs, run `Tools | Update | Plugins` to update the plugin configuration and start kicking the tires. If everything was installed properly then you should be able to find some Pure-related items in TeXmacs' `Insert | Session` menu. Create a new document and try the `Insert | Session | Pure` command to insert a basic Pure session. The interpreter should start up right inside the TeXmacs document and leave you at its command prompt, where you can start evaluating Pure expressions. More information can be found in TeXmacs' help menu, under `Help | Plug-ins | Pure`.
 
@@ -214,7 +214,7 @@ Please note that after installation, pd-pure and, if you installed it, pd-faust 
 
 After committing these changes and restarting the Pd application you should see something similar to the following message in the Pd main window, which indicates that pd-pure was loaded and is ready to go:
 
-    pd-pure 0.25 (pure-0.66) (c) 2009-2017 Albert Graef <aggraef@gmail.com>
+    pd-pure 0.25 (pure-0.67) (c) 2009-2017 Albert Graef <aggraef@gmail.com>
 	pd-pure: compiled for pd-0.48 on Feb 17 2018
 
 Likewise, if you installed and activated pd-faust, you'll also see something like this message:
