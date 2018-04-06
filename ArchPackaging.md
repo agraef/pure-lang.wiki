@@ -2,11 +2,11 @@
 
 Permanent link to this page for bookmarking: https://pureaur.bitbucket.io
 
-The [Pure](https://agraef.github.io/pure-lang/) packages for [Arch Linux](https://www.archlinux.org/) are maintained in the [Arch User Repositories][0] (AUR). This is a complete collection of all Pure-related packages, as well as a few dependencies which aren't packaged elsewhere. You can install directly from the AUR, with the [yaourt](https://wiki.archlinux.org/index.php/Yaourt) program, e.g.:
+The [Pure](https://agraef.github.io/pure-lang/) packages for [Arch Linux](https://www.archlinux.org/) are maintained in the [Arch User Repositories][0] (AUR). This is a complete collection of all Pure-related packages, as well as a few dependencies which aren't packaged elsewhere. You can install directly from the AUR, e.g., with the [yaourt](https://wiki.archlinux.org/index.php/Yaourt) program, as follows:
 
     yaourt -S pure
 
-Please note that this will build the package(s) from source, which may take a while.
+Please note that this will build the package(s) from source, which may take a while. Of course, you can use your preferred [AUR helper program](https://wiki.archlinux.org/index.php/AUR_helpers) instead of yaourt, or just [download the build files](https://wiki.archlinux.org/index.php/Arch_User_Repository#Acquire_build_files) and run `makepkg -si` manually to build and install the packages.
 
 **Manjaro users:** For users of the Arch derivative [Manjaro](http://manjaro.org/) we also offer a complete collection of [binary packages](https://bitbucket.org/pureaur/pureaur.bitbucket.org/src) (x86_64 and i686) at Bitbucket. All you have to do to install from this repository is to add the following section to your `/etc/pacman.conf` file:
 
@@ -18,7 +18,7 @@ Once you've done this you'll also be able to install packages as usual with [pac
 
     sudo pacman -S pure
 
-Of course, you can also use Manjaro's [pamac](http://wiki.manjaro.org/index.php?title=Package_Browser), [octopi](http://wiki.manjaro.org/index.php?title=Octopi) or one of the other available [GUI frontends](https://wiki.archlinux.org/index.php/Pacman_GUI_Frontends) to pacman and/or yaourt instead.
+Of course, you can also use Manjaro's [pamac](https://wiki.manjaro.org/index.php?title=Pamac), [octopi](http://wiki.manjaro.org/index.php?title=Octopi) or one of the other available [GUI frontends](https://wiki.archlinux.org/index.php/Pacman_GUI_Frontends) to pacman and/or makepkg instead.
 
 **Arch users:** The binary packages for Manjaro often work on plain Arch systems as well. But since Manjaro is usually some 1-2 weeks behind the official Arch repositories, it's generally advisable to install the Pure packages directly from the AUR instead, so that they are compiled against the latest base libraries. (Real Arch users will prefer that method anyway.)
 
@@ -29,6 +29,8 @@ Please note that Arch and most of its derivatives don't support 32 bit systems a
 ## Dependencies
 
 All required dependencies should be readily available either in the official Arch repositories, in the binary Pure repositories (if you use those), or in the AUR. If you run into any missing dependencies then please let us know so that we can fix the issue.
+
+**LLVM 3.5:** This legacy version of LLVM is currently required for Pure. It used to be available in the official Arch repositories, but recently got removed, so we provide suitable packages in the binary Pure repositories now (look for the [clang35](https://bitbucket.org/pureaur/pureaur.bitbucket.org/raw/master/x86_64/clang35-3.5.2-5-x86_64.pkg.tar.xz), [llvm35](https://bitbucket.org/pureaur/pureaur.bitbucket.org/raw/master/x86_64/llvm35-3.5.2-5-x86_64.pkg.tar.xz) and [llvm35-libs](https://bitbucket.org/pureaur/pureaur.bitbucket.org/raw/master/x86_64/llvm35-libs-3.5.2-5-x86_64.pkg.tar.xz) packages). Unfortunately, these are not available in the AUR yet, but you can find a PKGBUILD and the accompanying files needed to build the packages with `makepkg` in this git repository: https://bitbucket.org/agraef/llvm35-pkgbuild
 
 ## Package Groups and Meta-Packages
 
