@@ -6,7 +6,7 @@ The [Pure](https://agraef.github.io/pure-lang/) packages for [Arch Linux](https:
 
     yaourt -S pure
 
-Please note that this will build the package(s) from source, which may take a while. Of course, you can use your preferred [AUR helper program](https://wiki.archlinux.org/index.php/AUR_helpers) instead of yaourt, or just [download the build files](https://wiki.archlinux.org/index.php/Arch_User_Repository#Acquire_build_files) and run `makepkg -si` manually to build and install the packages.
+Please note that this will build the package(s) from source, which may take a while. Of course, you can use your preferred [AUR helper program](https://wiki.archlinux.org/index.php/AUR_helpers) instead of yaourt, or just [download the build files](https://wiki.archlinux.org/index.php/Arch_User_Repository#Acquire_build_files) manually and use the [makepkg](https://wiki.archlinux.org/index.php/Makepkg) program to build and install the packages.
 
 **Manjaro users:** For users of the Arch derivative [Manjaro](http://manjaro.org/) we also offer a complete collection of [binary packages](https://bitbucket.org/pureaur/pureaur.bitbucket.org/src) (x86_64 and i686) at Bitbucket. All you have to do to install from this repository is to add the following section to your `/etc/pacman.conf` file:
 
@@ -14,7 +14,7 @@ Please note that this will build the package(s) from source, which may take a wh
     SigLevel = Never
     Server = https://pureaur.bitbucket.io/$arch
 
-Once you've done this you'll also be able to install packages as usual with [pacman](https://wiki.archlinux.org/index.php/Pacman), e.g.:
+Then run `pacman -Sy` to synchronize your repository information. Once you've done this you'll also be able to install packages as usual with [pacman](https://wiki.archlinux.org/index.php/Pacman), e.g.:
 
     sudo pacman -S pure
 
