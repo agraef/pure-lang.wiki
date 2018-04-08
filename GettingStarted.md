@@ -152,7 +152,7 @@ Read the online documentation:
 
     > help
 
-This invokes the Pure language and library documentation in an html browser, [w3m](http://w3m.sourceforge.net/) by default; you can change this with the `PURE_HELP` or the `BROWSER` environment variable. The Windows package also includes the complete documentation in html help format which can be read using the Windows help browser. You can also read the manual online [here](https://agraef.github.io/pure-docs/index.html).
+This invokes the Pure language and library documentation in an html browser, [w3m](http://w3m.sourceforge.net/) by default; you can change this with the `PURE_HELP` or the `BROWSER` environment variable. You can also read the manual online [here](https://agraef.github.io/pure-docs/index.html).
 
 Exit the interpreter (you can also just type the end-of-file character at the
 beginning of a line, i.e., `Ctrl-D` on Unix):
