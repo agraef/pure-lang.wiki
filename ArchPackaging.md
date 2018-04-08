@@ -2,23 +2,23 @@
 
 Permanent link to this page for bookmarking: https://pureaur.bitbucket.io
 
-The [Pure](https://agraef.github.io/pure-lang/) packages for [Arch Linux](https://www.archlinux.org/) are maintained in the [Arch User Repositories][0] (AUR). This is a complete collection of all Pure-related packages, as well as a few dependencies which aren't packaged elsewhere. You can install directly from the AUR, e.g., with the [yaourt](https://wiki.archlinux.org/index.php/Yaourt) program, as follows:
+The [Pure](https://agraef.github.io/pure-lang/) packages for [Arch Linux](https://www.archlinux.org/) are maintained in the [Arch User Repositories][0] (AUR). This is a complete collection of all Pure-related packages, as well as a few dependencies which aren't packaged elsewhere. You can install directly from the AUR, using your preferred [AUR helper program](https://wiki.archlinux.org/index.php/AUR_helpers), e.g. (taking [aurman](https://aur.archlinux.org/packages/aurman/) as an example):
 
-    yaourt -S pure
+    aurman -S pure
 
-Please note that this will build the package(s) from source, which may take a while. Of course, you can use your preferred [AUR helper program](https://wiki.archlinux.org/index.php/AUR_helpers) instead of yaourt, or just [download the build files](https://wiki.archlinux.org/index.php/Arch_User_Repository#Acquire_build_files) manually and use the [makepkg](https://wiki.archlinux.org/index.php/Makepkg) program to build and install the packages.
+Please note that this will build the package(s) from source, which may take a while. (Of course, you can also [download the build files](https://wiki.archlinux.org/index.php/Arch_User_Repository#Acquire_build_files) manually and use the [makepkg](https://wiki.archlinux.org/index.php/Makepkg) program to build and install the packages.)
 
-**Manjaro users:** For users of the Arch derivative [Manjaro](http://manjaro.org/) we also offer a complete collection of [binary packages](https://bitbucket.org/pureaur/pureaur.bitbucket.org/src) (x86_64 and i686) at Bitbucket. All you have to do to install from this repository is to add the following section to your `/etc/pacman.conf` file:
+**Manjaro users:** For users of the Arch derivative [Manjaro](http://manjaro.org/) we also offer a complete collection of [binary packages](https://bitbucket.org/pureaur/pureaur.bitbucket.org/src) (x86_64 and i686) at Bitbucket. To install from this repository, you need to add the following section to your `/etc/pacman.conf` file:
 
     [pure-aur]
     SigLevel = Never
     Server = https://pureaur.bitbucket.io/$arch
 
-Then run `pacman -Sy` to synchronize your repository information. Once you've done this you'll also be able to install packages as usual with [pacman](https://wiki.archlinux.org/index.php/Pacman), e.g.:
+Then run `pacman -Sy` to synchronize your repository information. Once you've done this you'll be able to install the packages as usual with [pacman](https://wiki.archlinux.org/index.php/Pacman), e.g.:
 
     sudo pacman -S pure
 
-Of course, you can also use Manjaro's [pamac](https://wiki.manjaro.org/index.php?title=Pamac), [octopi](http://wiki.manjaro.org/index.php?title=Octopi) or one of the other available [GUI frontends](https://wiki.archlinux.org/index.php/Pacman_GUI_Frontends) to pacman and/or makepkg instead.
+Of course, you can also use Manjaro's [pamac](https://wiki.manjaro.org/index.php?title=Pamac) or one of the other available [GUI frontends](https://wiki.archlinux.org/index.php/Pacman_GUI_Frontends) to pacman instead.
 
 **Arch users:** The binary packages for Manjaro often work on plain Arch systems as well. But since Manjaro is usually some 1-2 weeks behind the official Arch repositories, it's generally advisable to install the Pure packages directly from the AUR instead, so that they are compiled against the latest base libraries. (Real Arch users will prefer that method anyway.)
 
@@ -44,7 +44,7 @@ At the time of this writing, the AUR Pure collection consists of some 60 package
 * pure-web: interfaces for database and web programming
 * pure-complete: the whole shebang
 
-When installing from the binary package repository, you can use pacman to install an entire package group at once, using a command like the following:
+E.g., when installing from the binary package repository, you can use pacman to install an entire package group at once, using a command like the following:
 
     sudo pacman -S pure-base
 
@@ -60,17 +60,19 @@ It is also possible to list all the packages contained in a specific group as fo
 
     pacman -Sg pure-math
 
-Please note that these facilities only work with the *binary* package repository, because the AUR doesn't support package groups right now.
+Most of that also works with the AUR, using an AUR helper which supports package groups, e.g.:
 
-Therefore, and as an alternative, we also provide a collection of Debian-style [meta-packages](https://aur.archlinux.org/packages/?K=pure-meta) which represent the same package collections. Each meta-package is simply an empty package which pulls in the packages from the corresponding group as its dependencies. For instance, when installing from the AUR using yaourt:
+    aurman -S pure-complete
 
-    yaourt -S pure-meta-base
+As an alternative, we also provide a collection of Debian-style [meta-packages](https://aur.archlinux.org/packages/?K=pure-meta) which represent the same package collections. Each meta-package is simply an empty package which pulls in the packages from the corresponding group as its dependencies. For instance, when installing from the AUR using aurman:
+
+    aurman -S pure-meta-base
 
 There's also a [pure-meta-complete](https://aur.archlinux.org/packages/pure-meta-complete/) package which pulls in all the other meta-packages and thus installs the entire package collection:
 
-    yaourt -S pure-meta-complete
+    aurman -S pure-meta-complete
 
-The end result is pretty much the same as with package groups, but meta-packages work with both the AUR and the binary package repository, so if you install from AUR sources then this is the only way to go. Moreover, meta-packages can be updated if the collection of packages in a group changes, so that a subsequent upgrade using `pacman -Syu` or `yaourt -Syua` will automatically install any new packages in each package group. Last but not least, the meta packages also provide you with a quick way to install entire package groups with pamac, octopi or one of the other graphical pacman/yaourt frontends.
+The end result is pretty much the same as with package groups, but meta-packages also work with AUR helpers and GUI frontends lacking support for package groups. Moreover, they can be updated if the collection of packages in a group changes, so that a subsequent upgrade will automatically install any new packages in each package group.
 
 The downside is that meta-packages have hard dependencies on all the packages in the group, so that individual packages from a group can't be uninstalled unless the corresponding meta-package is removed as well. The Pure meta-packages are in their own pure-meta package group, so that they can all be removed at once using the following command:
 
@@ -80,7 +82,7 @@ The downside is that meta-packages have hard dependencies on all the packages in
 
 For users who like to live on the bleeding edge there are the [pure-git](https://aur.archlinux.org/packages/pure-git/) and [pure-docs-git](https://aur.archlinux.org/packages/pure-docs-git/) packages which will install the latest snapshots of the interpreter and the online documentation from Pure's Git repository:
 
-    yaourt -S pure-git pure-docs-git
+    aurman -S pure-git pure-docs-git
 
 Please note that these packages aren't included in any of the package groups discussed above, so if you want to use them you'll have to install them separately, either beforehand, or by swapping out the pure and pure-docs packages if you already installed these or the pure-complete or pure-base package groups.
 
@@ -108,7 +110,7 @@ Or, if you prefer the meta-package:
 
 This will give you a kind of "rolling release" of the Pure system, since the packages are updated regularly if there are any worthwhile changes in the source code repository.
 
-**Arch users:** Again, the binary packages in the `pure-aur-git` repository will likely work on plain Arch systems as well. But of course you can also build the rolling release yourself from source. However, the process is a bit more involved because there are some bootstrapping issues (some parts of the Pure system are needed to build it). Also, the AUR doesn't support split packages very well, so you'll have to download the PKGBUILD manually. We also recommend getting the accompanying Makefile which simplies the process. You can download these as follows:
+**Arch users:** Again, the binary packages in the `pure-aur-git` repository will likely work on plain Arch systems as well. But of course you can also build the rolling release yourself from source. However, the process is a bit more involved because there are some bootstrapping issues (some parts of the Pure system are needed to build it). Therefore the PKGBUILD isn't readily available in the AUR right now, you'll have to download it from Bitbucket instead. We also recommend getting the accompanying Makefile which simplifies the process. You can download these as follows:
 
     wget https://bitbucket.org/purelang/pkgbuild/raw/HEAD/pure-complete-git/{PKGBUILD,Makefile}
 
@@ -128,7 +130,7 @@ The basic AUR wiki pages to read are the [AUR User Guidelines][1] and the [Arch 
 
 The gist is that there are source packages, which are `.tar.gz` files that generally only contain a folder with the same name as the package, and a single file in that folder called `PKGBUILD`, which is a special bash script that contains a bunch of variable assignments and function definitions. The [packaging standards][2] document gives the details on what is and isn't allowed in a `PKGBUILD` file.
 
-The source package is built into a binary package by extracting it somewhere, changing into the directory containing the `PKGBUILD` file, and running `makepkg` (comes with Arch). `makepkg` will by default create a binary package for the platform you are on at the time. You can then install that into your system using `pacman -U <package file>`. When you install a package from AUR using `yaourt`, it is just a wrapper for the above steps.
+The source package is built into a binary package by extracting it somewhere, changing into the directory containing the `PKGBUILD` file, and running `makepkg` (comes with Arch). `makepkg` will by default create a binary package for the platform you are on at the time. You can then install that into your system using `pacman -U <package file>`. When you install a package from AUR using `yaourt` or any other AUR helper, it is just a wrapper for the above steps.
 
 Hence, you can download and extract a source package (or create a fresh `PKGBUILD`), alter the `PKGBUILD` file, run `makepkg`, and then install the resulting package in order to test your `PKGBUILD` files without uploading them to the AUR first.
 
@@ -140,9 +142,7 @@ There are a couple of other things:
 
 - If you're making a package from scratch, you would probably want to copy the `PKGBUILD` prototype from the [Arch Packaging Standards][2].
 
-- Once you're happy with the package, you need to make the source package in order to submit it to AUR. You do this with `makepkg -S`.
-
-- Uploading packages into AUR is a pain to do using the web interface, so many people use the `burp` tool (this can be installed using `pacman`).
+- Instructions on how to submit a package to the AUR can be found in the [Arch wiki](https://wiki.archlinux.org/index.php/Arch_User_Repository#Submitting_packages).
 
 [0]: https://aur.archlinux.org/packages/?SeB=m&K=pure-aur&PP=100
 [1]: https://wiki.archlinux.org/index.php/AUR_User_Guidelines
