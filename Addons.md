@@ -108,7 +108,7 @@ There's also a companion pure-bonjour module which implements the same API on to
 
 Documentation in html format is available [here](https://agraef.github.io/pure-docs/pure-avahi.html) and  [here](https://agraef.github.io/pure-docs/pure-bonjour.html). The current sources can be found [here](https://github.com/agraef/pure-lang/tree/master/pure-avahi) and [here](https://github.com/agraef/pure-lang/tree/master/pure-bonjour).
 
-**Download:** [pure-avahi-0.3.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-avahi-0.3.tar.gz) (Linux), [pure-bonjour-0.1.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-bonjour-0.1.tar.gz) (Mac OS X)
+**Download:** [pure-avahi-0.4.tar.gz](https://github.com/agraef/pure-lang/releases/download/pure-avahi-0.4/pure-avahi-0.4.tar.gz) (Linux), [pure-bonjour-0.2.tar.gz](https://github.com/agraef/pure-lang/releases/download/pure-bonjour-0.2/pure-bonjour-0.2.tar.gz) (Mac OS X)
 
 ### pure-csv
 
@@ -159,7 +159,7 @@ This module provides an interface to libffi which enables you to call C function
 
 Abridged documentation is available online in [html](https://agraef.github.io/pure-docs/pure-ffi.html) format. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/pure-ffi).
 
-**Download:** [pure-ffi-0.14.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-ffi-0.14.tar.gz)
+**Download:** [pure-ffi-0.15.tar.gz](https://github.com/agraef/pure-lang/releases/download/pure-ffi-0.15/pure-ffi-0.15.tar.gz)
 
 ### pure-g2
 
@@ -251,7 +251,7 @@ This package provides a Pure module for David Robillard's [Lilv](http://drobilla
 
 Abridged documentation is available online in [html](https://agraef.github.io/pure-docs/pure-lilv.html) format. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/pure-lilv). A companion module for writing LV2 plugins in Pure is also available; please check the pure-lv2 package below.
 
-**Download:** [pure-lilv-0.4.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-lilv-0.4.tar.gz)  
+**Download:** [pure-lilv-0.5.tar.gz](https://github.com/agraef/pure-lang/releases/download/pure-lilv-0.5/pure-lilv-0.5.tar.gz)
 
 ### pure-lv2
 
@@ -291,7 +291,7 @@ This module provides an interface to [Octave](http://www.octave.org/), the premi
 
 The current sources can be found [here](https://github.com/agraef/pure-lang/tree/master/pure-octave). pure-octave is distributed under the GPLv3 (or later), see the [COPYING](https://github.com/agraef/pure-lang/tree/master/pure-octave/COPYING) file for details. Documentation in html format is available [here](https://agraef.github.io/pure-docs/pure-octave.html).
 
-**Download:** [pure-octave-0.9.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-octave-0.9.tar.gz)
+**Download:** [pure-octave-0.10.tar.gz](https://github.com/agraef/pure-lang/releases/download/pure-octave-0.10/pure-octave-0.10.tar.gz)
 
 ### pure-odbc
 
@@ -338,7 +338,7 @@ A Pure interface to the Berkeley socket functions. Provides most of the core fun
 
 Documentation in html format is available [here](https://agraef.github.io/pure-docs/pure-sockets.html). The current sources can be found [here](https://github.com/agraef/pure-lang/tree/master/pure-sockets).
 
-**Download:** [pure-sockets-0.7.tar.gz](https://bitbucket.org/purelang/pure-lang/downloads/pure-sockets-0.7.tar.gz)
+**Download:** [pure-sockets-0.8.tar.gz](https://github.com/agraef/pure-lang/releases/download/pure-sockets-0.8/pure-sockets-0.8.tar.gz)
 
 ### pure-sql3
 
