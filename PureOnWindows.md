@@ -6,7 +6,7 @@ Pure readily compiles from source using the [msys2/mingw](http://www.msys2.org/)
 
 This package installs the Pure development environment into an existing msys2 installation. It also sets up the environment so that Pure can be run from the Windows command line.
 
-Download the current version (0.67): [pure-mingw32.exe](https://github.com/agraef/pure-lang/releases/download/pure-0.67/pure-mingw32.exe)
+Download the current version (0.68): [pure-mingw32.exe](https://github.com/agraef/pure-lang/releases/download/pure-0.68/pure-mingw32.exe)
 
 Please note that this is the x86 (32 bit) version, but it should also work fine on all recent 64 bit Windows versions (Windows 10 has been tested). The installer already includes all [addon](#addons) packages which are supported on Windows right now. (Note, however, that the Pd-related packages are distributed separately, see [Pd and Friends](#pd-and-friends) below.)
 
@@ -38,9 +38,9 @@ Feel free to leave away packages not required for your setup. E.g., if you are n
 
 ### 64 Bit Installer
 
-There's also a 64 bit version of the installer: [pure-mingw64.exe](https://github.com/agraef/pure-lang/releases/download/pure-0.67/pure-mingw64.exe).
+There's also a 64 bit version of the installer (Pure 0.67): [pure-mingw64.exe](https://github.com/agraef/pure-lang/releases/download/pure-0.67/pure-mingw64.exe).
 
-**CAVEAT:** The pure-mingw64 installer is still considered highly **experimental** at this point, so expect some bugs. It also lacks some of the addon modules right now (specifically, anything related to GTK+ development). We **strongly** recommend using pure-mingw32 instead if possible.
+**CAVEAT:** The pure-mingw64 installer is still considered highly **experimental** at this point, so expect some bugs (specifically in exception handling, due to limitations in the 64 bit version of the mingw compiler). It's also an older version (not updated regularly) and lacks some of the addon modules (specifically, anything related to GTK+ development). We **strongly** recommend using pure-mingw32 instead if possible.
 
 Also note that for the pure-mingw64 installer you'll have to install the x86\_64 packages of the compiler and the libraries (replacing `i686` with `x86_64` in the package lists above):
 
@@ -61,7 +61,7 @@ After finishing the installation try running `pure` from the command line to inv
 ```
 $ pure
 
- __ \  |   |  __| _ \    Pure 0.67 (i686-w64-mingw32)
+ __ \  |   |  __| _ \    Pure 0.68 (i686-w64-mingw32)
  |   | |   | |    __/    Copyright (c) 2008-2018 by Albert Graef
  .__/ \__,_|_|  \___|    (Type 'help' for help, 'help copying'
 _|                       for license information.)
@@ -165,7 +165,7 @@ Afterwards, launch TeXmacs, run `Tools | Update | Plugins` to update the plugin 
 
 The [pure-octave](https://agraef.github.io/pure-docs/pure-octave.html) addon allows you to run an embedded version of the [Octave](http://www.octave.org/) interpreter in Pure, please check our [Octave](Octave) wiki page for details. This doesn't work with the official Windows builds of Octave yet, and building Octave in msys2 is no easy undertaking. Therefore we provide a build of pure-octave which is statically linked against Octave 4.0.3 and provides everything that's needed for running Octave code in Pure in a reasonably small and self-contained package (you still have to install some library dependencies, though, see below).
 
-[**Download**](https://github.com/agraef/pure-lang/releases/download/pure-octave-0.9/pure-octave-mingw32.msi)
+[**Download**](https://github.com/agraef/pure-lang/releases/download/pure-octave-0.10/pure-octave-mingw32.msi)
 
 In addition, you'll also need to install the following packages in msys2:
 
