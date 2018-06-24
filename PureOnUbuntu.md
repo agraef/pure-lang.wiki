@@ -1,19 +1,19 @@
 # Pure on Ubuntu
 
-The following PPAs hosted on [Launchpad](https://launchpad.net/~dr-graef) provide a fairly complete collection of [Pure](https://agraef.github.io/pure-lang/) packages for [Ubuntu](https://www.ubuntu.com/), as well as all required dependencies not readily available in the standard Ubuntu repositories. We generally keep packages for different Ubuntu versions in different PPAs, as Launchpad eases the maintenance of that kind of setup. At present, we maintain packages for the last two LTSes, Ubuntu 16.04 (Xenial) and 14.04 (Trusty), as well as the latest non-LTS version (at the time of this writing, Artful a.k.a. Ubuntu 17.10):
+The following PPAs hosted on [Launchpad](https://launchpad.net/~dr-graef) provide a fairly complete collection of [Pure](https://agraef.github.io/pure-lang/) packages for [Ubuntu](https://www.ubuntu.com/), as well as all required dependencies not readily available in the standard Ubuntu repositories. We generally keep packages for different Ubuntu versions in different PPAs, as Launchpad eases the maintenance of that kind of setup. At present, we maintain packages for the last two LTSes, Ubuntu 18.04 (Bionic) and 16.04 (Xenial), as well as the latest non-LTS version (at the time of this writing, Artful a.k.a. Ubuntu 17.10):
 
 - https://launchpad.net/~dr-graef/+archive/ubuntu/pure-lang.artful
+- https://launchpad.net/~dr-graef/+archive/ubuntu/pure-lang.bionic
 - https://launchpad.net/~dr-graef/+archive/ubuntu/pure-lang.xenial
-- https://launchpad.net/~dr-graef/+archive/ubuntu/pure-lang.trusty
 
 Packages for some older Ubuntu versions can also be found on the [Launchpad](https://launchpad.net/~dr-graef) page, but these aren't maintained any longer and will be outdated.
  
 ## Usage
 
-Please follow the links above for detailed instructions. In brief, use the following commands to add the PPA to your system (shown examples are for Xenial, if you're using a different Ubuntu version then you need to change the suffix of the PPA name accordingly):
+Please follow the links above for detailed instructions. In brief, use the following commands to add the PPA to your system (shown examples are for Bionic, if you're using a different Ubuntu version then you need to change the suffix of the PPA name accordingly):
 
 ```
-sudo add-apt-repository ppa:dr-graef/pure-lang.xenial
+sudo add-apt-repository ppa:dr-graef/pure-lang.bionic
 sudo apt-get update
 ```
 
