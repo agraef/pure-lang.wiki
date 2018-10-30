@@ -68,7 +68,7 @@ pd-faust is a collection of [Pd](http://puredata.info/) objects written using [p
 
 pd-faust requires the [pd-pure](#pd-pure) and [pure-faust](#pure-faust) packages. The documentation is available online in [html](https://agraef.github.io/pure-docs/pd-faust.html) format. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/pd-faust).
 
-**Download:** [pd-faust-0.16.tar.gz](https://github.com/agraef/pure-lang/releases/download/pd-faust-0.16/pd-faust-0.16.tar.gz)  
+**Download:** [pd-faust-0.17.tar.gz](https://github.com/agraef/pure-lang/releases/download/pd-faust-0.17/pd-faust-0.17.tar.gz)  
 
 ![pd-faust](pd-faust.png)
 
@@ -80,7 +80,7 @@ Pd a.k.a. [Pure Data](http://puredata.info/) is Miller Puckette's computer music
 
 The documentation is available online in [html](https://agraef.github.io/pure-docs/pd-pure.html) format. Like Pd itself, pd-pure is distributed under a BSD-style license, please see the [COPYING](https://github.com/agraef/pure-lang/tree/master/pd-pure/COPYING) file for details. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/pd-pure).
 
-**Download:** [pd-pure-0.25.tar.gz](https://github.com/agraef/pure-lang/releases/download/pd-pure-0.25/pd-pure-0.25.tar.gz)  
+**Download:** [pd-pure-0.26.tar.gz](https://github.com/agraef/pure-lang/releases/download/pd-pure-0.26/pd-pure-0.26.tar.gz)  
 
 ![pd-pure](pd-pure.png)
 
@@ -291,7 +291,7 @@ This module provides an interface to [Octave](http://www.octave.org/), the premi
 
 The current sources can be found [here](https://github.com/agraef/pure-lang/tree/master/pure-octave). pure-octave is distributed under the GPLv3 (or later), see the [COPYING](https://github.com/agraef/pure-lang/tree/master/pure-octave/COPYING) file for details. Documentation in html format is available [here](https://agraef.github.io/pure-docs/pure-octave.html).
 
-**Download:** [pure-octave-0.10.tar.gz](https://github.com/agraef/pure-lang/releases/download/pure-octave-0.10/pure-octave-0.10.tar.gz)
+**Download:** [pure-octave-0.11.tar.gz](https://github.com/agraef/pure-lang/releases/download/pure-octave-0.11/pure-octave-0.11.tar.gz)
 
 ### pure-odbc
 
