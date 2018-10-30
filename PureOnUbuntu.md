@@ -1,8 +1,8 @@
 # Pure on Ubuntu
 
-The following PPAs hosted on [Launchpad](https://launchpad.net/~dr-graef) provide a fairly complete collection of [Pure](https://agraef.github.io/pure-lang/) packages for [Ubuntu](https://www.ubuntu.com/), as well as all required dependencies not readily available in the standard Ubuntu repositories. We generally keep packages for different Ubuntu versions in different PPAs, as Launchpad eases the maintenance of that kind of setup. At present, we maintain packages for the last two LTSes, Ubuntu 18.04 (Bionic) and 16.04 (Xenial), as well as the latest non-LTS version (at the time of this writing, Artful a.k.a. Ubuntu 17.10):
+The following PPAs hosted on [Launchpad](https://launchpad.net/~dr-graef) provide a fairly complete collection of [Pure](https://agraef.github.io/pure-lang/) packages for [Ubuntu](https://www.ubuntu.com/), as well as all required dependencies not readily available in the standard Ubuntu repositories. We generally keep packages for different Ubuntu versions in different PPAs, as Launchpad eases the maintenance of that kind of setup. At present, we maintain packages for the last two LTSes, Ubuntu 18.04 (Bionic) and 16.04 (Xenial), as well as the latest non-LTS version (at the time of this writing, Cosmic a.k.a. Ubuntu 18.10):
 
-- https://launchpad.net/~dr-graef/+archive/ubuntu/pure-lang.artful
+- https://launchpad.net/~dr-graef/+archive/ubuntu/pure-lang.cosmic
 - https://launchpad.net/~dr-graef/+archive/ubuntu/pure-lang.bionic
 - https://launchpad.net/~dr-graef/+archive/ubuntu/pure-lang.xenial
 
