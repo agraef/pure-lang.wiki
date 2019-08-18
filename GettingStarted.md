@@ -111,13 +111,32 @@ Instead, you can also download the pure-docs-x.y.tar.gz tarball and install it m
 
 The Pure tarball contains a number of syntax highlighting files and programming modes for various popular text editors. Most of these aren't installed automatically, but you can grab them in the [etc](https://github.com/agraef/pure-lang/tree/master/pure/etc) directory in the sources and install them manually. Installation instructions are contained in the language files. (Note that pure-mode.el *will* be installed automatically during `make install` if emacs was detected at configure time.)
 
+### Install the Add-On Modules
+
 If you got a clone of the source code repository then you might also want to build and install the addon modules. The following shell command can be used to quickly build all modules (this is to be run in the `pure-lang` directory you got by cloning the repository):
 
-    for x in pure-* *-pure; do
-      test -f $x/Makefile && make -C $x "$@"
-    done
+~~~shell
+#! /bin/bash
+for x in pure-* *-pure; do
+  test -f $x/Makefile && make -C $x "$@"
+done
+~~~
 
 If you put this into a shell script (or define it as a shell function) `make-pure`, say, then you can run the command as `make-pure [target ...]`. E.g., just `make-pure` makes all modules, `make-pure clean` cleans them, etc. To make this work, you must have installed the Pure interpreter beforehand, as discussed above, and you also need to have the dependencies for each module installed, please check the module documentation in the corresponding README files or on the [Addons](Addons) page for details.
+
+**NOTE:** There are some bootstrapping issues if you install the Pure add-on modules in the manner described above for the very first time. That's because some add-on modules depend on others, so you won't be able to build them before you have built and installed these dependencies.
+
+Therefore, when building Pure and its add-ons for the first time, you should install the modules in the following three stages:
+
+- First install LLVM. Then build and install pure and pure-gen, in that order.
+
+- Build and install the following modules in any order: pure-ffi, pure-stldict, pure-audio, pure-faust, pd-pure, pure-midi, pure-xml.
+
+- Now build and install the remaining add-ons. (E.g., just run the `make-pure` shell script created earlier.)
+
+A collection of Arch PKGBUILDs to perform such a staged installation can be found at https://bitbucket.org/agraef/pure-pkgbuild. This can be useful even for non-Arch users, since the PKGBUILDs are simple shell scripts showing exactly what to build, how to build it, and in what order.
+
+### Install Third-Party Software
 
 For the utmost Pure experience, you may want to install some additional 3rd party software:
 
