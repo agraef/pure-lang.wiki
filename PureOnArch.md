@@ -24,7 +24,7 @@ As of August 2019, we maintain all our binary package repositories on SuSE's [Op
 
 We maintain two different repositories of binary pacman packages at the OBS:
 
-- [Stable][] contains packages built from the latest release of each package. This is pretty much the same collection of packages as in the AUR (or on [Debian/Ubuntu](PureOnDebian)), plus some dependencies (prebuilt AUR packages) which aren't in the OBS Arch repositories. It also offers some extra 3rd-party multimedia packages ([pd-l2ork](https://github.com/pd-l2ork/pd), [purr-data](https://github.com/agraef/purr-data)) along with the corresponding Pure and Faust modules (pdl2ork-pure, purrdata-pure, etc.) which are written in the Pure programming language.
+- [Stable][] contains packages built from the latest release of each package. This is pretty much the same collection of packages as in the AUR (or on [Debian/Ubuntu](PureOnDebian)), plus some dependencies which aren't in the OBS Arch repositories. It also offers some extra 3rd-party multimedia packages ([pd-l2ork](https://github.com/pd-l2ork/pd), [purr-data](https://github.com/agraef/purr-data)) along with the corresponding Pure and Faust modules (pdl2ork-pure, purrdata-pure, etc.) which are written in the Pure programming language.
 
 - [Rolling][] contains a "rolling release" of packages built straight from the Pure git sources. This gets updated whenever there are worthwhile changes in the git repository. Use these if you want all the latest changes and bugfixes which haven't been released yet. Note that you can use this repository in combination with the stable repository, if you also want the extra bits and pieces provided there (purr-data and friends).
 
@@ -88,5 +88,5 @@ This will give you a kind of "rolling release" of the Pure system, since the pac
 If you want, you can build the packages of the rolling release yourself from git sources. However, the process is somewhat involved when you're doing it for the first time, since packages have to be built and installed in the right order to satisfy internal dependencies between the add-on modules. A collection of Arch PKGBUILDs to perform such a staged installation can be found at https://bitbucket.org/agraef/pure-pkgbuild. Please check the README file there for instructions.
 
 [AUR]: https://aur.archlinux.org/
-[Stable]: https://build.opensuse.org/project/show/home:aggraef:pure
-[Rolling]: https://build.opensuse.org/project/show/home:aggraef:pure-git
+[Stable]: https://build.opensuse.org/project/show/home:aggraef:arch:pure
+[Rolling]: https://build.opensuse.org/project/show/home:aggraef:arch:pure-git
