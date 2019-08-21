@@ -12,6 +12,8 @@ OBS maintains package collections for different distributions in different packa
 
 (Note the "x" in front of the Ubuntu release names. Apparently that's just the generic OBS name for all Ubuntu flavors. In any case, you'll have to follow that naming scheme to get to the package repositories.)
 
+These repositories include all the required dependencies which aren't readily available in the standard repositories, including LLVM 3.5 (the version of LLVM required by Pure) and a version of [Faust](Faust) linked with the same LLVM version.
+
 In the following we take the most recent Ubuntu LTS release as a running example, but you can change the distribution name and version number accordingly if you're running a different Debian-based system from the list above.
 
 ## Repository URL
