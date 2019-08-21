@@ -13,12 +13,7 @@ You can execute this snippet by typing or pasting it at the Pure interpreter pro
 
 ## Supported Systems
 
-- FreeBSD
-- GNU/Linux
-- Mac OS X
-- Windows
-
-Porting to other POSIX platforms should be a piece of cake. In principle Pure should be able to run on any system which is supported by [LLVM](http://llvm.org/).
+Pure is known to work on **FreeBSD**, **GNU/Linux**, **Mac OS X**, and **Windows**. Porting to other POSIX platforms should be a piece of cake. In principle Pure should be able to run on any system which is supported by [LLVM](http://llvm.org/).
 
 ## License
 
@@ -67,12 +62,15 @@ We also have a [#pure-lang](irc://irc.freenode.net/pure-lang) IRC channel on [fr
 ## Packages and Ports
 
 - Windows installers for Pure and several addons are available. Please check the [Pure on Windows](PureOnWindows) wiki page for details.
-- [MacPorts](http://www.macports.org/) provides a complete [collection of ports](https://www.macports.org/ports.php?by=category&substr=pure) for Pure and all its addon modules maintained by Ryan Schmidt. Please check the [Pure on Mac OS X](PureOnMacOSX) wiki page for details.
-- A complete set of Pure packages by Björn Lindig, Alastair Pharo and others for [Arch Linux](http://www.archlinux.org/) is available in the [AUR](https://aur.archlinux.org/packages/?SeB=m&K=pure-aur&PP=100), please check the [Pure on Arch Linux](ArchPackaging) wiki page for details.
-- Packages for various [Ubuntu](http://www.ubuntu.com/) releases are available on [Launchpad](https://launchpad.net/~dr-graef), please check the [Pure on Ubuntu](PureOnUbuntu) wiki page for details.
-- **Outdated** [Fedora](http://fedoraproject.org/) packages by Michel Salim are available in the usual repositories, see [here](http://koji.fedoraproject.org/koji/packageinfo?packageID=9272).
-- **Outdated** [openSUSE](http://www.opensuse.org/) packages for Pure and some of its modules are maintained at the [openSUSE Build Service](https://build.opensuse.org/project/show/home%3Aroman-neuhauser%3Apure). You can download them [here](http://download.opensuse.org/repositories/home%3A/roman-neuhauser%3A/pure/).
-- **Outdated** A [FreeBSD](http://www.freebsd.org) port by Zhihao Yuan is available [here](http://www.freshports.org/lang/pure/).
+- [MacPorts](http://www.macports.org/) provides a complete [collection of ports](https://www.macports.org/ports.php?by=category&substr=pure) for Pure and all its addon modules on Mac OS X a.k.a. macOS, maintained by Ryan Schmidt and yours truly. Please check the [Pure on Mac OS X](PureOnMacOSX) wiki page for details.
+- A complete set of Pure packages by Björn Lindig, Alastair Pharo and others for [Arch Linux](http://www.archlinux.org/) is available in the [AUR](https://aur.archlinux.org/packages/?SeB=m&K=pure-aur&PP=100). We also provide binary packages on the [Open Build Service](https://build.opensuse.org/) (OBS) in two repositories, [Stable](https://build.opensuse.org/project/show/home:aggraef:arch:pure)  (current releases) and [Rolling](https://build.opensuse.org/project/show/home:aggraef:arch:pure-git) (git packages), please check the [Pure on Arch Linux](ArchPackaging) wiki page for details.
+- Packages for various Debian and Ubuntu releases are available in our [OBS Debian/Ubuntu repositories](https://build.opensuse.org/project/show/home:aggraef:pure), please check the [Pure on Debian/Ubuntu](PureOnDebian) wiki page for details.
+
+The following packages and ports are outdated, but we keep the links around so that hopefully someone can pick them up in the future.
+
+- **Outdated** Fedora packages by Michel Salim are available in the usual repositories, see [here](http://koji.fedoraproject.org/koji/packageinfo?packageID=9272).
+- **Outdated** openSUSE packages for Pure and some of its modules are maintained at the [openSUSE Build Service](https://build.opensuse.org/project/show/home%3Aroman-neuhauser%3Apure). You can download them [here](http://download.opensuse.org/repositories/home%3A/roman-neuhauser%3A/pure/).
+- **Outdated** A FreeBSD port by Zhihao Yuan is available [here](http://www.freshports.org/lang/pure/).
 
 ## Pure on the Web
 
@@ -89,6 +87,6 @@ We also have a [#pure-lang](irc://irc.freenode.net/pure-lang) IRC channel on [fr
 
 ## Author
 
-Albert Gräf <aggraef at gmail.com>  
+Albert Gräf https://agraef.github.io/  
 Dept. of Computer Music  
 Johannes Gutenberg University of Mainz (Germany)

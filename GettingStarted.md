@@ -144,13 +144,13 @@ For the utmost Pure experience, you may want to install some additional 3rd part
 
 - Likewise, Pure's interface to Grame's functional signal processing language Faust needs the [Faust compiler](http://faust.grame.fr); please check the the [Faust](Faust) wiki page for details.
 
-- For scientific applications you may want to get [Gnumeric](http://projects.gnome.org/gnumeric/), [Octave](http://www.octave.org/) and [Reduce](http://reduce-algebra.sourceforge.net/) which can be used with the [gnumeric-pure](Addons#gnumeric-pure), [pure-octave](Addons#pure-octave) and [pure-reduce](Addons#pure-reduce) modules. As of Pure 0.56, it's also possible to run Pure as a plugin in [GNU TeXmacs](http://www.texmacs.org/), please check the [TeXmacs](TeXmacs) wiki page for details.
+- For scientific applications you may want to get [Gnumeric](http://projects.gnome.org/gnumeric/), [Octave](http://www.octave.org/) and [Reduce](http://reduce-algebra.sourceforge.net/) which can be used with the [gnumeric-pure](Addons#gnumeric-pure), [pure-octave](Addons#pure-octave) and [pure-reduce](Addons#pure-reduce) modules. As of Pure 0.56, it's also possible to run Pure as a plugin in [GNU TeXmacs](http://www.texmacs.org/), please check the [TeXmacs](TeXmacs) wiki page for details. (Gnumeric support is in limbo, however, because the latest GOffice versions have broken the API that pure-gnumeric was written for. Hopefully this can be fixed some time, but consider this module broken and unsupported right now.)
 
 - The Tcl/Tk-GTK+ bridge [Gnocl](http://www.gnocl.org/) provides an easy way to program GTK+ applications in Pure, using Tcl code and/or the Glade GUI builder together with the gnocl module in the [pure-tk](Addons#pure-tk) package.
 
 - If you're into computer music and multimedia applications, you should get [Pd](http://puredata.info/) or one of its derivatives. Using the corresponding Pure [addon modules](Addons#pd-faust), this allows you to run Pure and Faust code in the graphical Pd environment. More details can be found on the [Pure Data](PureData) wiki page.
 
-Most of this software can be found in major Linux distributions; for Ubuntu we also provide packages for Faust and Gnocl on [Launchpad](https://launchpad.net/~dr-graef).
+Most of this software can be found in major Linux distributions. For Debian/Ubuntu we also provide packages for Faust and Gnocl in our [Debian OBS Repositories](https://build.opensuse.org/project/show/home:aggraef:pure). Likewise, for Arch Linux we have a ready-made Faust package in our [Arch OBS Repository](https://build.opensuse.org/project/show/home:aggraef:arch::pure), and gnocl can be found in the [AUR](https://aur.archlinux.org/packages/?O=0&K=gnocl).
 
 ## Using Pure
 

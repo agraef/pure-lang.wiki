@@ -10,16 +10,33 @@ There's also a separate [pure-faust](Addons#pure-faust) addon module which can b
 
 To work with Faust you'll need a Faust installation, of course. You basically have the following options there:
 
-* Use the mainline Faust compiler. This is required to build Faust modules for an abundance of different target environments, including Pure, and to utilize Pure's built-in Faust interface and Faust inlining capabilities.
+* Use the mainline Faust compiler, available at [Grame](http://faust.grame.fr/download/). This is required to build Faust modules for an abundance of different target environments, including Pure, and to utilize Pure's built-in Faust interface and Faust inlining capabilities.
 * Use [FaustLive](http://faust.grame.fr/download/), Grame's stand-alone graphical frontend to the Faust compiler, which doesn't need any external compiler toolchain and lets you compile and run Faust dsps on the fly. This is a very nice environment for rapid prototyping, but unfortunately it can't export binary dsp modules for direct use with Pure right now.
 * Use Grame's [online compiler](http://faust.grame.fr/compiler/) which can compile Faust dsps to an abundance of different targets, including the `pure` target which can be used with the [pure-faust](Addons#pure-faust) addon module. (Right now this target only works for Linux, however.)
 
-The sources are available at [Grame](http://faust.grame.fr/download/). We also provide some ready-made packages and ports for Linux, Mac OS X and Windows in the repositories listed below.
+## Faust Version
 
-* Arch Linux: Thanks to the work of David Runge, the [faust](https://www.archlinux.org/packages/community/x86_64/faust/) package is available in the standard Arch repositories now. We also offer a few additional packages (faust-git, faustlive-git) in the [AUR](https://aur.archlinux.org/) which are built from current git sources, and are also available in binary form through the Pure AUR repositories at Bitbucket, please check the [Pure on Arch Linux](ArchPackaging) wiki page for details.
+Pretty much any Faust version >= 0.9.67 will do the job. Use either the pure.cpp or the pure.c architecture to create a shared module (dll on Windows) which can then be loaded in Pure using the pure-faust add-on module.
 
-* Ubuntu: These packages are included in our Pure PPAs in [Launchpad](https://launchpad.net/), please check the [Pure on Ubuntu](PureOnUbuntu) wiki page for details.
+However, to utilize Pure's **internal Faust interface**, which allows the inlining of Faust code in Pure scripts and the loading of Faust LLVM bitcode files, you'll need a Faust version which is linked against the same LLVM version that Pure uses, which means LLVM version 3.5 at this time. The last version of Faust which still works with LLVM 3.5 is somewhere around the (unreleased) **2.11.14** version, for which packages are available, see below.
 
-* Mac OS X: The faust, faust-devel, and faustlive-devel ports can be installed from [MacPorts](https://www.macports.org/) which also hosts a complete set of Pure packages, please check the [Pure on Mac OS X](PureOnMacOSX) wiki page for details.
+## Faust Packages and Ports
 
-* Windows: Packages for [msys2/mingw](http://www.msys2.org/) as well as a corresponding PKGBUILD are available at <https://github.com/agraef/faust-msys2>. In addition, there is a (32 bit) [MSI package](https://github.com/agraef/faust-msys2/releases/download/2.5.21/faust-mingw32-2.5.21.msi) ready to be used along our Pure MSI package for Windows, please check the [Pure on Windows](PureOnWindows) wiki page for details.
+At the time of this writing, the following ready-made packages and ports for Linux, Mac OS X and Windows are available.
+
+* **Arch Linux:** Thanks to the work of David Runge, the [faust](https://www.archlinux.org/packages/community/x86_64/faust/) package is available in the standard Arch repositories now. We also offer a few additional packages (faust-git, faustlive-git) in the [AUR](https://aur.archlinux.org/) which are built from current git sources, and we provide a Faust 2.11.14 package linked against LLVM 3.5 in our [Arch OBS Repository](https://build.opensuse.org/project/show/home:aggraef:arch:pure), please check the [Pure on Arch Linux](PureOnArch) wiki page for details.
+
+* **Debian/Ubuntu:** Reasonably recent Faust versions are available in the standard repositories since [Debian 10](https://packages.debian.org/buster/faust) and [Ubuntu 19.04](https://packages.ubuntu.com/disco/faust). We also provide a Faust 2.11.14 package linked against LLVM 3.5 in our [Debian/Ubuntu OBS Repositories](https://build.opensuse.org/project/show/home:aggraef:pure), please check the [Pure on Debian/Ubuntu](PureOnDebian) wiki page for details.
+
+* **Windows:** There is an (older, 32 bit) [MSI package](https://github.com/agraef/faust-msys2/releases/download/2.5.21/faust-mingw32-2.5.21.msi) of [Faust version 2.5.21](https://github.com/grame-cncm/faust/releases/tag/2.5.21) ready to be used along our Pure MSI package for Windows, please check the [Pure on Windows](PureOnWindows) wiki page for details.
+
+* **Mac OS X:** The [faust](https://ports.macports.org/port/faust),
+[faust-devel](https://ports.macports.org/port/faust-devel), and
+[faustlive-devel](https://ports.macports.org/port/faustlive-devel)
+ports can be installed from [MacPorts](https://www.macports.org/) which also hosts a complete set of Pure packages, please check the [Pure on Mac OS X](PureOnMacOSX) wiki page for details.
+
+  **NOTES:**
+
+  - The Pure package in MacPorts is linked against LLVM 3.4 rather than LLVM 3.5, because LLVM 3.5 doesn't work all that great on some macOS versions.
+  - The faust package is currently at 2.5.23, the faust-devel package at 2.11.14.
+  - None of these are linked against LLVM 3.4 by default, but you can download the [faust-devel port](https://github.com/macports/macports-ports/tree/master/audio/faust-devel) from Github and change the Portfile to enforce compilation with LLVM 3.4. This should still work even on the latest macOS versions. **TODO:** Provide a ready-made Portfile for that configuration.

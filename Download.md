@@ -11,9 +11,9 @@ Current development sources are available in the [git repository](https://github
 
 Ready-made packages of the interpreter and addons are available on all major platforms:
 
-- Arch Linux (via the [Arch User Repositories](https://aur.archlinux.org/packages/?SeB=m&K=pure-aur&PP=100)):   see [Pure on Arch Linux](ArchPackaging)
+- Arch Linux (via our [Arch OBS Repositories](https://build.opensuse.org/project/show/home:aggraef:arch:pure) or the [Arch User Repositories](https://aur.archlinux.org/packages/?SeB=m&K=pure-aur&PP=100)):   see [Pure on Arch Linux](PureOnArch)
 
-- Ubuntu (via [Launchpad](https://launchpad.net/~dr-graef)): see [Pure on Ubuntu](PureOnUbuntu)
+- Debian/Ubuntu (via our [Debian OBS Repositories](https://build.opensuse.org/project/show/home:aggraef:pure)): see [Pure on Debian/Ubuntu](PureOnDebian)
 
 - macOS / OS X (via [MacPorts](http://www.macports.org/)): see [Pure on Mac OS X](PureOnMacOSX)
 
