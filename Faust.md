@@ -11,8 +11,11 @@ There's also a separate [pure-faust](Addons#pure-faust) addon module which can b
 To work with Faust you'll need a Faust installation, of course. You basically have the following options there:
 
 * Use the mainline Faust compiler, available on [Github](https://github.com/grame-cncm/faust). This is required to build Faust modules for an abundance of different target environments, including Pure, and to utilize Pure's built-in Faust interface and Faust inlining capabilities.
-* Use [FaustLive](https://github.com/grame-cncm/faustlive), Grame's stand-alone graphical frontend to the Faust compiler, which doesn't need any external compiler toolchain and lets you compile and run Faust dsps on the fly. This is a very nice environment for rapid prototyping, but unfortunately it can't export binary dsp modules for direct use with Pure right now.
-* Use Grame's [online compiler](https://faust.grame.fr/onlinecompiler/) which can compile Faust dsps to an abundance of different targets, including the `pure` target which can be used with the [pure-faust](Addons#pure-faust) addon module. (Right now this target only works for Linux, however.)
+* Use [FaustLive](https://github.com/grame-cncm/faustlive), Grame's stand-alone graphical frontend to the Faust compiler, which doesn't need any external compiler toolchain and lets you compile and run Faust dsps on the fly.
+* Use Grame's [online compiler](https://faust.grame.fr/onlinecompiler/) which can compile Faust dsps to an abundance of different targets.
+* Use the Faust [playground](https://faust.grame.fr/tools/playground), a graphical editor which lets you create Faust programs, runs them right in your web browser, and supports the same export targets as the online compiler.
+
+While the other options provide awesome environments for rapid prototyping and creating plugins for various targets, only the mainline Faust compiler currently has the capability to produce Pure modules, so that's the one that you should get and install on your system.
 
 ## Faust Version
 
