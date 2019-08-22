@@ -68,7 +68,7 @@ pd-faust is a collection of [Pd](http://puredata.info/) objects written using [p
 
 pd-faust requires the [pd-pure](#pd-pure) and [pure-faust](#pure-faust) packages. The documentation is available online in [html](https://agraef.github.io/pure-docs/pd-faust.html) format. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/pd-faust).
 
-**Download:** [pd-faust-0.17.tar.gz](https://github.com/agraef/pure-lang/releases/download/pd-faust-0.17/pd-faust-0.17.tar.gz)  
+**Download:** [pd-faust-0.18.tar.gz](https://github.com/agraef/pure-lang/releases/download/pd-faust-0.18/pd-faust-0.18.tar.gz)  
 
 ![pd-faust](pd-faust.png)
 
@@ -291,7 +291,7 @@ This module provides an interface to [Octave](http://www.octave.org/), the premi
 
 The current sources can be found [here](https://github.com/agraef/pure-lang/tree/master/pure-octave). pure-octave is distributed under the GPLv3 (or later), see the [COPYING](https://github.com/agraef/pure-lang/tree/master/pure-octave/COPYING) file for details. Documentation in html format is available [here](https://agraef.github.io/pure-docs/pure-octave.html).
 
-**Download:** [pure-octave-0.11.tar.gz](https://github.com/agraef/pure-lang/releases/download/pure-octave-0.11/pure-octave-0.11.tar.gz)
+**Download:** [pure-octave-0.12.tar.gz](https://github.com/agraef/pure-lang/releases/download/pure-octave-0.12/pure-octave-0.12.tar.gz)
 
 ### pure-odbc
 
