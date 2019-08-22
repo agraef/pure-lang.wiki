@@ -38,7 +38,7 @@ pure-gen itself is written in Pure, but it uses a [C parser](https://hackage.has
 
 **Author:** Albert Graef \<aggraef at gmail.com\>
 
-faust2pd is a little utility to generate "graph-on-parent" GUI abstractions from Faust programs which make it easier to use Faust signal processing units with Miller Puckette's [PureData](http://puredata.info/) (Pd). [Faust](http://faust.grame.fr/) is Yann Orlarey's functional language for real-time audio signal processing. (Pure also provides a direct Faust interface, see the [manual](https://agraef.github.io/pure-docs/pure.html#interfacing-to-faust) for details.) The Pure faust2pd script is an enhanced version of an [earlier Q script](http://q-lang.sourceforge.net/examples.html#Pd).
+faust2pd is a little utility to generate "graph-on-parent" GUI abstractions from Faust programs which make it easier to use Faust signal processing units with Miller Puckette's [PureData](http://puredata.info/) (Pd). [Faust](https://faust.grame.fr/) is Yann Orlarey's functional language for real-time audio signal processing. (Pure also provides a direct Faust interface, see the [manual](https://agraef.github.io/pure-docs/pure.html#interfacing-to-faust) for details.) The Pure faust2pd script is an enhanced version of an [earlier Q script](http://q-lang.sourceforge.net/examples.html#Pd).
 
 The documentation is available online in [html](https://agraef.github.io/pure-docs/faust2pd.html) format. faust2pd is distributed under GPLv3 (or later), please see the [COPYING](https://github.com/agraef/pure-lang/tree/master/faust2pd/COPYING) file for details. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/faust2pd).
 
@@ -64,7 +64,7 @@ Documentation is available in [html](https://agraef.github.io/pure-docs/gnumeric
 
 **Author:** Albert Graef \<aggraef at gmail.com\>
 
-pd-faust is a collection of [Pd](http://puredata.info/) objects written using [pd-pure](#pd-pure) which lets you run [Faust](http://faust.grame.fr/) programs inside Pd. It combines the functionality of [pure-faust](#pure-faust) and [faust2pd](#faust2pd) in a single package, and also features dynamic reloading of Faust plugins, automatic generation of controller GUIs and MIDI/OSC controller mappings, as well as OSC-based controller automation. It thus provides a complete solution for interactively developing Faust dsps in Pd.
+pd-faust is a collection of [Pd](http://puredata.info/) objects written using [pd-pure](#pd-pure) which lets you run [Faust](https://faust.grame.fr/) programs inside Pd. It combines the functionality of [pure-faust](#pure-faust) and [faust2pd](#faust2pd) in a single package, and also features dynamic reloading of Faust plugins, automatic generation of controller GUIs and MIDI/OSC controller mappings, as well as OSC-based controller automation. It thus provides a complete solution for interactively developing Faust dsps in Pd.
 
 pd-faust requires the [pd-pure](#pd-pure) and [pure-faust](#pure-faust) packages. The documentation is available online in [html](https://agraef.github.io/pure-docs/pd-faust.html) format. The current sources are available [here](https://github.com/agraef/pure-lang/tree/master/pd-faust).
 
@@ -141,7 +141,7 @@ Documentation is available [here](https://agraef.github.io/pure-docs/pure-fastcg
 
 **Author:** Albert Graef \<aggraef at gmail.com\>
 
-pure-faust provides an interface to Yann Orlarey's [Faust](http://faust.grame.fr/) programming language, so that you can load and run Faust-generated signal processing modules in Pure. Faust is a functional programming language for real-time sound processing and synthesis developed at [Grame](http://www.grame.fr/) and distributed as GPL'ed software. With Faust you can develop signal processing algorithms in a high-level functional language, but still achieve a performance comparable to carefully handcrafted C routines.
+pure-faust provides an interface to Yann Orlarey's [Faust](https://faust.grame.fr/) programming language, so that you can load and run Faust-generated signal processing modules in Pure. Faust is a functional programming language for real-time sound processing and synthesis developed at [Grame](http://www.grame.fr/) and distributed as GPL'ed software. With Faust you can develop signal processing algorithms in a high-level functional language, but still achieve a performance comparable to carefully handcrafted C routines.
 
 Please note that recent Pure versions also provide a [direct Faust interface](https://agraef.github.io/pure-docs/pure.html#interfacing-to-faust) which includes the ability to inline Faust code in Pure programs. pure-faust can be run on top of the built-in Faust interface. It provides an alternative interface which is tailored for applications which load Faust dsps dynamically at runtime.
 

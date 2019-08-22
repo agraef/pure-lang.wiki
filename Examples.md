@@ -26,7 +26,7 @@ Calling foreign code. These examples illustrate how easy it is to interface to y
 - [fortran.pure](https://github.com/agraef/pure-lang/tree/master/pure/examples/fortran.pure): Illustrates how to call GNU Fortran subroutines and functions from Pure.
 - [fortran.f90](https://github.com/agraef/pure-lang/tree/master/pure/examples/fortran.f90): Accompanying Fortran module.
 - [inline_examp.pure](https://github.com/agraef/pure-lang/tree/master/pure/examples/bitcode/inline_examp.pure): How to inline C, C++ and Fortran code in Pure scripts.
-- [faust_examp.pure](https://github.com/agraef/pure-lang/tree/master/pure/examples/bitcode/faust_examp.pure): How to call Faust code from Pure. [Faust](http://faust.grame.fr/) is a functional signal processing language.
+- [faust_examp.pure](https://github.com/agraef/pure-lang/tree/master/pure/examples/bitcode/faust_examp.pure): How to call Faust code from Pure. [Faust](https://faust.grame.fr/) is a functional signal processing language.
 
 The following examples illustrate some of Pure's metaprogramming and symbolic evaluation capabilities:
 

@@ -142,7 +142,7 @@ For the utmost Pure experience, you may want to install some additional 3rd part
 
 - An LLVM-capable C/C++ compiler such as [llvm-gcc](http://llvm.org/), [clang](http://clang.llvm.org/) or the [dragonegg](http://dragonegg.llvm.org/) gcc plugin is needed to take advantage of Pure's capability to inline C, C++ and Fortran code. Instructions for this can be found in the [installation instructions](https://agraef.github.io/pure-docs/install.html).
 
-- Likewise, Pure's interface to Grame's functional signal processing language Faust needs the [Faust compiler](http://faust.grame.fr); please check the the [Faust](Faust) wiki page for details.
+- Likewise, Pure's interface to Grame's functional signal processing language Faust needs the [Faust compiler](https://faust.grame.fr); please check the the [Faust](Faust) wiki page for details.
 
 - For scientific applications you may want to get [Gnumeric](http://projects.gnome.org/gnumeric/), [Octave](http://www.octave.org/) and [Reduce](http://reduce-algebra.sourceforge.net/) which can be used with the [gnumeric-pure](Addons#gnumeric-pure), [pure-octave](Addons#pure-octave) and [pure-reduce](Addons#pure-reduce) modules. As of Pure 0.56, it's also possible to run Pure as a plugin in [GNU TeXmacs](http://www.texmacs.org/), please check the [TeXmacs](TeXmacs) wiki page for details. (Gnumeric support is in limbo, however, because the latest GOffice versions have broken the API that pure-gnumeric was written for. Hopefully this can be fixed some time, but consider this module broken and unsupported right now.)
 

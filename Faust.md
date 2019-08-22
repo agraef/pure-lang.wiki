@@ -1,6 +1,6 @@
 # Using Pure with Faust
 
-Yann Orlarey's [Faust](http://faust.grame.fr/) is a functional programming language for real-time sound processing and synthesis developed at [Grame](http://www.grame.fr/) and distributed as GPL'ed software. With Faust you can develop signal processing algorithms in a high-level functional language, but still achieve a performance comparable to carefully handcrafted C routines.
+Yann Orlarey's [Faust](https://faust.grame.fr/) is a functional programming language for real-time sound processing and synthesis developed at [Grame](http://www.grame.fr/) and distributed as GPL'ed software. With Faust you can develop signal processing algorithms in a high-level functional language, but still achieve a performance comparable to carefully handcrafted C routines.
 
 Pure provides tight integration with Faust through its [built-in Faust interface](https://agraef.github.io/pure-docs/pure.html#interfacing-to-faust) which can be used both to inline Faust code in Pure scripts and to load external Faust modules in LLVM bitcode format dynamically at runtime.
 
@@ -10,9 +10,9 @@ There's also a separate [pure-faust](Addons#pure-faust) addon module which can b
 
 To work with Faust you'll need a Faust installation, of course. You basically have the following options there:
 
-* Use the mainline Faust compiler, available at [Grame](http://faust.grame.fr/download/). This is required to build Faust modules for an abundance of different target environments, including Pure, and to utilize Pure's built-in Faust interface and Faust inlining capabilities.
-* Use [FaustLive](http://faust.grame.fr/download/), Grame's stand-alone graphical frontend to the Faust compiler, which doesn't need any external compiler toolchain and lets you compile and run Faust dsps on the fly. This is a very nice environment for rapid prototyping, but unfortunately it can't export binary dsp modules for direct use with Pure right now.
-* Use Grame's [online compiler](http://faust.grame.fr/compiler/) which can compile Faust dsps to an abundance of different targets, including the `pure` target which can be used with the [pure-faust](Addons#pure-faust) addon module. (Right now this target only works for Linux, however.)
+* Use the mainline Faust compiler, available on [Github](https://github.com/grame-cncm/faust). This is required to build Faust modules for an abundance of different target environments, including Pure, and to utilize Pure's built-in Faust interface and Faust inlining capabilities.
+* Use [FaustLive](https://github.com/grame-cncm/faustlive), Grame's stand-alone graphical frontend to the Faust compiler, which doesn't need any external compiler toolchain and lets you compile and run Faust dsps on the fly. This is a very nice environment for rapid prototyping, but unfortunately it can't export binary dsp modules for direct use with Pure right now.
+* Use Grame's [online compiler](https://faust.grame.fr/onlinecompiler/) which can compile Faust dsps to an abundance of different targets, including the `pure` target which can be used with the [pure-faust](Addons#pure-faust) addon module. (Right now this target only works for Linux, however.)
 
 ## Faust Version
 
