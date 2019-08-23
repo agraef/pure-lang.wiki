@@ -10,13 +10,7 @@ There are a few meta packages in the AUR, like pure-meta-base, pure-meta-multime
 
     yay -S pure-meta-complete
 
-This will take a *really* long time and pull in a lot of dependencies. To get up and running much more easily and quickly, you can use our binary package repositories, see [OBS Repositories](#obs-repositories) below.
-
-## Dependencies
-
-All required dependencies should be readily available either in the official Arch repositories, in the binary Pure repositories discussed below, or in the AUR. If you run into any missing dependencies then please let us know so that we can fix the issue.
-
-**LLVM 3.5:** This legacy version of LLVM is at present still required for Pure. It used to be available in the official Arch repositories, but got kicked out some time ago, so we now provide suitable packages both in the [AUR](https://aur.archlinux.org/packages/?O=0&SeB=B&K=llvm35) and in the binary Pure repositories (look for the clang35, llvm35, and llvm35-libs packages). **NOTE:** If you install these from the AUR, please note that llvm35 is a split package, thus you need to use an AUR helper such as yay which supports that kind of thing, or download a [snapshot](https://aur.archlinux.org/cgit/aur.git/snapshot/llvm35.tar.gz) and install manually using makepkg.
+This compiles most of the Pure codebase and thus will take a *really* long time, and pull in a lot of dependencies. To get up and running much more easily and quickly, you can use our binary package repositories, see below.
 
 ## OBS Repositories
 
@@ -24,11 +18,11 @@ As of August 2019, we maintain all our binary package repositories on SuSE's [Op
 
 We maintain two different repositories of binary pacman packages at the OBS:
 
-- [Stable][] contains packages built from the latest release of each package. This is pretty much the same collection of packages as in the AUR (or on [Debian/Ubuntu](PureOnDebian)), plus some dependencies which aren't in the OBS Arch repositories. It also offers some extra 3rd-party multimedia packages ([pd-l2ork](https://github.com/pd-l2ork/pd), [purr-data](https://github.com/agraef/purr-data)) along with the corresponding Pure and Faust modules (pdl2ork-pure, purrdata-pure, etc.) which are written in the Pure programming language.
+- [Stable][] contains packages built from the latest release of each package. This is pretty much the same collection of packages as in the AUR, plus some dependencies which aren't in the official Arch repositories. It also offers some extra 3rd-party multimedia packages ([pd-l2ork](https://github.com/pd-l2ork/pd), [purr-data](https://github.com/agraef/purr-data)) along with the corresponding Pure and Faust modules (pdl2ork-pure, purrdata-pure, etc.) which are written in the Pure programming language.
 
-- [Rolling][] contains a "rolling release" of packages built straight from the Pure git sources. This gets updated whenever there are worthwhile changes in the git repository. Use these if you want all the latest changes and bugfixes which haven't been released yet. Note that you can use this repository in combination with the stable repository, if you also want the extra bits and pieces provided there (purr-data and friends).
+- [Rolling][] contains a "rolling release" of packages built straight from the Pure git sources. This gets updated whenever there are worthwhile changes in the git repository. Use these if you want all the latest changes and bugfixes which haven't been released yet.
 
-Each repository has its own download URL to be used in the pacman configuration. To enable both repositories, put these two entries at the end of your pacman.conf file:
+Each repository has its own download URL to be used in the pacman configuration. **NOTE:** If you use the rolling repository, you *must* also enable the stable repository for the dependencies it provides. It is always safe to just enable both repositories, so that you can decide at a whim which set of packages you want to use. To do this, put these two entries at the end of your pacman.conf file:
 
 ~~~
 [home_aggraef_arch_pure_Arch]
@@ -45,6 +39,12 @@ Update your configuration and start installing packages:
 ~~~
 sudo pacman -Sy
 sudo pacman -S pure pure-docs
+~~~
+
+The rolling release packages are named the same with an additional `-git` suffix:
+
+~~~
+sudo pacman -S pure-git pure-docs-git
 ~~~
 
 Of course, instead of pacman you can also use a graphical package manager such as [pamac](https://wiki.manjaro.org/index.php/Pamac). It lets you browse the different repositories, search for package groups and individual packages, install packages and remove them. Moreover, pamac can also be used to install packages from the AUR if you enable its AUR support.
@@ -86,6 +86,12 @@ If you want all the greatest and latest stuff, use the [Rolling][] repository wh
 This will give you a kind of "rolling release" of the Pure system, since the packages are updated whenever important bugfixes or experimental features are committed to the source code repository.
 
 If you want, you can build the packages of the rolling release yourself from git sources. However, the process is somewhat involved when you're doing it for the first time, since packages have to be built and installed in the right order to satisfy internal dependencies between the add-on modules. A collection of Arch PKGBUILDs to perform such a staged installation can be found at https://bitbucket.org/agraef/pure-pkgbuild. Please check the README file there for instructions.
+
+## Dependencies
+
+All required dependencies should be readily available either in the official Arch repositories, in the stable repository, or in the AUR. If you run into any missing dependencies then please let us know so that we can fix them.
+
+**LLVM 3.5:** This legacy version of LLVM is at present still required for Pure. It used to be available in the official Arch repositories, but got kicked out some time ago, so we now provide suitable packages both in the [AUR](https://aur.archlinux.org/packages/?O=0&SeB=B&K=llvm35) and in the stable repository (look for the clang35, llvm35, and llvm35-libs packages). **NOTE:** If you install these from the AUR, please note that llvm35 is a split package, thus you need to use an AUR helper such as yay which supports that kind of thing, or download a [snapshot](https://aur.archlinux.org/cgit/aur.git/snapshot/llvm35.tar.gz) and install manually using makepkg.
 
 [AUR]: https://aur.archlinux.org/
 [Stable]: https://build.opensuse.org/project/show/home:aggraef:arch:pure
