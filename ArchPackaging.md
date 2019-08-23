@@ -1,5 +1,7 @@
 # Pure on Arch Linux
 
+**NOTE:** This page is **outdated**! As of August 2019, these packages have been moved to the [Open Build Service](https://build.opensuse.org/). Please check the [Pure on Arch](PureOnArch) page for details. The repositories described below will stick around for the time being, but won't be updated any longer.
+
 Permanent link to this page for bookmarking: https://pureaur.bitbucket.io
 
 The [Pure](https://agraef.github.io/pure-lang/) packages for [Arch Linux](https://www.archlinux.org/) are maintained in the [Arch User Repositories][0] (AUR). This is a complete collection of all Pure-related packages, as well as a few dependencies which aren't packaged elsewhere. You can install directly from the AUR, using your preferred [AUR helper program](https://wiki.archlinux.org/index.php/AUR_helpers), e.g. (taking [aurman](https://aur.archlinux.org/packages/aurman/) as an example):
