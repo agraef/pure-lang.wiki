@@ -18,7 +18,7 @@ In the following we take the most recent Ubuntu LTS release as a running example
 
 ## Repository URL
 
-Each repository has its own URL, where you can find all the source packages, the repository key, and the binary packages. E.g., for the Ubuntu 18.04 repository this is: <https://download.opensuse.org/repositories/home:aggraef:pure/xUbuntu_18.04>. (You can also find this URL in the [web interface](https://build.opensuse.org/project/show/home:aggraef:pure), if you click on the [Repositories](https://build.opensuse.org/repositories/home:aggraef:pure) link and then on the [download link](https://download.opensuse.org/repositories/home:/aggraef:/pure/xUbuntu_18.04) of the repository that you want to use.)
+Each repository has its own URL, where you can find all the source packages, the repository key, and the binary packages. E.g., for the Ubuntu 20.04 repository this is: <https://download.opensuse.org/repositories/home:aggraef:pure/xUbuntu_20.04>. (You can also find this URL in the [web interface](https://build.opensuse.org/project/show/home:aggraef:pure), if you click on the [Repositories](https://build.opensuse.org/repositories/home:aggraef:pure) link and then on the [download link](https://download.opensuse.org/repositories/home:/aggraef:/pure/xUbuntu_20.04) of the repository that you want to use.)
 
 You can use the repository URL to download packages directly and then install them manually. This is not very convenient, though, and you won't receive any automatic updates.
 
@@ -27,7 +27,7 @@ You can use the repository URL to download packages directly and then install th
 The recommended procedure is to add the repository to your apt sources. These repositories aren't Ubuntu PPAs, just plain old binary Debian package repositories, so we have to do this the Debian way. On modern Debian/Ubuntu systems, you first need to import the repository key to make automatic updates work. The key can be downloaded from the repository URL and then added to apt as follows (this only needs to be done once):
 
 ~~~
-wget -nv https://download.opensuse.org/repositories/home:aggraef:pure/xUbuntu_18.04/Release.key
+wget -nv https://download.opensuse.org/repositories/home:aggraef:pure/xUbuntu_20.04/Release.key
 sudo apt-key add Release.key
 ~~~
 
@@ -36,13 +36,13 @@ sudo apt-key add Release.key
 Then add the repository to your apt sources as follows (we use http here, because older Debian/Ubuntu systems might require additional software to make apt work over https connections):
 
 ~~~
-sudo sh -c "echo 'deb http://download.opensuse.org/repositories/home:aggraef:pure/xUbuntu_18.04/ /' > /etc/apt/sources.list.d/home:aggraef:pure.list"
+sudo sh -c "echo 'deb http://download.opensuse.org/repositories/home:aggraef:pure/xUbuntu_20.04/ /' > /etc/apt/sources.list.d/home:aggraef:pure.list"
 sudo apt update
 ~~~
 
 By these means, the repository source ends up in its own file /etc/apt/sources.list.d/home:aggraef:pure.list, which can be simply removed if you don't need the repository any more. 
 
-Debian works exactly the same. Just replace "xUbuntu_18.04" with "Debian_10" (say). Also change the version number if you're running a different Debian/Ubuntu version.
+Debian works exactly the same. Just replace "xUbuntu_20.04" with "Debian_10" (say). Also change the version number if you're running a different Debian/Ubuntu version.
 
 ## Package Installation
 
