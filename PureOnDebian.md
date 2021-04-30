@@ -8,7 +8,7 @@ OBS maintains package collections for different distributions in different packa
 
 - Debian_9.0, Debian_10, Debian_Testing, Debian_Unstable
 
-- xUbuntu_16.04, xUbuntu_18.04, xUbuntu_19.04, xUbuntu_19.10, xUbuntu_20.04
+- xUbuntu_16.04, xUbuntu_18.04, xUbuntu_19.04, xUbuntu_19.10, xUbuntu_20.04, xUbuntu_21.04
 
 (Note the "x" in front of the Ubuntu release names. Apparently that's just the generic OBS name for all Ubuntu flavors. In any case, you'll have to follow that naming scheme to get to the package repositories.)
 
