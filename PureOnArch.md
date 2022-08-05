@@ -53,7 +53,7 @@ Of course, instead of pacman you can also use a graphical package manager such a
 
 ### PGP Checks and Direct Package Downloads
 
-Binary packages can be found in the Download pages on the OBS website. E.g., to download the `pure` package from the Stable repository, go to the [repository page](https://build.opensuse.org/project/show/home:aggraef:arch:pure), click on the [pure package](https://build.opensuse.org/package/show/home:aggraef:arch:pure/pure), and then on the [Download package](https://software.opensuse.org//download.html?project=home%3Aaggraef%3Aarch%3Apure&package=pure) link. There you have two options:
+Binary packages can be found on the Download pages on the OBS website. E.g., to download the `pure` package from the Stable repository, go to the [repository page](https://build.opensuse.org/project/show/home:aggraef:arch:pure), click on the [pure package](https://build.opensuse.org/package/show/home:aggraef:arch:pure/pure), and then on the [Download package](https://software.opensuse.org//download.html?project=home%3Aaggraef%3Aarch%3Apure&package=pure) link. There you have two options:
 
 - Clicking on **Grab binary packages directly** reveals the direct download link for the package. You can then save the package to your hard disk and install it manually.
 - Clicking on **Add repository and install manually** tells you which steps you have to take to enable the repository in your pacman.conf file, and how to get and install the PGP key for the repository. This only has to be done *once* for each of the repositories, after which you can proceed to install packages through pacman as discussed above.
