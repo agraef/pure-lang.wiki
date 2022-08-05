@@ -22,7 +22,7 @@ We maintain two different repositories of binary pacman packages at the OBS:
 
 - [Rolling][] contains a "rolling release" of packages built straight from the Pure git sources. Since Pure has been in maintenance mode for a while now, this is basically the same as the stable release at this point, and thus the rolling release is a lot less useful than it used to be. But that may change again in the future.
 
-Each repository has its own download URL to be used in the pacman configuration. If you use the rolling repository, you *must* also enable the stable repository for the dependencies it provides. It is always safe to just enable both repositories, so that you can decide at a whim which set of packages you want to use. To do this, put these two entries at the end of your pacman.conf file:
+Each repository has its own download URL to be used in the pacman configuration. If you use the rolling repository, you *must* also enable the stable repository for the dependencies it provides. It is always safe to just enable both repositories, so that you can decide at a whim which set of packages you want to use. The quick and dirty way to do this is to put these two entries at the end of your pacman.conf file:
 
 ~~~
 [home_aggraef_arch_pure_Arch]
@@ -33,6 +33,8 @@ Server = https://download.opensuse.org/repositories/home:aggraef:arch:pure/Arch/
 SigLevel = Never
 Server = https://download.opensuse.org/repositories/home:aggraef:arch:pure-git/Arch/$arch
 ~~~
+
+Note that this will bypass the PGP key checks that pacman normally performs to ensure the integrity of a repository. Instructions on how to enable PGP checks can found in the Download pages of each repository, see below.
 
 Update your configuration and start installing packages:
 
@@ -47,7 +49,14 @@ The rolling release packages are named the same with an additional `-git` suffix
 sudo pacman -S pure-git pure-docs-git
 ~~~
 
-Of course, instead of pacman you can also use a graphical package manager such as [pamac](https://wiki.manjaro.org/index.php/Pamac). It lets you browse the different repositories, search for package groups and individual packages, install packages and remove them. Moreover, pamac can also be used to install packages from the AUR if you enable its AUR support.
+Of course, instead of pacman you can also use a graphical package manager such as [pamac](https://wiki.manjaro.org/index.php/Pamac). It lets you browse the different repositories, search for package groups and individual packages, install packages, and remove them. Moreover, pamac can also be used to install packages from the AUR if you enable its AUR support.
+
+### PGP Checks and Direct Package Downloads
+
+Binary packages can be found in the Download pages on the OBS website. E.g., to download the `pure` package from the Stable repository, go to the [repository page](https://build.opensuse.org/project/show/home:aggraef:arch:pure), click on the [pure package](https://build.opensuse.org/package/show/home:aggraef:arch:pure/pure), and then on the [Download package](https://software.opensuse.org//download.html?project=home%3Aaggraef%3Aarch%3Apure&package=pure) link. There you have two options:
+
+- Clicking on **Grab binary packages directly** reveals the direct download link for the package. You can then save the package to your hard disk and install it manually.
+- Clicking on **Add repository and install manually** tells you which steps you have to take to enable the repository in your pacman.conf file, and how to get and install the PGP key for the repository. This only has to be done *once* for each of the repositories, after which you can proceed to install packages through pacman as discussed above.
 
 ## Package Groups
 
