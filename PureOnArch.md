@@ -18,11 +18,11 @@ As of August 2019, we maintain all our binary package repositories on SuSE's [Op
 
 We maintain two different repositories of binary pacman packages at the OBS:
 
-- [Stable][] contains packages built from the latest release of each package. This is pretty much the same collection of packages as in the AUR, plus some dependencies which aren't in the official Arch repositories. It also offers some extra 3rd-party multimedia packages ([pd-l2ork](https://github.com/pd-l2ork/pd), [purr-data](https://github.com/agraef/purr-data)) along with the corresponding Pure and Faust modules (pdl2ork-pure, purrdata-pure, etc.) which are written in the Pure programming language.
+- [Stable][] contains packages built from the latest release of each package. This is pretty much the same collection of packages as in the AUR, plus some dependencies which aren't in the official Arch repositories. It also offers some extra 3rd-party multimedia packages ([purr-data](https://github.com/agraef/purr-data)) along with the corresponding Pure and Faust modules which are written in the Pure programming language.
 
-- [Rolling][] contains a "rolling release" of packages built straight from the Pure git sources. This gets updated whenever there are worthwhile changes in the git repository. Use these if you want all the latest changes and bugfixes which haven't been released yet.
+- [Rolling][] contains a "rolling release" of packages built straight from the Pure git sources. Since Pure has been in maintenance mode for a while now, this is basically the same as the stable release at this point, and thus the rolling release is a lot less useful than it used to be. But that may change again in the future.
 
-Each repository has its own download URL to be used in the pacman configuration. **NOTE:** If you use the rolling repository, you *must* also enable the stable repository for the dependencies it provides. It is always safe to just enable both repositories, so that you can decide at a whim which set of packages you want to use. To do this, put these two entries at the end of your pacman.conf file:
+Each repository has its own download URL to be used in the pacman configuration. If you use the rolling repository, you *must* also enable the stable repository for the dependencies it provides. It is always safe to just enable both repositories, so that you can decide at a whim which set of packages you want to use. To do this, put these two entries at the end of your pacman.conf file:
 
 ~~~
 [home_aggraef_arch_pure_Arch]
@@ -79,7 +79,7 @@ It is also possible to list all the packages contained in a specific group as fo
 
 ## The Rolling Pure Release
 
-If you want all the greatest and latest stuff, use the [Rolling][] repository which provides a complete alternative set of packages built straight from the latest repository sources. This also includes all the add-on modules and utilities. The packages in the [Rolling][] repository are organized in the same way as those in the [Stable][] repository, but the package groups all have an additional `-git` suffix. So they can be installed as follows:
+The [Rolling][] repository provides a complete alternative set of packages built straight from the latest repository sources. This also includes all the add-on modules and utilities. The packages in the [Rolling][] repository are organized in the same way as those in the [Stable][] repository, but the package groups all have an additional `-git` suffix. So they can be installed as follows:
 
     sudo pacman -S pure-complete-git
 
