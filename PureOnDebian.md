@@ -75,7 +75,7 @@ Of course, instead of apt you can also use a graphical package manager such as [
 
 ## Direct Package Downloads
 
-The binary packages themselves can also be found on the Download pages on the OBS website. E.g., to download the `pure` package, go to the [repository page](https://build.opensuse.org/package/show/home:aggraef:pure), click on the [pure package](https://build.opensuse.org/package/show/home:aggraef:pure/pure), and then on the [Download package](https://software.opensuse.org//download.html?project=home%3Aaggraef%3Apure&package=pure) link. Finally select your target operating system and click on **Grab binary packages directly** to reveal the direct download link for the package. You can then save the package to your hard disk and install it manually.
+The binary packages can also be found on the Download page for each package on the OBS website. E.g., to download the `pure` package, you can go to the [repository page](https://build.opensuse.org/package/show/home:aggraef:pure), click on the [pure package](https://build.opensuse.org/package/show/home:aggraef:pure/pure), and then on the [Download package](https://software.opensuse.org//download.html?project=home%3Aaggraef%3Apure&package=pure) link. Finally select your target operating system and click on **Grab binary packages directly** to reveal the direct download link for the package. You can then save the package to your hard disk and install it manually.
 
 It goes without saying that, while this method works well if all you want is a single package, it quickly becomes unwieldy for installing multiple packages or the entire collection, which can be done much quicker on the command line.
 
