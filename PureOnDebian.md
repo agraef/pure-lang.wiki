@@ -27,8 +27,7 @@ You can use the repository URL to download packages directly and then install th
 The recommended procedure is to add the repository to your apt sources. These repositories aren't Ubuntu PPAs, just plain old binary Debian package repositories, so we have to do this the Debian way. On modern Debian/Ubuntu systems, you first need to import the repository key to make automatic updates work. The key can be downloaded from the repository URL and then added to apt as follows (this only needs to be done once):
 
 ~~~
-wget -nv https://download.opensuse.org/repositories/home:aggraef:pure/xUbuntu_22.04/Release.key
-sudo apt-key add Release.key
+curl -fsSL https://download.opensuse.org/repositories/home:aggraef:pure/xUbuntu_22.04/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/home_aggraef_pure.gpg > /dev/null
 ~~~
 
 (Note that the commands which modify the apt configuration all need to be run as root, hence we use `sudo` here. Enter your password when prompted.)
@@ -36,7 +35,7 @@ sudo apt-key add Release.key
 Then add the repository to your apt sources as follows (we use http here, because older Debian/Ubuntu systems might require additional software to make apt work over https connections):
 
 ~~~
-sudo sh -c "echo 'deb http://download.opensuse.org/repositories/home:aggraef:pure/xUbuntu_22.04/ /' > /etc/apt/sources.list.d/home:aggraef:pure.list"
+echo 'deb http://download.opensuse.org/repositories/home:/aggraef:/pure/xUbuntu_22.04/ /' | sudo tee /etc/apt/sources.list.d/home:aggraef:pure.list
 ~~~
 
 By these means, the repository source ends up in its own file /etc/apt/sources.list.d/home:aggraef:pure.list, which can be simply removed if you don't need the repository any more, or if you upgrade to a new system release.
@@ -79,4 +78,4 @@ The binary packages can also be found on the Download page for each package on t
 
 It goes without saying that, while this method works well if all you want is a single package, it quickly becomes unwieldy for installing multiple packages or the entire collection, which can be done much quicker on the command line.
 
-On the same page, you can also click on **Add repository and install manually** to review the instructions on how to enable the repository and install its PGP key. (The precise instructions may differ from what we discussed above, which we got from an earlier version of this page. Use the method which you find most convenient.)
+On the same page, you can also click on **Add repository and install manually** to review the instructions from above on how to enable the repository and install its PGP key.
